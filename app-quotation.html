@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quotation - Amazon Print Pack</title>
+<style>
+  :root{
+    --orange:#ff9520;
+    --red:#a81505;
+    --grid:#777;
+    --ink:#000;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:#e9e9e9;font-family:Roboto,"Segoe UI",Helvetica,Arial,sans-serif;color:var(--ink);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .toolbar{position:sticky;top:0;z-index:50;display:flex;gap:8px;justify-content:center;padding:10px;background:#333}
+  .toolbar button{background:var(--orange);color:#fff;border:0;border-radius:6px;padding:8px 16px;font-size:14px;font-weight:600;cursor:pointer}
+  .toolbar button:hover{filter:brightness(.92)}
+  .toolbar span{color:#ddd;font-size:12px;align-self:center}
+
+  .page{position:relative;width:794px;height:1120px;margin:16px auto;background:#fff;overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,.25)}
+
+  /* ---------- header / footer shapes ---------- */
+  .shape{position:absolute}
+  .h-red{left:47px;top:54px;width:423px;height:131px;background:var(--red);border-bottom-right-radius:73px}
+  .h-orange{left:104px;top:54px;width:648px;height:58px;background:var(--orange);border-bottom-left-radius:56px}
+  .f-orange{left:39px;top:1052px;width:297px;height:26px;background:var(--orange)}
+  .f-red{left:328px;top:1031px;width:434px;height:47px;background:var(--red);border-top-left-radius:43px}
+  .hd{position:absolute;color:#fff}
+  .hd svg{position:absolute;fill:#fff}
+  .vline{position:absolute;width:1.3px;background:#fff}
+  .hd-phone{left:343px;top:76px;font-size:10.5px}
+  .hd-addr{position:absolute;left:553px;top:70px;width:200px;font-size:10px;line-height:12px}
+  .company{left:68px;top:119px;white-space:nowrap}
+  .company h1{font-size:19px;font-weight:400;line-height:22px}
+  .company p{font-size:9.5px;line-height:13px}
+  .title{position:absolute;left:506px;top:150px;font-size:26px;font-weight:400}
+
+  /* ---------- content ---------- */
+  .content{position:absolute;left:47px;top:0;width:704px;height:100%}
+  .abs{position:absolute}
+  .lbl{font-size:14px;color:var(--orange)}
+  .small{font-size:10.5px;line-height:11.8px}
+  .b{font-weight:700}
+  .bill-name{font-size:17px;font-weight:700;line-height:20.7px}
+  .kv{display:flex;font-size:10.5px}
+  .kv b{width:98px;font-weight:700}
+
+  /* editable */
+  [contenteditable]{outline:none;border-radius:2px}
+  [contenteditable]:hover{background:rgba(255,149,32,.12)}
+  [contenteditable]:focus{background:rgba(255,149,32,.22)}
+
+  /* ---------- table ---------- */
+  .tbl-wrap{position:absolute;left:0;top:401px;width:704px}
+  table.items{width:704px;border-collapse:collapse;table-layout:fixed;font-size:10.5px}
+  table.items th{background:var(--orange);color:#fff;font-weight:700;height:35px;padding:0 3px;font-size:10px}
+  table.items th:first-child{border-top-left-radius:16px}
+  table.items th:last-child{border-top-right-radius:16px}
+  table.items td{border:1.2px solid var(--grid);height:50px;padding:0 3px;position:relative;vertical-align:middle}
+  table.items tbody tr td:first-child{border-left:1.2px solid var(--grid)}
+  .r{text-align:right}.c{text-align:center}.l{text-align:left}
+  td.item b{display:block}
+  td.item .sub{display:block;margin-top:2px}
+  .rs::before{content:"Rs ";}
+  .gstcell{line-height:12px}
+  tr.total td{background:var(--orange);color:#fff;font-weight:700;height:36px;border:0;border-bottom-left-radius:0}
+  tr.total td:first-child{border-bottom-left-radius:16px}
+  .rm{position:absolute;left:-22px;top:50%;transform:translateY(-50%);width:20px;height:20px;border:0;border-radius:50%;background:#c33;color:#fff;font-size:13px;line-height:20px;cursor:pointer;display:block;padding:0;z-index:5}
+  .addrow{margin-top:6px;background:#fff;border:1px dashed var(--orange);color:var(--orange);padding:3px 10px;border-radius:4px;font-size:11px;cursor:pointer}
+
+  /* ---------- bottom ---------- */
+  .bottom{display:flex;justify-content:space-between;align-items:flex-start;margin-top:8px}
+  .pay{width:420px}
+  .pay .line{font-size:10px;line-height:18.5px}
+  .pay .lbl{margin-top:0}
+  .words{font-size:10px;margin-top:6px}
+  table.tot{width:274px;border-collapse:collapse;font-size:10px}
+  table.tot td{border:1.1px solid var(--grid);height:20px;padding:0 4px}
+  table.tot td:first-child{width:138px}
+  table.tot tr.g td{background:var(--orange);color:#fff;font-weight:700;height:34px}
+  .sign{margin-top:8px;font-size:10px}
+  .sign .box{width:129px;height:48px;border:1px solid var(--grid);margin:6px 0 4px 11px}
+  .sign .ln{width:150px;border-top:1.3px solid var(--grid)}
+  .sign .as{font-weight:700;font-size:11.7px;margin:7px 0 0 11px}
+
+  .wrapper-flow{position:absolute;left:0;top:0;width:704px}
+
+  @media print{
+    @page{size:A4;margin:0}
+    html,body{background:#fff}
+    .toolbar,.addrow,.rm{display:none!important}
+    .page{margin:0;box-shadow:none}
+    [contenteditable]:hover,[contenteditable]:focus{background:none}
+  }
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <button onclick="window.print()">Print / Save as PDF</button>
+  <span>Click any text to edit. Amounts, GST, totals and amount in words update automatically.</span>
+</div>
+
+<div class="page" id="page">
+  <!-- header shapes -->
+  <div class="shape h-red"></div>
+  <div class="shape h-orange"></div>
+  <div class="shape f-orange"></div>
+  <div class="shape f-red"></div>
+
+  <!-- header content -->
+  <div class="hd">
+    <svg style="left:316px;top:72px" width="20" height="20" viewBox="0 0 24 24"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.300.2 2.500.6 3.600.1.300 0 .7-.2 1L6.600 10.800z"/></svg>
+    <div class="vline" style="left:338px;top:72px;height:22px"></div>
+    <div class="hd-phone abs" contenteditable="true" spellcheck="false">9246599599</div>
+    <svg style="left:524px;top:73px" width="20" height="20" viewBox="0 0 24 24"><path d="M12 2C8.1 2 5 5.1 5 9c0 5.200 7 13 7 13s7-7.800 7-13c0-3.900-3.100-7-7-7zm0 9.500a2.500 2.500 0 1 1 0-5 2.500 2.500 0 0 1 0 5z"/></svg>
+    <div class="vline" style="left:547px;top:66px;height:33px"></div>
+    <div class="hd-addr" contenteditable="true" spellcheck="false">H.No 11-5-411/1, Azeem Mansion, Red Hills, Lakdikapool, Hyderabad</div>
+    <div class="company abs">
+      <h1 contenteditable="true" spellcheck="false">Amazon Print Pack</h1>
+      <p contenteditable="true" spellcheck="false">GSTIN: 36AONPK6778G1ZB</p>
+      <p contenteditable="true" spellcheck="false">State: 36-Telangana</p>
+    </div>
+  </div>
+  <div class="title">Quotation</div>
+
+  <div class="content">
+    <!-- Bill To -->
+    <div class="abs lbl" style="left:3px;top:203px">Bill To</div>
+    <div class="abs bill-name" style="left:3px;top:226px;width:420px" contenteditable="true" spellcheck="false">BRIO TECHNOLOGIES<br>PRIVATE LIMITED</div>
+    <div class="abs small" style="left:3px;top:274px;width:340px" contenteditable="true" spellcheck="false">D No# . 8-2-293/174/4/B/B/3,3/A &amp; 1,1/101 &amp; 102, 1st Floor, Building Name : "Anushkha Trendz",Road # 14, Banjara Hills, Hyderabad</div>
+    <div class="abs kv" style="left:3px;top:318px"><b>Mobile:</b><span contenteditable="true" spellcheck="false" style="display:inline-block;min-width:110px;min-height:13px"></span></div>
+    <div class="abs kv" style="left:3px;top:337px"><b>GSTIN Number:</b><span contenteditable="true" spellcheck="false">36AACCB7149L1ZD</span></div>
+    <div class="abs kv" style="left:3px;top:356px"><b>PAN Number:</b><span contenteditable="true" spellcheck="false">AACCB7149L</span></div>
+    <div class="abs kv" style="left:3px;top:375px"><b>State:</b><span contenteditable="true" spellcheck="false">36-Telangana</span></div>
+
+    <!-- Quotation details -->
+    <div class="abs kv" style="left:464px;top:207px;line-height:18.7px"><b style="width:121px">Quotation No.:</b><span id="qno" contenteditable="true" spellcheck="false">442</span></div>
+    <div class="abs kv" style="left:464px;top:226px;line-height:18.7px"><b style="width:121px">Date:</b><span contenteditable="true" spellcheck="false">15-12-2026</span></div>
+    <div class="abs kv" style="left:464px;top:244px;line-height:18.7px"><b style="width:121px">Place of Supply:</b><span contenteditable="true" spellcheck="false">36-Telangana</span></div>
+    <div class="abs lbl" style="left:462px;top:268px">Ship To :</div>
+    <div class="abs small" style="left:462px;top:287px;width:250px" contenteditable="true" spellcheck="false">D No# . 8-2-293/174/4/B/B/3,3/A &amp; 1,1/101 &amp; 102, 1st Floor, Building Name : "Anushkha Trendz",Road # 14, Banjara Hills, Hyderabad</div>
+
+    <!-- Items table + bottom section (flow) -->
+    <div class="tbl-wrap">
+      <table class="items">
+        <colgroup>
+          <col style="width:30px"><col style="width:346px"><col style="width:69px">
+          <col style="width:86px"><col style="width:87px"><col style="width:86px">
+        </colgroup>
+        <thead>
+          <tr>
+            <th class="l">#</th><th class="l">Item name</th>
+            <th class="r">Quantity</th><th class="r">Price/ Unit</th>
+            <th class="r">GST</th><th class="r">Amount</th>
+          </tr>
+        </thead>
+        <tbody id="rows"></tbody>
+        <tfoot>
+          <tr class="total">
+            <td></td><td>Total</td>
+            <td class="r" id="t-qty">0</td><td></td>
+            <td class="r" id="t-gst">Rs 0.00</td><td class="r" id="t-amt">Rs 0.00</td>
+          </tr>
+        </tfoot>
+      </table>
+      <button class="addrow" onclick="addRow()">+ Add item</button>
+
+      <div class="bottom">
+        <div class="pay">
+          <div class="lbl">Pay To:</div>
+          <div class="line" style="margin-top:4px" contenteditable="true" spellcheck="false">Bank Name: HDFC BANK, VIJAY NAGAR COLONY</div>
+          <div class="line" contenteditable="true" spellcheck="false">Bank Account No.: 50200097183192</div>
+          <div class="line" contenteditable="true" spellcheck="false">Bank IFSC code: HDFC0001998</div>
+          <div class="line" contenteditable="true" spellcheck="false">Account Holder's Name: Amazon Print Pack</div>
+          <div class="lbl" style="margin-top:10px">Quotation Amount In Words</div>
+          <div class="words" id="words">Zero Rupees only</div>
+        </div>
+        <table class="tot">
+          <tr><td>Sub Total</td><td class="r" id="s-sub">Rs 0.00</td></tr>
+          <tr><td>CGST@<span id="cg-rate">9.0</span>%</td><td class="r" id="s-cgst">Rs 0.00</td></tr>
+          <tr><td>SGST@<span id="sg-rate">9.0</span>%</td><td class="r" id="s-sgst">Rs 0.00</td></tr>
+          <tr><td>Round off</td><td class="r" id="s-round">Rs 0.00</td></tr>
+          <tr class="g"><td>Total</td><td class="r" id="s-total">Rs 0.00</td></tr>
+          <tr><td>Received</td><td class="r"><span class="rs" id="received" contenteditable="true" spellcheck="false">0.00</span></td></tr>
+          <tr><td>Balance</td><td class="r" id="s-bal">Rs 0.00</td></tr>
+        </table>
+      </div>
+
+      <div class="sign">
+        <div>For: Amazon Print Pack</div>
+        <div class="box"></div>
+        <div class="ln"></div>
+        <div class="as">Authorized Signatory</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  var DEFAULT_ROWS = [
+    {name:"Id Cards", sub:"", qty:8, price:100, rate:18},
+    {name:"Visiting Cards", sub:"", qty:10, price:65, rate:18},
+    {name:"Cards", sub:"(Access Cards)", qty:25, price:25, rate:18},
+    {name:"Yoyo's", sub:"", qty:100, price:40, rate:18}
+  ];
+
+  var tbody = document.getElementById('rows');
+
+  function num(s){
+    var n = parseFloat(String(s).replace(/[^0-9.\-]/g,''));
+    return isNaN(n) ? 0 : n;
+  }
+  function r2(n){ return Math.round((n + Number.EPSILON) * 100) / 100; }
+  function fmt(n){ return n.toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2}); }
+  function rs(n){ return 'Rs ' + fmt(n); }
+  function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;'); }
+
+  window.addRow = function(r){
+    r = (r && r.name !== undefined) ? r : {name:"New item", sub:"", qty:1, price:0, rate:18};
+    var tr = document.createElement('tr');
+    tr.innerHTML =
+      '<td class="l"><button class="rm" title="Remove row">&times;</button><span class="sn"></span></td>' +
+      '<td class="item"><b contenteditable="true" spellcheck="false">'+esc(r.name)+'</b>' +
+        '<span class="sub" contenteditable="true" spellcheck="false">'+esc(r.sub)+'</span></td>' +
+      '<td class="r"><span class="qty" contenteditable="true" spellcheck="false">'+r.qty+'</span></td>' +
+      '<td class="r"><span class="rs price" contenteditable="true" spellcheck="false">'+r.price.toFixed(2)+'</span></td>' +
+      '<td class="c gstcell"><div class="gst-amt">Rs 0.00</div><div>(<span class="rate" contenteditable="true" spellcheck="false">'+r.rate.toFixed(1)+'</span>%)</div></td>' +
+      '<td class="r amt">Rs 0.00</td>';
+    tr.querySelector('.rm').onclick = function(){ tr.remove(); calc(); };
+    tbody.appendChild(tr);
+    calc();
+  };
+
+  /* ---------- number to words (Indian system) ---------- */
+  var ones = ["","One","Two","Three","Four","Five","Six","Seven","Eight","Nine","Ten","Eleven","Twelve","Thirteen","Fourteen","Fifteen","Sixteen","Seventeen","Eighteen","Nineteen"];
+  var tens = ["","","Twenty","Thirty","Forty","Fifty","Sixty","Seventy","Eighty","Ninety"];
+  function below100(n){ return n < 20 ? ones[n] : tens[Math.floor(n/10)] + (n%10 ? " " + ones[n%10] : ""); }
+  function below1000(n){
+    var h = Math.floor(n/100), t = n % 100, out = "";
+    if(h) out += ones[h] + " Hundred";
+    if(t) out += (h ? " and " : "") + below100(t);
+    return out;
+  }
+  function words(n){
+    n = Math.floor(n);
+    if(n === 0) return "Zero";
+    var parts = [];
+    var cr = Math.floor(n/10000000); n %= 10000000;
+    var lk = Math.floor(n/100000);   n %= 100000;
+    var th = Math.floor(n/1000);     n %= 1000;
+    if(cr) parts.push(below100(cr) + " Crore");
+    if(lk) parts.push(below100(lk) + " Lakh");
+    if(th) parts.push(below100(th) + " Thousand");
+    if(n)  parts.push(below1000(n));
+    return parts.join(" ");
+  }
+
+  /* ---------- main calculation ---------- */
+  function calc(){
+    var trs = tbody.querySelectorAll('tr');
+    var qtyT = 0, sub = 0, gstT = 0, amtT = 0, rates = [];
+    trs.forEach(function(tr, i){
+      tr.querySelector('.sn').textContent = i + 1;
+      var q = num(tr.querySelector('.qty').textContent);
+      var p = num(tr.querySelector('.price').textContent);
+      var rt = num(tr.querySelector('.rate').textContent);
+      var base = r2(q * p);
+      var g = r2(base * rt / 100);
+      var a = r2(base + g);
+      tr.querySelector('.gst-amt').textContent = rs(g);
+      tr.querySelector('.amt').textContent = rs(a);
+      qtyT += q; sub += base; gstT += g; amtT += a;
+      if(rates.indexOf(rt) < 0) rates.push(rt);
+    });
+    sub = r2(sub); gstT = r2(gstT);
+    var cgst = r2(gstT/2), sgst = r2(gstT - cgst);
+    var grand = r2(sub + gstT);
+    var frac = r2(grand - Math.floor(grand));
+    var rounded = frac > 0.5 ? Math.ceil(grand) : Math.floor(grand);
+    var ro = r2(rounded - grand);
+    var received = num(document.getElementById('received').textContent);
+
+    document.getElementById('t-qty').textContent = qtyT;
+    document.getElementById('t-gst').textContent = rs(gstT);
+    document.getElementById('t-amt').textContent = rs(amtT);
+    document.getElementById('s-sub').textContent = rs(sub);
+    document.getElementById('s-cgst').textContent = rs(cgst);
+    document.getElementById('s-sgst').textContent = rs(sgst);
+    var half = rates.length === 1 ? (rates[0]/2).toFixed(1) : "—";
+    document.getElementById('cg-rate').textContent = half;
+    document.getElementById('sg-rate').textContent = half;
+    document.getElementById('s-round').textContent = ro < 0 ? '- ' + rs(Math.abs(ro)) : (ro > 0 ? '+ ' + rs(ro) : rs(0));
+    document.getElementById('s-total').textContent = rs(rounded);
+    document.getElementById('s-bal').textContent = rs(r2(rounded - received));
+    document.getElementById('words').textContent = words(rounded) + " Rupees only";
+  }
+
+  document.addEventListener('input', function(e){
+    if(e.target.closest('#rows') || e.target.id === 'received') calc();
+  });
+  // keep pasted content plain text
+  document.addEventListener('paste', function(e){
+    if(e.target.isContentEditable){
+      e.preventDefault();
+      var t = (e.clipboardData || window.clipboardData).getData('text/plain');
+      document.execCommand('insertText', false, t);
+    }
+  });
+  // Enter should not create new blocks in single-line fields
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Enter' && e.target.isContentEditable && e.target.closest('#rows')){ e.preventDefault(); e.target.blur(); }
+  });
+
+  DEFAULT_ROWS.forEach(function(r){ addRow(r); });
+})();
+</script>
+</body>
+</html>
