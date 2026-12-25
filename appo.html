@@ -1,0 +1,2231 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Printing Job Sheet - Owais</title>
+<style>
+:root{--ink:#182230;--muted:#6b7788;--line:#dce2e9;--bg:#f3f6fa;--blue:#225bd5;--yellow:#ffca28;--soft:#f8fafc}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 Arial,Helvetica,sans-serif}.topbar{background:#101b31;color:white;padding:26px max(24px,calc((100% - 1420px)/2));display:flex;align-items:center;justify-content:space-between;gap:20px}.eyebrow{font-size:10px;letter-spacing:2px;color:#a9bddf;font-weight:bold}.topbar h1{margin:4px 0;font-size:29px}.topbar p{margin:0;color:#b9c5d7}.top-actions{display:flex;gap:10px}.btn{border:0;border-radius:7px;background:var(--blue);color:#fff;padding:11px 16px;font-weight:bold;cursor:pointer}.btn.secondary{background:#eaf0fb;color:#234a9c}.btn:hover{filter:brightness(.96)}main{max-width:1420px;margin:24px auto;padding:0 20px}.panel{background:white;border:1px solid var(--line);border-radius:11px;padding:20px;margin-bottom:18px;box-shadow:0 2px 8px #14213a08}.section-head{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:18px}.section-head>div{display:flex;align-items:center;gap:10px}.section-head h2{font-size:17px;margin:0}.step{display:grid;place-items:center;width:27px;height:27px;border-radius:7px;background:#fff3c4;color:#775500;font-weight:bold;font-size:12px}.muted{color:var(--muted);font-size:12px}.form-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:15px}label{display:flex;flex-direction:column;gap:6px;font-size:12px;font-weight:bold;color:#4a5668}.wide{grid-column:span 1}input,select,textarea{width:100%;border:1px solid #ccd5e1;border-radius:6px;padding:10px;background:#fff;color:var(--ink);font:14px Arial}input:focus,select:focus,textarea:focus{outline:2px solid #c9d8ff;border-color:var(--blue)}input[readonly]{background:#f2f5f9;color:#58677c}.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;white-space:nowrap}th{background:#fff0b3;color:#282b31;text-align:left;font-size:11px;padding:11px 9px;border:1px solid #e5d58d}td{padding:7px;border:1px solid var(--line);font-size:12px}td input,td select{min-width:76px;padding:8px 7px;font-size:12px}td .desc{min-width:150px}td .media{min-width:120px}td .size{min-width:95px}td .rate,td .qty{min-width:72px}.amount-cell{font-weight:bold;text-align:right;min-width:85px}.remove{border:0;background:#fff0f0;color:#bd3434;border-radius:5px;padding:7px 9px;cursor:pointer}.table-foot{display:flex;align-items:center;justify-content:space-between;margin-top:12px}.text-btn{border:0;background:none;color:var(--blue);font-weight:bold;cursor:pointer;padding:7px}.bottom-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:18px}.notes-panel textarea{resize:vertical}.summary-line{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:10px 0;border-bottom:1px solid #edf0f4}.summary-line strong{font-size:15px}.summary-line input{max-width:140px;text-align:right}.summary-line.total{font-size:16px;font-weight:bold}.summary-line.total strong{font-size:22px;color:var(--blue)}.summary-line.balance strong{color:#bd5b16}.save-btn{width:100%;margin-top:16px}.save-hint{text-align:center;color:var(--muted);font-size:11px;margin:9px 0 0}.empty{text-align:center;color:var(--muted);padding:22px}.rate-panel summary{cursor:pointer;font-weight:bold}.rates td,.rates th{padding:8px}.small{font-size:11px}footer{text-align:center;color:#8792a2;padding:10px 20px 25px;font-size:11px}
+#printArea{display:none}.sel-sep{width:14px}.sel-info{font-weight:700;color:#225bd5;min-width:78px}.saved-search .text-btn:disabled{opacity:.45;cursor:not-allowed}#savedTable .sel-col{width:36px;min-width:36px;text-align:center}#savedTable input[type=checkbox]{width:17px;height:17px;padding:0;margin:0;cursor:pointer}.saved-search{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:0 0 12px}.saved-search input{flex:1 1 280px;max-width:460px}#savedTable th.g-paid{background:#d6f0e0;border-color:#a9d6bb}#savedTable th.g-bal{background:#ffdcb8;border-color:#e8b98a}#savedTable .g-start{border-left:3px solid #8a96a8}#savedTable td.g-paid{background:#f6fcf8}#savedTable td.g-bal{background:#fff7ee;font-weight:bold;color:#b4540a}.auto-rate{background:#eef4ff!important;color:#1d4da5!important;font-weight:bold}.charge-cell{font-weight:600;text-align:right;min-width:85px}.rate-note{font-size:10px;color:#66758a;white-space:normal;min-width:110px}.saved-actions{white-space:nowrap}.payment-total-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.payment-total-card{border:1px solid var(--line);border-radius:9px;padding:15px;display:flex;flex-direction:column;gap:6px;background:#fbfcfe}.payment-total-card span{font-size:12px;font-weight:bold;color:#536174}.payment-total-card strong{font-size:22px;color:var(--ink)}.payment-total-card small{font-size:11px;color:var(--muted)}.payment-total-card.credit{border-top:3px solid #64748b}.payment-total-card.due{border-top:3px solid #e08b32}.payment-total-card.upi{border-top:3px solid #2864d7}.payment-total-card.cash{border-top:3px solid #21966b}.payment-grand-total{display:flex;justify-content:space-between;align-items:center;margin-top:15px;padding:13px 15px;border-radius:8px;background:#eef4ff;font-weight:bold}.payment-grand-total strong{font-size:20px;color:var(--blue)}
+
+/* Clean item-card layout */
+.items-list{display:grid;gap:14px}.job-item{border:1px solid #d9e1ec;border-radius:12px;background:#fbfcff;padding:15px;box-shadow:0 2px 7px #14213a08}.job-item-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid #e6ebf2}.job-item-title{font-size:13px;font-weight:700;color:#24334b;display:flex;align-items:center;gap:8px}.serial-badge{display:inline-grid;place-items:center;width:27px;height:27px;border-radius:8px;background:#e8efff;color:#225bd5;font-weight:800}.item-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.item-grid.secondary{grid-template-columns:repeat(5,minmax(0,1fr));margin-top:12px;padding-top:12px;border-top:1px dashed #d9e1ec}.job-item label{min-width:0}.job-item input,.job-item select{min-width:0}.item-results{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:12px}.item-result{background:#f0f4fa;border-radius:7px;padding:9px}.item-result span{display:block;color:#64748b;font-size:10px;margin-bottom:3px}.item-result strong{font-size:13px}.job-item .desc{width:100%}.job-item .remove{font-weight:bold}.job-item .auto-rate{width:100%}.item-section{margin-top:13px;padding-top:12px;}.item-section-title{font-size:11px;font-weight:800;color:#516078;letter-spacing:.35px;margin-bottom:9px;text-transform:uppercase}.item-grid.primary{grid-template-columns:repeat(10,minmax(0,1fr))}
+.totalPrints,.svcPrice{font-weight:700}.item-grid.finishing{grid-template-columns:repeat(8,minmax(0,1fr))}.item-grid.noofcut{grid-template-columns:repeat(8,minmax(0,1fr))}.item-grid.extras{grid-template-columns:repeat(8,minmax(0,1fr))}.item-results{grid-template-columns:repeat(6,minmax(0,1fr))}.item-grid.plotter{grid-template-columns:repeat(8,minmax(0,1fr))}.item-grid.shape{grid-template-columns:repeat(8,minmax(0,1fr))}.item-grid.creasing{grid-template-columns:repeat(8,minmax(0,1fr))}.item-grid.pinning{grid-template-columns:repeat(8,minmax(0,1fr))}.item-grid.uv{grid-template-columns:repeat(8,minmax(0,1fr))}.item-grid.wastage{grid-template-columns:repeat(8,minmax(0,1fr))}
+@media(max-width:900px){.item-grid,.item-grid.primary,.item-grid.finishing,.item-grid.extras{grid-template-columns:repeat(2,minmax(0,1fr))}.item-grid.secondary,.item-results{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.item-grid,.item-grid.primary,.item-grid.secondary,.item-grid.finishing,.item-grid.extras,.item-results{grid-template-columns:1fr}.job-item{padding:11px}}
+
+@media(max-width:700px){.payment-total-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:380px){.payment-total-grid{grid-template-columns:1fr}}
+
+@media(max-width:850px){.form-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.bottom-grid{grid-template-columns:1fr}.topbar{padding:20px;align-items:flex-start;flex-direction:column}.top-actions{width:100%}.top-actions button{flex:1}}@media(max-width:480px){main{padding:0 10px;margin:12px auto}.panel{padding:14px}.form-grid{grid-template-columns:1fr}.wide{grid-column:auto}.section-head{align-items:flex-start}.section-head>.muted{display:none}}
+@media print{body{background:#fff}.topbar,main,footer{display:none!important}#printArea{display:block!important;color:#111;font:12px Arial;padding:8px}#printArea h1{font-size:22px;margin:0 0 8px}#printArea .print-meta{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}#printArea table{width:100%;border-collapse:collapse;white-space:normal;margin:10px 0}#printArea th,#printArea td{border:1px solid #999;padding:6px;text-align:left}#printArea th{background:#eee!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}#printArea .print-total{margin-left:auto;width:280px}#printArea .print-total div{display:flex;justify-content:space-between;padding:5px;border-bottom:1px solid #ddd}#printArea .print-footer{margin-top:30px;display:flex;justify-content:space-between}}
+
+
+.service-toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:9px 12px;padding:12px 13px;margin-top:13px;background:#f1f5fb;border:1px solid #dce5f1;border-radius:10px}
+.customSize,.customGsm{margin-top:6px}.customSize[hidden],.customGsm[hidden]{display:none}
+.service-toggle{display:inline-flex;flex-direction:row;align-items:center;gap:7px;font-size:12px;font-weight:800;color:#26364d;margin:0;padding:7px 10px;background:#fff;border:1px solid #d7e0ec;border-radius:7px;white-space:nowrap;cursor:pointer;transition:background .15s,border-color .15s}
+.service-toggle:has(input:checked){background:#eaf1ff;border-color:#8eaceb;color:#1749a8}
+.service-toggle input{width:16px;height:16px;margin:0;accent-color:var(--blue)}
+.job-item .item-section:has(> .service-fields){margin-top:9px;padding-top:0}
+@media(max-width:600px){.service-toolbar{gap:7px;padding:9px}.service-toggle{font-size:11px;padding:6px 8px}}
+.service-fields.service-hidden{display:none!important}
+.price{font-weight:700;background:#fff!important;color:var(--ink)!important}.manualAmount{width:100%;min-width:90px;text-align:right;font-weight:600;padding:8px 7px;font-size:12px}
+@media(max-width:900px){.item-grid.noofcut,.item-grid.plotter,.item-grid.shape,.item-grid.creasing,.item-grid.pinning,.item-grid.uv,.item-grid.wastage,.item-grid.finishing{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.invoice-head{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:2px solid #222;padding-bottom:12px}.invoice-kicker{font-size:10px;letter-spacing:2px;color:#555;font-weight:bold}.invoice-meta{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}.invoice-meta div{border:1px solid #bbb;padding:7px}.invoice-meta b,.invoice-meta span{display:block}.invoice-item{margin:14px 0;break-inside:avoid}.invoice-item h3{font-size:14px;margin:8px 0}.invoice-item table{margin:0!important}.invoice-item th{width:38%;background:#f1f1f1!important}.item-total{text-align:right;font-weight:bold;padding:8px;border-bottom:1px solid #777}.print-total .grand{font-size:16px;font-weight:bold;border-top:2px solid #222}.invoice-notes{margin-top:18px}
+
+@media print{
+ @page{size:auto;margin:10mm}
+ #printArea{display:block!important;color:#182230;font:11px Arial,sans-serif;padding:0}
+ #printArea .job-print-title{display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #25334a;padding:0 0 10px;margin-bottom:12px}
+ #printArea .job-print-kicker{font-size:9px;letter-spacing:1.5px;color:#64748b;font-weight:bold}
+ #printArea h1{font-size:20px;margin:3px 0}
+ #printArea .job-print-number{font-size:13px}
+ #printArea .job-print-meta{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;margin-bottom:12px}
+ #printArea .job-print-item{border:1px solid #cbd5e1;border-radius:7px;padding:9px;margin:10px 0;break-inside:avoid}
+ #printArea .job-print-item-head{display:flex;gap:10px;align-items:center;background:#f1f5fb;padding:7px 9px;margin:-9px -9px 8px;border-bottom:1px solid #dbe3ee}
+ #printArea .job-print-item-head b{background:#e5edff;padding:4px 8px;border-radius:5px}
+ #printArea .job-print-group{margin:7px 0}
+ #printArea .job-print-group h3,#printArea .job-print-summary h3{font-size:10px;margin:5px 0;text-transform:uppercase;color:#536174;letter-spacing:.4px}
+ #printArea .job-print-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+ #printArea .job-print-field{border:1px solid #d5deea;border-radius:5px;padding:5px 7px;min-height:36px;break-inside:avoid}
+ #printArea .job-print-field span{display:block;font-size:9px;color:#64748b;margin-bottom:3px}
+ #printArea .job-print-field strong{font-size:11px;font-weight:600;display:block;overflow-wrap:anywhere}
+ #printArea .job-print-summary{border:1px solid #cbd5e1;border-radius:7px;padding:9px;margin-top:12px;break-inside:avoid}
+ #printArea .job-print-notes{margin-top:9px;padding-top:8px;border-top:1px solid #dbe3ee}
+}
+
+
+@media print{
+  @page{size:A4 portrait;margin:12mm}
+  html,body{background:#fff!important;color:#182230!important}
+  #printArea{display:block!important;padding:0!important;margin:0!important;font:10.5px/1.4 Arial,Helvetica,sans-serif}
+  #printArea .print-sheet{width:100%;color:#182230}
+  #printArea .print-header{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2px solid #243247;padding:0 0 11px;margin-bottom:13px}
+  #printArea .print-kicker{font-size:8px;letter-spacing:2px;font-weight:700;color:#64748b}
+  #printArea .print-header h1{font-size:22px;letter-spacing:.7px;margin:3px 0 1px}
+  #printArea .print-header p{font-size:9px;color:#64748b;margin:0}
+  #printArea .print-code{font-size:15px;font-weight:700;text-align:right;white-space:nowrap}
+  #printArea .print-meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:18px;row-gap:0;margin:0 0 14px}
+  #printArea .print-row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:4px 1px;border-bottom:1px solid #dce2e9;min-width:0}
+  #printArea .print-row span{font-size:9px;color:#64748b;flex:1}
+  #printArea .print-row strong{font-size:10px;font-weight:600;text-align:right;overflow-wrap:anywhere;max-width:65%}
+  #printArea .print-row strong.numeric{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  #printArea .print-section-title{font-size:10px;font-weight:800;letter-spacing:1px;color:#26364d;border-bottom:1px solid #26364d;padding:0 0 5px;margin:12px 0 7px}
+  #printArea .print-item{margin:0 0 13px;break-inside:avoid}
+  #printArea .print-item-heading{display:flex;align-items:baseline;gap:10px;padding:5px 0;border-bottom:1px solid #b9c4d2}
+  #printArea .print-item-heading strong{font-size:10px;letter-spacing:.5px}
+  #printArea .print-item-heading span{font-size:11px;font-weight:700}
+  #printArea .print-group{margin:6px 0 8px;break-inside:avoid}
+  #printArea .print-group h3{font-size:9px;color:#475569;margin:0 0 2px;text-transform:uppercase;letter-spacing:.45px}
+  #printArea .print-rows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px}
+  #printArea .print-summary{margin-top:13px;break-inside:avoid}
+  #printArea .print-summary-rows{width:62%;margin-left:auto}
+  #printArea .print-summary-rows .print-row:last-child{border-top:1.5px solid #243247;border-bottom:2px solid #243247;padding-top:7px;padding-bottom:7px}
+  #printArea .print-summary-rows .print-row:last-child strong{font-size:12px;font-weight:800}
+  #printArea .print-notes{margin-top:13px;padding-top:7px;border-top:1px solid #cbd5e1;break-inside:avoid}
+  #printArea .print-notes strong{font-size:9px;letter-spacing:.5px}
+  #printArea .print-notes p{margin:4px 0 0;white-space:normal}
+  #printArea .print-footer{display:flex;justify-content:space-between;margin-top:22px;padding-top:6px;border-top:1px solid #cbd5e1;color:#64748b;font-size:8px}
+}
+
+
+/* Spreadsheet-style job sheet print layout */
+@media print{
+  @page{size:A4 portrait;margin:8mm}
+  html,body{margin:0!important;padding:0!important;background:#fff!important}
+  body{font-family:Arial,Helvetica,sans-serif!important;color:#111!important}
+  .topbar,main,footer{display:none!important}
+  #printArea{display:block!important;padding:0!important;margin:0!important;color:#111!important;font:10px/1.25 Arial,Helvetica,sans-serif!important}
+  #printArea .sheet-print-wrap{width:100%;margin:0 auto}
+  #printArea .sheet-print-table{width:100%;border-collapse:collapse;table-layout:fixed;white-space:normal;margin:0}
+  #printArea .sheet-print-table td{border:1px solid #d7dce2;padding:3px 3px;height:18px;vertical-align:middle;text-align:left;font-size:8px;overflow-wrap:break-word;word-break:normal}
+  #printArea .sheet-print-table .sheet-title td{border-bottom:0;font-size:15px;height:23px;padding:2px 4px}
+  #printArea .sheet-print-table .sheet-code td{border-top:0;font-size:11px;height:21px;padding:1px 4px}
+  #printArea .sheet-print-table .spacer td{height:15px;border-top:0;border-bottom:0}
+  #printArea .sheet-print-table .spacer.small-gap td{height:8px}
+  #printArea .sheet-print-table .meta-head td{height:16px;color:#344054;font-size:7px}
+  #printArea .sheet-print-table .meta-values td{height:18px;font-size:8px}
+  #printArea .sheet-print-table .column-head td{font-weight:700;font-size:7px;background:#f2f4f7!important;-webkit-print-color-adjust:exact;print-color-adjust:exact;border-top:1px solid #9aa4b2;border-bottom:1px solid #9aa4b2}
+  #printArea .sheet-print-table .main-item td{height:21px}
+  #printArea .sheet-print-table .service-row td{height:19px}
+  #printArea .sheet-print-table .note-row td{height:20px}
+  #printArea .sheet-print-table .num{text-align:right!important;font-variant-numeric:tabular-nums}
+  #printArea .sheet-print-table .summary-row td{height:20px}
+  #printArea .sheet-print-table .summary-row td:nth-last-child(2){font-weight:600}
+  #printArea .sheet-print-table .summary-row.grand td{font-weight:700;border-top:1px solid #7d8794}
+  #printArea .sheet-print-table .summary-row.balance td{font-weight:700}
+  #printArea .sheet-print-table tr{break-inside:avoid;page-break-inside:avoid}
+}
+
+
+/* Popups, toast and storage warning */
+.toast{position:fixed;top:18px;left:50%;transform:translate(-50%,-20px);background:#16a34a;color:#fff;padding:13px 22px;border-radius:9px;font-weight:bold;font-size:14px;box-shadow:0 8px 24px #0003;z-index:9999;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;max-width:92vw;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.popup-overlay{position:fixed;inset:0;background:#0b152866;display:flex;align-items:center;justify-content:center;z-index:10000;padding:16px}
+.popup-box{background:#fff;border-radius:12px;padding:22px 24px;max-width:430px;width:100%;box-shadow:0 14px 40px #0004;border-top:5px solid #16a34a}
+.popup-box.warn{border-top-color:#e08b32}.popup-box.error{border-top-color:#dc2626}
+.popup-box h3{margin:0 0 8px;font-size:18px}.popup-box p{margin:0 0 16px;color:#425066;line-height:1.5}
+.popup-box .btn{width:100%}
+.storage-line{font-size:12px;color:var(--muted);margin:-4px 0 12px}
+.storage-line.warn{background:#fff4e0;color:#8a4b00;border:1px solid #f0c27a;border-radius:8px;padding:10px 12px;font-weight:bold}
+.storage-line.full{background:#fdeaea;color:#a11a1a;border:1px solid #f1a5a5;border-radius:8px;padding:10px 12px;font-weight:bold}
+@media print{.toast,.popup-overlay{display:none!important}}
+
+/* 80 mm slip layout: one compact slip per item */
+@media print{
+ body.slip-mode #printArea{font:11.5px/1.25 Arial,Helvetica,sans-serif!important;color:#000!important}
+ .slip{width:72mm;color:#000;padding:0 0 2mm;break-after:page;page-break-after:always}
+ .slip:last-child{break-after:auto;page-break-after:auto}
+ .slip .s-co{text-align:center;font-size:21px;font-weight:800;line-height:1.1}
+ .slip .s-sub{text-align:center;font-size:11px;font-weight:700;letter-spacing:2px;margin:0 0 3px}
+ .slip .s-meta{border-top:1.5px solid #000;border-bottom:1.5px solid #000;padding:1px 0;margin-bottom:3px}
+ .slip .s-meta .s-row:last-child{border-bottom:0}
+ .slip .s-head3{display:grid;grid-template-columns:1fr auto 1fr;align-items:baseline;column-gap:4px;padding:1px 0 3px;font-size:14px;font-weight:800}
+ .slip .s-head3 .h-l{text-align:left}
+ .slip .s-head3 .h-c{text-align:center;overflow-wrap:anywhere}
+ .slip .s-head3 .h-r{text-align:right;white-space:nowrap}
+ .slip .s-block{break-inside:avoid;page-break-inside:avoid}
+ .slip .s-bar{container-type:inline-size;display:flex;flex-wrap:nowrap;justify-content:space-between;align-items:center;gap:4px;background:#000!important;color:#fff!important;-webkit-print-color-adjust:exact;print-color-adjust:exact;border-radius:6px;padding:3px 6px;margin:0 0 3px;white-space:nowrap;overflow:hidden}
+ .slip .s-bar .b-t{font-size:16px;font-size:5.8cqw;font-weight:800;line-height:1.15;white-space:nowrap;flex:0 0 auto}
+ .slip .s-bar .b-r{font-size:9px;font-size:3.3cqw;font-weight:800;white-space:nowrap;flex:0 1 auto;min-width:0;text-align:right}
+ .slip .s-ln{display:grid;grid-template-columns:31mm 3mm 1fr;align-items:baseline;font-size:11.5px;line-height:1.25;padding:0 2px}
+ .slip .s-ln span{font-weight:400}
+ .slip .s-ln i{font-style:normal;text-align:center}
+ .slip .s-ln strong{font-weight:800;overflow-wrap:anywhere}
+ .slip .s-ln.big{font-size:13px;padding-top:3px}
+ .slip .s-ln .s-blank{border-bottom:1.5px solid #000;min-height:14px}
+ .slip .s-cuthd{font-size:11.5px;font-weight:800;border-bottom:1.5px solid #000;margin:5px 0 1px;padding:0 2px 1px}
+ .slip .s-tear{display:flex;align-items:center;gap:3px;margin:5px 0 4px}
+ .slip .s-tear i{flex:1;border-bottom:1.5px dashed #000}
+ .slip .s-tear b{font-size:10px;font-weight:800;letter-spacing:.3px}
+ .slip .s-dash{border-bottom:1.5px dashed #000;margin:3px 0}
+ .slip .s-itemno{font-weight:800;font-size:12px;padding:1px 0}
+ .slip .s-sec{background:#000!important;color:#fff!important;-webkit-print-color-adjust:exact;print-color-adjust:exact;font-size:11px;font-weight:800;letter-spacing:1px;padding:2px 5px;margin:4px 0 2px}
+ .slip .s-row{display:flex;justify-content:space-between;align-items:baseline;gap:6px;padding:1px 0;border-bottom:1px dotted #000}
+ .slip .s-row span{flex:0 0 auto;font-size:10.5px}
+ .slip .s-row strong{text-align:right;overflow-wrap:anywhere;font-size:12.5px}
+}
+/* Overridden (hand-typed) amounts + batch print */
+.item-result input[readonly],.totalPrints[readonly]{background:#eef1f5!important;cursor:default}
+.manualAmount[data-manual="1"]{background:#fff6d6!important;border-color:#e0a800!important;color:var(--ink)!important}
+@media print{#printArea .print-page{break-after:page;page-break-after:always}#printArea .print-page:last-child{break-after:auto;page-break-after:auto}#printArea .print-name{font:bold 9px Arial,sans-serif;color:#64748b;margin:0 0 3px}}
+
+/* ===== "Print all job sheets": 4 x A6 per A4 sheet (2 x 2) ===== */
+body.a6-mode.a6-measure #printArea{display:block!important;position:absolute!important;left:-10000px;top:0;visibility:hidden}
+body.a6-mode #printArea .a6-page{width:210mm;height:296mm;display:grid;grid-template-columns:105mm 105mm;grid-template-rows:148mm 148mm;overflow:hidden;break-after:page;page-break-after:always}
+body.a6-mode #printArea .a6-page:last-child{break-after:auto;page-break-after:auto}
+body.a6-mode #printArea .a6-cell{box-sizing:border-box;width:105mm;height:148mm;padding:5mm;overflow:hidden;position:relative;background:#fff}
+body.a6-mode #printArea .a6-cell:nth-child(odd){border-right:.25mm dashed #9aa4b2}
+body.a6-mode #printArea .a6-cell:nth-child(-n+2){border-bottom:.25mm dashed #9aa4b2}
+body.a6-mode #printArea .a6-fit{width:440px;transform-origin:0 0;color:#111;font:8px/1.25 Arial,Helvetica,sans-serif}
+body.a6-mode #printArea .print-name{font:bold 7px Arial,sans-serif;color:#64748b;margin:0 0 2px}
+body.a6-mode #printArea .sheet-print-wrap{width:100%;margin:0}
+body.a6-mode #printArea .sheet-print-table{width:100%;border-collapse:collapse;table-layout:fixed;margin:0}
+body.a6-mode #printArea .sheet-print-table td{border:1px solid #d7dce2;padding:2px 3px;height:14px;vertical-align:middle;text-align:left;font-size:8px;overflow-wrap:break-word;word-break:normal}
+body.a6-mode #printArea .sheet-print-table .sheet-title td{border-bottom:0;font-size:13px;height:18px;padding:2px 4px}
+body.a6-mode #printArea .sheet-print-table .sheet-code td{border-top:0;font-size:10px;height:15px;padding:1px 4px}
+body.a6-mode #printArea .sheet-print-table .spacer td{height:7px;border-top:0;border-bottom:0;padding:0}
+body.a6-mode #printArea .sheet-print-table .spacer.small-gap td{height:4px}
+body.a6-mode #printArea .sheet-print-table .meta-head td{height:12px;color:#344054;font-size:6.5px}
+body.a6-mode #printArea .sheet-print-table .column-head td{font-weight:700;font-size:6.5px;height:12px;background:#f2f4f7!important;-webkit-print-color-adjust:exact;print-color-adjust:exact;border-top:1px solid #9aa4b2;border-bottom:1px solid #9aa4b2}
+body.a6-mode #printArea .sheet-print-table .num{text-align:right!important;font-variant-numeric:tabular-nums}
+body.a6-mode #printArea .sheet-print-table .summary-row td:nth-last-child(2){font-weight:600}
+body.a6-mode #printArea .sheet-print-table .summary-row.grand td{font-weight:700;border-top:1px solid #7d8794}
+body.a6-mode #printArea .sheet-print-table .summary-row.balance td{font-weight:700}
+body.a6-mode #printArea .sheet-print-table tr{break-inside:avoid;page-break-inside:avoid}
+.item-total-section{display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap}.clicks-box{min-width:150px}.item-total-box{min-width:220px;background:#e8eefb;border:1px solid #c9d6f2}.item-total-box input{font-weight:700;font-size:15px;background:#fff;cursor:default}
+.sent-pill{background:#d9f3e0!important;color:#0a8f3c!important;border:0!important;border-radius:999px!important;font-weight:700!important;padding:5px 14px!important}
+
+/* ---- Autocomplete / searchable dropdown (Company Name + Job / Description) ---- */
+.ac-box{position:absolute;z-index:9999;background:#fff;border:1px solid #b9c6da;border-radius:8px;box-shadow:0 8px 22px #14213a2e;max-height:250px;overflow-y:auto;padding:4px;display:none;font:14px/1.35 Arial,Helvetica,sans-serif;color:var(--ink)}
+.ac-box.open{display:block}
+.ac-item{padding:8px 10px;border-radius:6px;cursor:pointer;display:flex;flex-direction:column;gap:1px}
+.ac-item .ac-main{font-weight:700}
+.ac-item .ac-sub{font-size:12px;color:var(--muted)}
+.ac-item mark{background:#fff1b8;color:inherit;border-radius:2px;padding:0}
+.ac-item.active,.ac-item:hover{background:#eaf1ff}
+.ac-empty{padding:9px 10px;font-size:12px;color:var(--muted)}
+@media print{.ac-box{display:none!important}}
+
+/* Saved job sheets: about 30 job sheets visible, the rest scroll vertically */
+.saved-panel .table-wrap{overflow-y:auto}
+#savedTable thead th{position:sticky;top:0;z-index:3}
+.slip .s-ln.cuts{font-size:18px;font-weight:800;padding-top:5px;align-items:center}
+.slip .s-ln.cuts span{font-weight:800;white-space:nowrap}
+.slip .s-ln.cuts strong{font-size:34px;line-height:1.05;font-weight:900}
+.item-total-section{display:none!important}
+
+
+/* Payment status totals + Day report: 5 rows visible, rest scroll vertically; sticky header and totals row */
+.payment-totals-panel .table-wrap,.day-report-panel .table-wrap{overflow-y:auto}
+.payment-totals-panel .pay-sheet thead th,.day-report-panel .pay-sheet thead tr:first-child th{position:sticky;top:0;z-index:3}
+.day-report-panel .pay-sheet thead tr:nth-child(2) th{position:sticky;top:var(--h1,34px);z-index:3}
+.payment-totals-panel .pay-sheet tfoot td,.day-report-panel .pay-sheet tfoot td{position:sticky;bottom:0;z-index:2;background:#eef2f9}
+@media print{.payment-totals-panel .table-wrap,.day-report-panel .table-wrap{max-height:none!important;overflow:visible!important}}
+
+/* Customer payments: 5 rows visible, rest scroll; sticky header */
+#payPanel{scroll-margin-top:12px}
+#payForm{display:flex;flex-wrap:nowrap;gap:12px;align-items:flex-end}
+#payForm>label{flex:1 1 0;min-width:0}
+#payForm>label.wide{flex:2 1 0}
+#payForm>label:last-child{flex:0 0 auto;margin-left:auto}
+#payForm .btn{white-space:nowrap}
+@media(max-width:1000px){#payForm{flex-wrap:wrap}#payForm>label{flex:1 1 150px}#payForm>label:last-child{flex:0 0 auto}}
+#payTable thead th,#payTable tr:first-child th{position:sticky;top:0;z-index:2}
+.payCU[hidden]{display:none!important}
+/* Print: wrap long text (Payments Received / Previous Due / Notes / labels) inside the cell */
+#printArea .sheet-print-table td,body.a6-mode #printArea .sheet-print-table td,#sheetImg .sheet-print-table td{white-space:normal!important;overflow-wrap:anywhere;word-break:break-word}
+#printArea .sheet-print-table .summary-row td:first-child,#sheetImg .sheet-print-table .summary-row td:first-child{line-height:1.25}
+/* Payment status totals colours */
+.payment-totals-panel .pay-sheet thead th{background:#e8eefb;color:#182230}
+.payment-totals-panel .pay-sheet thead th:nth-child(4){background:#fde8c8;color:#8a4b00}
+.payment-totals-panel .pay-sheet thead th:nth-child(5){background:#fcd9d9;color:#a11d1d}
+.payment-totals-panel .pay-sheet thead th:nth-child(6){background:#d9ecfb;color:#0b5394}
+.payment-totals-panel .pay-sheet thead th:nth-child(7){background:#d6f2e0;color:#16703a}
+.payment-totals-panel .pay-sheet thead th:nth-child(8){background:#dfe3f7;color:#2a3a8c}
+.payment-totals-panel .pay-sheet td:nth-child(4){background:#fff8ec;color:#8a4b00}
+.payment-totals-panel .pay-sheet td:nth-child(5){background:#fff1f1;color:#a11d1d}
+.payment-totals-panel .pay-sheet td:nth-child(6){background:#f0f8ff;color:#0b5394}
+.payment-totals-panel .pay-sheet td:nth-child(7){background:#effaf3;color:#16703a}
+.payment-totals-panel .pay-sheet td:nth-child(8){background:#f1f3fc;color:#2a3a8c}
+.payment-totals-panel .pay-sheet tfoot td{font-weight:700;border-top:2px solid #b8c4d6}
+
+/* ===== Overall table theme (soft blue headers, tinted rows) ===== */
+th{background:#e3ebf9;color:#1f2f4a;border-color:#c5d3ec;font-weight:700}
+td{border-color:#e1e7f0}
+tbody tr:hover td{background-color:#f3f7ff}
+#savedTable thead th{background:#dbe6f7;color:#1f2f4a;border-color:#bccce6}
+#savedTable th.g-paid{background:#d6f0e0;color:#16703a;border-color:#a9d6bb}
+#savedTable th.g-bal{background:#ffdcb8;color:#9a4607;border-color:#e8b98a}
+#savedTable tbody tr:hover td:not(.g-paid):not(.g-bal){background:#f1f6ff}
+#savedTable td.sel-col{background:#f7f9fd}
+.day-sheet thead tr:first-child th{background:#dbe6f7;border-color:#bccce6}
+.day-sheet thead tr:nth-child(2) th{background:#eef3fc;color:#43587a;font-weight:600}
+.day-sheet tbody tr:nth-child(even) td{background:#f8fafd}
+.day-sheet tbody tr:hover td{background:#eef4ff}
+.day-sheet td:first-child{font-weight:600;color:#1f2f4a}
+.day-sheet tbody td:last-child{background:#effaf3;color:#16703a}
+.day-sheet tfoot td{background:#dbe6f7;font-weight:700;color:#1f2f4a;border-top:2px solid #9fb4d6}
+.day-sheet tfoot td:last-child{background:#cfeedb;color:#11592e}
+.pay-sheet:not(.day-sheet) tbody td:nth-child(-n+3){background:#f8fafd}
+.pay-sheet:not(.day-sheet) tbody td:nth-child(1){font-weight:600;color:#1f2f4a}
+.pay-sheet:not(.day-sheet) tfoot td:nth-child(-n+3){background:#dbe6f7;color:#1f2f4a;font-weight:700}
+.payment-totals-panel .pay-sheet thead th:nth-child(-n+3){background:#dbe6f7;color:#1f2f4a}
+.payment-totals-panel .pay-sheet tfoot td:nth-child(n+4){font-weight:800;filter:brightness(.95)}
+.rates th{background:#e3ebf9}
+.panel{border-top:3px solid #dbe6f7}
+.ico-btn{font-size:16px;line-height:1;padding:5px 6px;border-radius:6px}.ico-btn:hover{background:#e8efff}.saved-actions .sent-pill{padding:5px 6px!important;border-radius:6px!important;background:#d9f3e0!important}
+#printArea .sheet-print-table td.qr-cell,#sheetImg .sheet-print-table td.qr-cell{text-align:center;vertical-align:middle;padding:3px}
+.sheet-print-table img.pay-qr{display:block;margin:0 auto;width:90px;height:90px;object-fit:contain}
+body.a6-mode #printArea .sheet-print-table img.pay-qr{width:52px;height:52px}
+.sheet-print-table .qr-name{font-weight:700;font-size:11px;line-height:1.3;margin-top:3px}
+.sheet-print-table .qr-pay{font-size:9px;line-height:1.3}
+body.a6-mode #printArea .sheet-print-table .qr-name{font-size:8px;margin-top:1px}
+body.a6-mode #printArea .sheet-print-table .qr-pay{font-size:7px}
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<style>
+#sheetImg{position:fixed;left:-10000px;top:0;width:540px;background:#fff;padding:12px;color:#111;font:10px/1.25 Arial,Helvetica,sans-serif}
+#sheetImg .print-name{font:bold 9px Arial,sans-serif;color:#64748b;margin:0 0 3px}
+#sheetImg .sheet-print-table{width:100%;border-collapse:collapse;table-layout:fixed;white-space:normal;margin:0}
+#sheetImg .sheet-print-table td{border:1px solid #d7dce2;padding:4px;height:20px;vertical-align:middle;text-align:left;font-size:9px;overflow-wrap:break-word;background:#fff}
+/* WhatsApp / PDF image: keep Previous Due + Payments Received lines compact so each entry stays on one line (matches print) */
+#sheetImg .sheet-print-table td.pay-notes{font-size:8px;line-height:1.3;padding:4px 3px;overflow-wrap:break-word!important;word-break:normal!important}
+#sheetImg .sheet-title td{border-bottom:0;font-size:16px;height:24px}
+#sheetImg .sheet-code td{border-top:0;font-size:12px;height:22px}
+#sheetImg .spacer td{height:12px;border-top:0;border-bottom:0}
+#sheetImg .spacer.small-gap td{height:6px}
+#sheetImg .meta-head td{height:16px;color:#344054;font-size:8px}
+#sheetImg .column-head td{font-weight:700;font-size:8px;background:#f2f4f7;border-top:1px solid #9aa4b2;border-bottom:1px solid #9aa4b2}
+#sheetImg .num{text-align:right!important}
+#sheetImg .summary-row td:nth-last-child(2){font-weight:600}
+#sheetImg .summary-row.grand td,#sheetImg .summary-row.balance td{font-weight:700}
+</style>
+</head>
+<body>
+<header class="topbar"><div><div class="eyebrow">PRINT PRODUCTION</div><h1>Amazon Digitals - Job Sheets & Reports</h1><p>Printing, finishing and payment record</p></div><div class="top-actions"><button class="btn" id="goPay" type="button" style="background:var(--yellow);color:#182230">Advance / Old Due Payment</button></div></header>
+<main>
+<section class="panel">
+  <div class="section-head"><div><span class="step">01</span><h2>Job details</h2></div><span class="muted">Enter customer and job information</span></div>
+  <div class="form-grid">
+    <label>Job sheet No.<input id="jobNo" readonly></label>
+    <label>Date<input id="jobDate" type="date" readonly></label>
+    <label class="wide">Company Name<input id="companyName" placeholder="Type to search company, or enter a new one (optional)" autocomplete="off"></label>
+    <label class="wide">* Customer name<input id="customer" placeholder="Enter customer name"></label>
+    <label>* Mobile number<input id="mobile" type="tel" inputmode="numeric" pattern="[6-9][0-9]{9}" autocomplete="off" title="10 digits, starting with 6, 7, 8 or 9" placeholder="10-digit mobile number"></label>
+    <label>* Created by<select id="createdBy"><option>Owais</option><option>Other</option></select></label>
+    <label id="createdByOtherWrap" style="display:none">* Created by (name)<input id="createdByOther" placeholder="Enter name"></label>
+
+    
+  </div>
+</section>
+<section class="panel">
+ <div class="section-head"><div><span class="step">02</span><h2>Job items</h2></div></div>
+ <div class="items-list" id="itemsBody"></div>
+<div class="table-foot"><span class="muted">Lamination, creasing, cuts, plotter cutting and UV charges are calculated automatically from the quantity. Other amounts are entered manually. Any amount can also be typed over to override it (it turns yellow); changing its quantity or price recalculates it.</span><button class="btn" id="addRowBottom">＋ Add item</button></div>
+</section>
+<section class="bottom-grid">
+ <section class="panel notes-panel"><div class="section-head"><div><span class="step">03</span><h2>Payment Notes</h2></div></div><label>Instructions / delivery notes<textarea id="notes" rows="4" placeholder="Special instructions, delivery date, etc."></textarea></label></section>
+ <section class="panel total-panel"><div class="section-head"><div><span class="step">04</span><h2>Bill summary</h2></div></div><div class="summary-line"><span>Items subtotal</span><strong id="subtotal">₹0.00</strong></div><div class="summary-line"><label for="discount">Discount (₹)</label><input id="discount" type="number" min="0" value="0"></div><div class="summary-line total"><span>Grand total</span><strong id="grandTotal">₹0.00</strong></div><div class="summary-line"><label for="received">Amount received (₹)</label><input id="received" type="number" min="0" value="0"></div><div class="summary-line balance"><span>Balance due</span><strong id="balance">₹0.00</strong></div>
+  <label>Payment status<select id="payment"><option>Credit</option><option>DUE</option><option>UPI</option><option>CASH</option><option>UPI + Cash</option></select></label>
+  <div id="splitPay" style="display:none"><div class="summary-line"><label for="upiAmount">UPI amount (₹)</label><input id="upiAmount" type="number" min="0" value="0"></div><div class="summary-line"><label for="cashAmount">Cash amount (₹)</label><input id="cashAmount" type="number" min="0" value="0"></div></div>
+  <button class="btn save-btn" id="saveJob">Save job sheet</button><p class="save-hint" id="saveHint">Jobs are saved in this browser.</p></section>
+</section>
+
+<section class="panel saved-panel"><div class="section-head"><div><span class="step">04</span><h2>Saved job sheets (<span id="savedCount">0</span>)</h2></div><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><select id="printDate" aria-label="Print date" style="width:auto;padding:7px 9px"></select><button class="text-btn" id="printAll">Print all job sheets</button><button class="text-btn" id="exportXlsx">Export merged Excel (.xlsx)</button><button class="text-btn" id="exportGsheet">Export to Google Sheets</button></div></div><div class="muted" style="margin:-8px 0 12px">Shared job and payment details are merged across each job's item rows. Each item and its service details appear on a separate row.</div><div class="saved-search"><input id="savedSearch" type="search" placeholder="🔍 Search by Job No, Customer, Company, Mobile or Payment Status" autocomplete="off" aria-label="Search saved job sheets"><button class="text-btn" id="savedSearchClear" type="button">Clear</button><span class="sel-sep"></span><span class="sel-info" id="selInfo">0 selected</span><button class="text-btn" id="exportSelected" type="button">Export selected (Excel)</button><button class="text-btn" id="printSelectedA6" type="button">Print selected – A6 (4 per page)</button><button class="text-btn" id="unselectAll" type="button">Unselect all</button><span class="muted" id="savedSearchInfo" style="flex-basis:100%"></span></div><div class="table-wrap"><table id="savedTable"><thead id="savedHead"></thead><tbody id="savedBody"><tr><td class="empty">No saved job sheets yet.</td></tr></tbody></table></div></section>
+<section class="panel" id="payPanel"><div class="section-head"><div><span class="step">05</span><h2>Customer payments (advance / part payment)</h2></div><span class="muted">Record money received from a mobile number without a job, or part-payment of earlier Credit / Due. It is deducted in "Previous Pending Balance" when printing.</span></div>
+ <div style="margin-bottom:8px"><button class="text-btn" type="button" id="payRefresh">Refresh payments</button> <span class="muted" id="paySyncStatus"></span></div>
+ <div class="form-grid" id="payForm"><label>* Date<input id="payDate" type="date"></label><label>* Mobile number<input id="payMobile" type="tel" inputmode="numeric" autocomplete="off" placeholder="10-digit mobile number"></label><label>Customer name<input id="payCustomer" placeholder="Customer name"></label><label>Mode<select id="payMode"><option>Cash</option><option>UPI</option><option>Cash + UPI</option></select></label><label>* Amount received (₹)<input id="payAmount" type="number" min="0" step="0.01"></label><label class="payCU" hidden>Cash amount (₹)<input id="payCash" type="number" min="0" step="0.01"></label><label class="payCU" hidden>UPI amount (₹)<input id="payUpi" type="number" min="0" step="0.01"></label><label class="wide">Note (optional)<input id="payNote" placeholder="e.g. Advance for wedding cards"></label><label>&nbsp;<button class="btn" id="payAdd" type="button">Add payment</button></label></div>
+ <div id="payInfo" class="muted" style="margin:8px 0;font-weight:700"></div>
+ <div id="payScroll" style="overflow-y:auto;overflow-x:auto;max-height:228px"><table id="payTable" style="width:100%;border-collapse:collapse;font-size:13px"></table></div></section>
+<section class="panel payment-totals-panel"><div class="section-head"><div><span class="step">06</span><h2>Payment status totals</h2></div><span style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><span class="muted">Date-wise total of saved job sheets, grouped by payment status. Customer payments (advance / old due) are included in UPI and Cash</span><select id="exportModePay" aria-label="Export type" style="width:auto;padding:7px 9px"><option value="date">Date wise</option><option value="month">Month wise</option></select><button type="button" class="text-btn" id="exportPay" style="font-weight:bold;color:var(--blue)">Export Excel (.xlsx)</button></span></div><div class="table-wrap"><table class="pay-sheet"><thead><tr><th>Date</th><th>Created By</th><th>Job sheets</th><th>Credit</th><th>Due</th><th>UPI</th><th>Cash</th><th>Total</th></tr></thead><tbody id="payBody"></tbody><tfoot id="payFoot"></tfoot></table></div></section>
+
+<section class="panel day-report-panel"><div class="section-head"><div><span class="step">07</span><h2>Day report</h2></div><span style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><span class="muted">Date-wise quantity and amount of prints and each service, with total price</span><select id="exportModeDay" aria-label="Export type" style="width:auto;padding:7px 9px"><option value="date">Date wise</option><option value="month">Month wise</option></select><button type="button" class="text-btn" id="exportDay" style="font-weight:bold;color:var(--blue)">Export Excel (.xlsx)</button></span></div><div class="table-wrap"><table class="pay-sheet day-sheet"><thead id="dayHead"></thead><tbody id="dayBody"></tbody><tfoot id="dayFoot"></tfoot></table></div></section>
+
+
+<section class="panel" id="monthStmtPanel"><div class="section-head"><div><span class="step">08</span><h2>Monthly statement</h2></div><span style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><span class="muted">Read from the Google Sheet (job sheets + Payments sheet)</span><select id="msAccount" aria-label="Account" style="width:auto;padding:7px 9px"></select><input id="msMonth" type="month" style="width:auto;padding:7px 9px" aria-label="Month"><button type="button" class="text-btn" id="msLoad" style="font-weight:bold;color:var(--blue)">Show statement</button></span></div>
+ <div id="msStatus" class="muted" style="margin:6px 0"></div>
+ <div class="table-wrap"><table id="msTable" style="width:100%;border-collapse:collapse;font-size:14px"></table></div></section>
+</main>
+<div id="printArea"></div>
+<footer>All Rights Reserved. <a href="https://brandpoint.in/" target="_blank" style="color: #8792a2; text-decoration: none;"> © Brand Point.</a></footer>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+/* ===== Per-person file settings =====
+   name  : person this file is for (first option of "Created by", used in print code 100-Name-Mobile)
+   start : first Job Sheet No.
+   passMult : password = last 4 digits of (Job No * passMult * 9 + 1983 + today's DDMM) */
+const OWNER={name:'Owais',key:'owais',start:5000,passMult:5};
+const SHEETS_QUEUE_KEY='sheetsPending_'+OWNER.key;
+const STORE='printingJobSheets_'+OWNER.key+'_v1';
+const COUNTER='printingJobSheets_'+OWNER.key+'_nextNo_v1';
+const LASTNO_KEY='printingJobSheets_'+OWNER.key+'_lastSavedNo_v1';
+let jobs=JSON.parse(localStorage.getItem(STORE)||'[]');
+const PAYSTORE='printingJobSheets_'+OWNER.key+'_payments_v1';
+let payments=(()=>{try{return JSON.parse(localStorage.getItem(PAYSTORE)||'[]')}catch(e){return[]}})();
+// cash / UPI split of a payment (older records without the split are derived from Mode)
+function payCU(p){const a=Number(p.amount)||0;if(p.cashAmount!==undefined||p.upiAmount!==undefined)return[Number(p.cashAmount)||0,Number(p.upiAmount)||0];return[p.mode==="Cash"?a:0,p.mode==="UPI"?a:0]}
+let editingJobNo=null;
+let lastSavedJobNo=localStorage.getItem(LASTNO_KEY)||null;
+const money=n=>'₹'+(Number(n)||0).toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2});
+const fmt=n=>(Number(n)||0).toFixed(2);
+
+// Job No. Change  
+
+function nextNo(){
+ const maxSaved=jobs.reduce((m,j)=>Math.max(m,Number(j.jobNo)||0),OWNER.start-1);
+ let stored=Number(localStorage.getItem(COUNTER))||OWNER.start;
+ if(stored<=maxSaved)stored=maxSaved+1;
+ return String(stored);
+}
+function today(){const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+
+/* Base paper/printing rates transcribed from the supplied rate card.
+   A blank rate means the supplied card does not list that combination. */
+function paperRate(media,size,side,qty){
+ const q=Number(qty)||0, up=q<=10, z=String(size||'').toUpperCase().replace(/\s/g,'');
+ const rates={
+  'Paper':{'13X19':up?[10,15]:[7,13],'13X30':[25,35],'13X40':[35,45]},
+  '170 GSM':{'13X19':up?[10,15]:[8,14]},
+  'Card':{'13X19':up?[10,15]:[9,15],'13X30':[30,40],'13X40':[45,55]},
+  '350 GSM':{'13X19':[15,20]},
+  'Special Card':{'13X19':[20,25]},
+  'Trump 125mc':{'13X19':[25,30]}, 'Trump 200mc':{'13X19':[30,40]},
+  'Normal Sticker':{'13X19':up?[10,null]:[9,null]},
+  'Thick Sticker':{'13X19':q>10?[12,11]:[null,null]},
+  'PVC Sticker':{'13X19':up?[25,null]:[22,null]},
+  'Transparent Sticker':{'13X19':up?[25,null]:[22,null]},
+  'Customer Card':{'13X19':q>10?[6,12]:[null,null],'13X30':[20,30],'13X40':[25,35]},
+  'OHP':{'13X19':[30,null]}, 'A4 Gate Way':{'A4':[20,null]},
+  'A3 Gateway':{'A3':[25,null]}, '13X19 Gateway':{'13X19':[30,null]}
+ };
+ const row=rates[media]?.[z]; if(!row)return null;
+ const value=row[side==='F/B'?1:0]; return value==null?null:value;
+}
+// Confirmed service pricing formulas supplied by the user.
+function laminationCharge(type,qty){
+ const q=Math.max(0,Number(qty)||0);if(!type||q===0)return 0;
+ if(type==='Matt')return q<=50?150:150+(q-50)*3;
+ if(type==='Glass')return q<=50?150:150+(q-50)*2.5;
+ if(type==='Velvet')return q<=20?250:250+(q-20)*10;
+ return 0;
+}
+function plotterCharge(qty){
+ const q=Math.max(0,Number(qty)||0);if(q===0)return 0;
+ return q<=10?150:150+(q-10)*10;
+}
+function uvCharge(qty){
+ const q=Math.max(0,Number(qty)||0);if(q===0)return 0;
+ return q<=40?800:800+(q-40)*30;
+}
+function cutsCharge(cuts){return Math.max(0,Number(cuts)||0)*50}
+const CUT_RATE=50; // default Cut Price per cut
+function creasingCharge(type,qty){
+ const q=Math.max(0,Number(qty)||0);if(!type||q===0)return 0;
+ if(q>1000)return 'Confirm Rate';
+ const band=q<200?0:q<500?1:2;
+ const rates={Single:[150,200,300],Double:[200,250,400],Triple:[250,300,500],Multiple:[300,350,550]};
+ return rates[type]?.[band]??0;
+}
+function pinningCharge(qty){
+ const q=Math.max(0,Number(qty)||0);if(q===0)return 0;
+ if(q<=20)return 200;if(q<=50)return 300;if(q<=100)return 400;return 0;
+}
+function optionsHtml(items,selected,placeholder='Select'){
+ return `<option value="">${placeholder}</option>`+items.map(x=>`<option value="${esc(x)}" ${selected===x?'selected':''}>${esc(x)}</option>`).join('');
+}
+const MEDIA_CONFIG={
+ 'Paper':{gsm:['80','90','100','120','170'],sizes:['12.5X18','13X19','13X25','13X30','13X40'],sides:['O/S','F/B']},
+ 'Card':{gsm:['220','250','300','350','400','Special','Customer'],sizes:['12.5X18','13X19','13X25','13X30','13X40'],sides:['O/S','F/B']},
+ 'Special Paper':{gsm:['80','90','100','120','170','220','250','300','350','400','Custom GSM'],sizes:['12.5X18','13X19','13X25','13X30','13X40'],sides:['O/S','F/B']},
+ 'Cyber XL':{gsm:['250','300','350','400','Custom GSM'],sizes:['12.5X18','13X19','13X25','13X30','13X40'],sides:['O/S','F/B']},
+ 'Butter Paper':{gsm:['80','90','100'],sizes:['12.5X18','13X19'],sides:['O/S']},
+ 'Sticker':{gsm:['Normal','Thick','PVC','Transparent'],sizes:['13X19'],sides:['O/S','F/B']},
+ 'Film OHP':{gsm:['OHP'],sizes:['13X19'],sides:['O/S']},
+ 'Gateway':{gsm:['Gateway'],sizes:['13X19','A3','A4'],sides:['O/S','F/B']},
+ 'Trump':{gsm:['125 MC','180 MC','200 MC'],sizes:['13X19'],sides:['O/S','F/B']},
+ 'Bond Paper':{gsm:['100 GSM'],sizes:['12X17'],sides:['O/S','F/B']},
+ 'None':{gsm:['None'],sizes:['None'],sides:['None']}
+};
+function populateDependent(tr,keep=false){
+ const media=tr.querySelector('.media').value,cfg=MEDIA_CONFIG[media];
+ const gsm=tr.querySelector('.gsm'),size=tr.querySelector('.size'),side=tr.querySelector('.side');
+ const isNone=media==='None';
+ if(isNone){const pa=tr.querySelector('.paperAmount');if(pa)delete pa.dataset.manual}
+ const DEF=({'Butter Paper':{side:'O/S'},'Sticker':{size:'13X19',side:'O/S'},'Film OHP':{gsm:'OHP',size:'13X19',side:'O/S'},'Gateway':{gsm:'Gateway',side:'O/S'}})[media]||{};
+ const oldGsm=isNone?'None':keep?gsm.value:(DEF.gsm||''),oldSize=isNone?'None':keep?size.value:(DEF.size||''),oldSide=isNone?'None':keep?side.value:(DEF.side||'');
+ gsm.innerHTML=optionsHtml(isNone?['None']:cfg?[...cfg.gsm.filter(g=>g!=='Customer'),...(keep&&oldGsm==='Customer Sheet'?['Customer Sheet']:[])]:[],oldGsm,cfg?'Select GSM':'Select media first');
+ size.innerHTML=optionsHtml(cfg?(isNone?cfg.sizes:[...cfg.sizes,'Custom']):[],oldSize,cfg?'Select size':'Select media first');
+ side.innerHTML=optionsHtml(cfg?.sides||[],oldSide,cfg?'Select side':'Select media first');
+ // Media "None": GSM, Size and O/S or F/B are set to "None" and locked.
+ gsm.disabled=size.disabled=side.disabled=isNone;
+ // Print Qty and Price per Print are not needed for "None": clear and lock them too.
+ const qtyEl=tr.querySelector('input.qty'),priceEl=tr.querySelector('input.price');
+ if(qtyEl&&priceEl){if(isNone){qtyEl.value='';priceEl.value=''}qtyEl.disabled=priceEl.disabled=isNone}
+ const setsEl=tr.querySelector('input.sets');if(setsEl){if(isNone)setsEl.value='1';setsEl.disabled=isNone}
+ syncSizeLock(tr);
+}
+// GSM "Customer Sheet": Media Size stays active.
+function syncSizeLock(tr){
+ const media=tr.querySelector('.media').value;if(media==='None'){syncCustomSize(tr);return}
+ tr.querySelector('.size').disabled=false;
+ syncCustomSize(tr);
+}
+// Media Size "Custom": show a text box so the exact size can be typed in (works for every Media Type).
+function syncCustomGsm(tr){
+ const g=tr.querySelector('.gsm'),box=tr.querySelector('.customGsm');if(!box)return;
+ const on=g.value==='Custom GSM'&&!g.disabled;
+ box.hidden=!on;if(!on)box.value='';
+}
+function gsmText(tr){
+ const g=val(tr,'.gsm');if(g!=='Custom GSM')return g;
+ const c=val(tr,'.customGsm').trim();return c?c:'Custom GSM';
+}
+function syncCustomSize(tr){
+ syncCustomGsm(tr);
+ const size=tr.querySelector('.size'),box=tr.querySelector('.customSize');if(!box)return;
+ const on=size.value==='Custom'&&!size.disabled;
+ box.hidden=!on;if(!on)box.value='';
+}
+// Total Clicks = Sets x Media Size Clicks x Print Qty x (O/S = 1, F/B = 2).
+// Media size clicks use the larger dimension (decimals allowed): up to 19in = 1, above 19 to 38in = 2, above 38in = 3.
+function sizeClicks(size){
+ const t=String(size||'').toUpperCase();
+ const n=(t.match(/\d+(?:\.\d+)?|\.\d+/g)||[]).map(Number).filter(x=>x>0);
+ if(!n.length)return /^\s*A[2-6]\b/.test(t)?1:0;
+ const L=Math.max(...n);
+ return L<=19?1:L<=38?2:3;
+}
+function totalClicks(sets,size,qty,side){
+ const q=Number(qty)||0,st=Math.floor(Number(sets))||1,sc=sizeClicks(size),m=String(side||'').trim().toUpperCase()==='F/B'?2:1;
+ return q>0&&sc>0?st*sc*q*m:0;
+}
+function sizeText(tr){
+ const s=val(tr,'.size');if(s!=='Custom')return s;
+ const c=val(tr,'.customSize').trim();return c?c:'Custom';
+}
+function rateMediaFor(media,gsm,size){
+  if(media==='Paper')return gsm==='170'?'170 GSM':'Paper';
+  if(media==='Card')return gsm==='350'?'350 GSM':gsm==='Special'?'Special Card':gsm==='Customer'?'Customer Card':'Card';
+  if(media==='Sticker')return ({Normal:'Normal Sticker',Thick:'Thick Sticker',PVC:'PVC Sticker',Transparent:'Transparent Sticker'})[gsm]||'';
+  if(media==='Film OHP')return 'OHP';
+  if(media==='Gateway')return size==='A4'?'A4 Gate Way':size==='A3'?'A3 Gateway':'13X19 Gateway';
+  if(media==='Trump')return gsm==='125 MC'?'Trump 125mc':gsm==='200 MC'?'Trump 200mc':'';
+  return '';
+}
+function addRow(data={}){
+ // Older saved sheets used Glossy/Matte; map them to the new names.
+ const legacyLam={Glossy:'Glass',Matte:'Matt'};
+ if(legacyLam[data.lamination])data={...data,lamination:legacyLam[data.lamination]};
+ if(data.fieldValues&&legacyLam[data.fieldValues.lamination])data={...data,fieldValues:{...data.fieldValues,lamination:legacyLam[data.fieldValues.lamination]}};
+ const tr=document.createElement('div');tr.className='job-item';
+ const mediaOptions=Object.keys(MEDIA_CONFIG);
+ tr.innerHTML=`
+  <div class="job-item-head"><div class="job-item-title"><span class="serial-badge item-serial">1</span> Job Item <span class="item-code" style="font:700 13px Consolas,Menlo,monospace;color:#24334b"></span><button type="button" class="text-btn copyItem" title="Copy this job item details" aria-label="Copy job item details" style="font-size:18px;padding:2px 8px">📋</button></div><button type="button" class="remove" title="Remove item">Remove ✕</button></div>
+  <div class="item-section" style="margin-top:0;padding-top:0;border-top:0">
+   
+   
+  </div>
+  <div class="item-section">
+   
+   <div class="item-grid primary">
+  <label>* Job / Description<input class="desc" placeholder="e.g. Visiting cards, menu, brochure" value="${esc(data.description||'')}"></label>
+    <label>Media Type<select class="media">${optionsHtml(mediaOptions,data.media,'Select media')}</select></label>
+    <label>Media GSM<select class="gsm"></select><input class="customGsm" type="text" placeholder="Enter custom GSM e.g. 450" hidden></label>
+    <label>Media Size<select class="size"></select><input class="customSize" type="text" placeholder="Enter custom size e.g. 10X14" hidden></label>
+    <label>O/S or F/B<select class="side"></select></label>
+    <label>Pages In Set<input class="sets" type="number" min="1" step="1" inputmode="numeric" value="${data.sets||data.fieldValues?.sets||1}"></label>
+    <label>Qty / No.of Sets<input class="qty" type="number" min="0" value="${data.qty??''}"></label>
+    <label>Total Prints<input class="totalPrints" type="text" inputmode="numeric" readonly tabindex="-1" value="${data.totalPrints??''}" aria-label="Total Prints"></label>
+  <label>Price / Print<input class="price" type="number" min="0" value="${data.price??''}"></label>
+    <div class="item-result"><span>Paper amount</span><input class="manualAmount paperAmount" type="number" min="0" step="0.01" value="${data.paperAmount??''}" aria-label="Paper amount"></div>
+   </div>
+  </div>
+  
+
+  <div class="item-section">
+  
+   <label class="service-toggle"><input type="checkbox" data-service="finishing" ${(data.services?.finishing ?? !!data.lamination) ? 'checked' : ''}> Lamination</label>
+   <div class="item-grid finishing service-fields">
+    <label></label><label></label>
+    <label>Lamination Type<select class="lamination">${optionsHtml(['Matt','Glass','Velvet'],data.lamination,'Select type')}</select></label>
+    <label>Lamination Qty<input class="lamQty" type="number" min="0" value="${data.lamQty??''}"></label>
+    <label>O/S or F/B<select class="lamSide">${optionsHtml(['O/S','F/B'],data.lamSide,'Select side')}</select></label>
+    <label>Total (O/S=Qty, F/B=Qty×2)<input class="lamTotal" type="number" min="0" value="${data.lamTotal??''}" readOnly></label>
+    <label>Lamination Price<input class="manualAmount svcPrice lamPrice" type="text" inputmode="decimal" value="${data.lamPrice??''}" aria-label="Lamination Price"></label>
+    <div class="item-result"><span>Lamination charge</span><input class="manualAmount auto-rate lamCharge" readonly tabindex="-1" type="number" min="0" step="0.01" value="${data.laminationCharge??''}" aria-label="Lamination charge"></div>
+   </div>
+  </div>
+  <div class="item-section">
+<label class="service-toggle"><input type="checkbox" data-service="creasing" ${(data.services?.creasing ?? !!data.creasing) ? 'checked' : ''}> Creasing</label>
+   <div class="item-grid creasing service-fields">
+    <label></label><label></label><label></label><label></label>
+    <label>Creasing Type<select class="creasing">${optionsHtml(['Single','Double','Triple','Multiple'],data.creasing,'Select type')}</select></label>
+    <label>Creasing Qty<input class="creaseQty" type="number" min="0" placeholder="0" value="${data.creaseQty??''}"></label>
+    <label>Creasing Price<input class="manualAmount svcPrice creasePrice" type="text" inputmode="decimal" value="${data.creasePrice??''}" aria-label="Creasing Price"></label>
+    <div class="item-result"><span>Creasing charge</span><input class="manualAmount auto-rate creasingCharge" readonly tabindex="-1" type="text" inputmode="decimal" value="${data.creasingCharge??''}" aria-label="Creasing charge"></div>
+   </div>
+  </div>
+  <div class="item-section">
+   
+   <label class="service-toggle"><input type="checkbox" data-service="noofcut" ${(data.services?.noofcut ?? Number(data.cutting||0)>0) ? 'checked' : ''}> No Of Cuts</label>
+   <div class="item-grid noofcut service-fields">
+    <label></label><label></label><label></label><label></label><label></label>
+    <label>No. of Cuts<input class="cutting" type="number" min="0" placeholder="0" value="${data.cutting??''}"></label>
+    <label>Cut Price<input class="manualAmount svcPrice cutPrice" type="text" inputmode="decimal" value="${data.cutPrice??''}" aria-label="Cut Price"></label>
+    <div class="item-result"><span>Cutting charge</span><input class="manualAmount auto-rate cutCharge" readonly tabindex="-1" type="number" min="0" step="0.01" value="${data.cuttingCharge??''}" aria-label="Cutting charge"></div>
+   </div>
+  </div>
+  
+  <div class="item-section">
+   
+    <label class="service-toggle"><input type="checkbox" data-service="plotter" ${(data.services?.plotter ?? Number(data.plotter||0)>0) ? 'checked' : ''}> Plotter Cutting</label>
+   <div class="item-grid plotter service-fields">
+    <label></label><label></label><label></label><label></label><label></label>
+    <label>Plotter Cutting Qty<input class="plotter" type="number" min="0" placeholder="0" value="${data.plotter??''}"></label>
+    <label>Plotter Cutting Price<input class="manualAmount svcPrice plotPrice" type="text" inputmode="decimal" value="${data.plotPrice??''}" aria-label="Plotter Cutting Price"></label>
+    <div class="item-result"><span>Plotter charge</span><input class="manualAmount auto-rate plotCharge" readonly tabindex="-1" type="number" min="0" step="0.01" value="${data.plotterCharge??''}" aria-label="Plotter charge"></div>
+   </div>
+  </div>
+  <div class="item-section">
+<label class="service-toggle"><input type="checkbox" data-service="pinning" ${(data.services?.pinning ?? Number(data.pinQty||0)>0) ? 'checked' : ''}> Post Production</label>
+   <div class="item-grid pinning service-fields">
+    <label></label>
+    <label></label><label></label><label></label><label>Post Production<select class="postProduction">${optionsHtml(['Center pinning','Perfect','Case binding','Pasting','Sheet to Sheet Pasting','Hole Punch','Round Corner','Thredding','Taping'],data.postProduction,'Select service')}</select></label><label>Qty<input class="pinQty" type="number" min="0" placeholder="0" value="${data.pinQty??''}"></label><label>Price<input class="pinPrice" type="number" min="0" placeholder="0" value="${data.pinPrice??''}"></label>
+    <div class="item-result"><span>Production charges</span><input class="manualAmount pinningCharge" readonly tabindex="-1" type="number" min="0" step="0.01" value="${data.pinningCharge??''}" aria-label="Production charges"></div>
+</div>
+  </div>
+  <div class="item-section">
+<label class="service-toggle"><input type="checkbox" data-service="uv" ${(data.services?.uv ?? Number(data.uv||0)>0) ? 'checked' : ''}> UV</label>
+   <div class="item-grid uv service-fields">
+    <label></label><label></label>
+    <label>UV Type<select class="uvType">${optionsHtml(['Gold','Silver','Spot','RoseGold'],data.uvType,'Select UV')}</select></label>
+    <label>UV Qty<input class="uv" type="number" min="0" placeholder="0" value="${data.uv??''}"></label>
+    <label>O/S or F/B<select class="uvSide">${optionsHtml(['O/S','F/B'],data.uvSide,'Select side')}</select></label>
+    <label>Total (O/S=Qty, F/B=Qty×2)<input class="uvTotal" type="number" min="0" value="${data.uvTotal??''}" readOnly></label>
+    <label>UV Price<input class="manualAmount svcPrice uvPrice" type="text" inputmode="decimal" value="${data.uvPrice??''}" aria-label="UV Price"></label>
+    <div class="item-result"><span>UV charge</span><input class="manualAmount auto-rate uvCharge" readonly tabindex="-1" type="number" min="0" step="0.01" value="${data.uvCharge??''}" aria-label="UV charge"></div>
+   </div>
+  </div>
+  <div class="item-section">
+<label class="service-toggle"><input type="checkbox" data-service="wastage" ${(data.services?.wastage ?? Number(data.wastage||0)>0) ? 'checked' : ''}> Wastage Prints</label>
+   <div class="item-grid wastage service-fields">
+    <label></label>
+    <label></label><label></label><label></label><label></label><label>Wastage Prints Qty<input class="wastage" type="number" min="0" value="${data.wastage??''}"></label><label>Wastage Prints Price<input class="wastagePrice" type="number" min="0" value="${data.wastagePrice??''}"></label>
+    <div class="item-result"><span>Wastage charge</span><input class="manualAmount wastageCharge" readonly tabindex="-1" type="number" min="0" step="0.01" value="${data.wastageCharge??''}" aria-label="Wastage charge"></div>
+</div>
+
+  </div>
+  <div class="item-section">
+   <label class="service-toggle"><input type="checkbox" data-service="others" ${(data.services?.others ?? !!(data.otherText||data.otherQty||data.otherPrice||data.otherCharge)) ? 'checked' : ''}> Others</label>
+   <div class="item-grid extras others service-fields">
+    <label></label><label></label><label></label><label></label><label>Other details<input class="otherText" placeholder="Enter other work" value="${esc(data.otherText||'')}"></label>
+    <label>Qty<input class="otherQty" type="number" min="0" value="${data.otherQty??''}"></label>
+    <label>Price<input class="otherPrice" type="number" min="0" value="${data.otherPrice??''}"></label>
+    <div class="item-result"><span>Other charges</span><input class="manualAmount otherCharge" readonly tabindex="-1" type="number" min="0" step="0.01" value="${data.otherCharge??''}" aria-label="Other charges"></div>
+   </div>
+  </div>
+  <div class="item-section">
+   <label class="service-toggle"><input type="checkbox" data-service="extraservice" ${(data.services?.extraservice ?? !!(data.serviceText||data.serviceQty||data.servicePrice||data.serviceCharge)) ? 'checked' : ''}> Service</label>
+   <div class="item-grid extras extraservice service-fields">
+    <label></label><label></label><label></label><label></label><label>Service<input class="serviceText" placeholder="Enter service" value="${esc(data.serviceText||'')}"></label>
+    <label>Qty<input class="serviceQty" type="number" min="0" value="${data.serviceQty??''}"></label>
+    <label>Price<input class="servicePrice" type="number" min="0" value="${data.servicePrice??''}"></label>
+    <div class="item-result"><span>Service charges</span><input class="manualAmount serviceCharge" readonly tabindex="-1" type="number" min="0" step="0.01" value="${data.serviceCharge??''}" aria-label="Service charges"></div>
+   </div>
+  </div>
+  <div class="item-section">
+   <label class="service-toggle"><input type="checkbox" data-service="jobnote" ${(data.services?.jobnote ?? !!data.jobNote) ? 'checked' : ''}> Job Note</label>
+   <div class="item-grid jobnote service-fields">
+    <label style="grid-column:1/-1">Job Note<input class="jobNote" type="text" placeholder="Enter job note" value="${esc(data.jobNote||'')}"></label>
+   </div>
+  </div>
+  <div class="item-section item-total-section">
+   <div class="item-result item-total-box clicks-box"><span>Total Clicks</span><input class="itemClicks" type="text" readonly tabindex="-1" value="" aria-label="Total Clicks"></div>
+   <div class="item-result item-total-box"><span>Job Item total (₹)</span><input class="itemTotal" type="text" readonly tabindex="-1" value="" aria-label="Job Item total"></div>
+  </div>`;
+ // Restore which amounts were typed over by hand (kept as typed instead of recalculated).
+ // Older saved items held a typed TOTAL in the price box: keep their saved charge instead of multiplying it.
+ if(!data.unitPricing)data={...data,manualFields:(data.manualFields||[]).map(k=>k==='cutPrice'?'cutCharge':k)};
+ (data.manualFields||[]).forEach(k=>{const el=tr.querySelector('.'+k);if(el&&el.matches(MANUAL_SEL))el.dataset.manual='1'});
+ // Collect all service checkboxes into one compact horizontal toolbar.
+ const serviceSections=[...tr.querySelectorAll('.item-section')].filter(section=>section.querySelector(':scope > .service-toggle'));
+ if(serviceSections.length){
+   const toolbar=document.createElement('div');
+   toolbar.className='service-toolbar';
+   toolbar.setAttribute('aria-label','Optional finishing services');
+   tr.insertBefore(toolbar,serviceSections[0]);
+   serviceSections.forEach(section=>toolbar.appendChild(section.querySelector(':scope > .service-toggle')));
+ }
+ $('itemsBody').appendChild(tr);
+ tr.querySelectorAll('.service-toggle input').forEach(box=>{
+   const fields=tr.querySelector('.'+box.dataset.service+'.service-fields');
+   const sync=()=>{fields.classList.toggle('service-hidden',!box.checked);calc();};
+   box.addEventListener('change',()=>{
+     // Unchecking a service clears everything entered in it.
+     if(!box.checked)fields.querySelectorAll('input,select').forEach(el=>{el.value='';delete el.dataset.manual;el.style.removeProperty('color');});
+     sync();
+   });
+   sync();
+ });
+ populateDependent(tr);
+ if(data.gsm||data.size||data.side){tr.querySelector('.gsm').value=data.gsmCustom?'Custom GSM':(data.gsm==='—'?(data.media==='Gateway'?'Gateway':'OHP'):(data.gsm||''));tr.querySelector('.customGsm').value=data.gsmCustom||'';{const cs=data.sizeCustom||'';const isCustom=!!cs||data.size==='Custom';tr.querySelector('.size').value=isCustom?'Custom':(data.size||'');tr.querySelector('.customSize').value=cs;}tr.querySelector('.side').value=data.side||'';}
+ // Restore the complete field snapshot, including blank values and fields in hidden services.
+ if(data.fieldValues){
+   tr.querySelectorAll('input:not([type=checkbox]),select').forEach(el=>{
+     const classes=[...el.classList];
+     const key=classes[classes.length-1];
+     if(Object.prototype.hasOwnProperty.call(data.fieldValues,key))el.value=data.fieldValues[key]??'';
+   });
+ }
+ syncSizeLock(tr);
+ {const se=tr.querySelector('.sets');
+  se.addEventListener('keydown',e=>{if(e.key.length===1&&!/\d/.test(e.key)&&!e.ctrlKey&&!e.metaKey)e.preventDefault()});
+  se.addEventListener('input',()=>{const d=se.value.replace(/\D/g,'').replace(/^0+(?=\d)/,'');if(se.value!==d)se.value=d});
+  se.addEventListener('blur',()=>{if(!(Number(se.value)>=1))se.value='1'});}
+ tr.querySelector('.gsm').addEventListener('change',()=>{syncSizeLock(tr);calc()});
+ tr.querySelector('.size').addEventListener('change',()=>{syncCustomSize(tr);const b=tr.querySelector('.customSize');if(!b.hidden)b.focus();calc()});
+ tr.querySelector('.media').addEventListener('change',()=>{populateDependent(tr);calc()});
+ tr.querySelectorAll('input,select').forEach(el=>el.addEventListener('input',()=>{
+   handleManual(tr,el);calc();
+ }));
+ tr.querySelector('.remove').onclick=()=>{tr.remove();renumberItems();calc()};
+ renumberItems();calc();
+}
+function renumberItems(){document.querySelectorAll('#itemsBody .job-item').forEach((item,index)=>item.querySelector('.item-serial').textContent=index+1)}
+
+function val(tr,selector){return tr.querySelector(selector)?.value ?? '';}
+function num(tr,selector){return Number(val(tr,selector))||0;}
+function setCharge(tr,sel,amount){
+  const el=tr.querySelector(sel);if(!el)return;
+  if(typeof amount==='string'){el.value=amount;el.style.setProperty('color','#bd3434','important');}
+  else{el.value=amount>0?fmt(amount):'';el.style.removeProperty('color');}
+}
+const MANUAL_MAP={
+ '.paperAmount':['input.qty','input.price','input.sets'],
+ '.totalPrints':['input.qty','input.sets'],
+ '.lamTotal':['.lamQty','.lamSide'],
+ '.lamPrice':['.lamination','.lamQty','.lamSide','.lamTotal'],
+ '.lamCharge':['.lamination','.lamQty','.lamSide','.lamTotal','.lamPrice'],
+ '.creasePrice':['select.creasing','.creaseQty'],
+ '.creasingCharge':['select.creasing','.creaseQty','.creasePrice'],
+ '.cutPrice':[],
+ '.cutCharge':['.cutting','.cutPrice'],
+ '.plotPrice':['input.plotter'],
+ '.plotCharge':['input.plotter','.plotPrice'],
+ '.uvPrice':['input.uv','.uvSide','.uvTotal'],
+ '.pinningCharge':['.pinQty','.pinPrice'],
+ '.uvTotal':['input.uv','.uvSide'],
+ '.uvCharge':['input.uv','.uvSide','.uvTotal','.uvPrice'],
+ '.wastageCharge':['input.wastage','.wastagePrice'],
+ '.otherCharge':['.otherQty','.otherPrice'],
+ '.serviceCharge':['.serviceQty','.servicePrice']
+};
+const MANUAL_SEL=Object.keys(MANUAL_MAP).join(',');
+// Typing in an amount marks it as manual (kept as typed). Changing a field it depends on, or emptying it, returns it to auto-calculation.
+function handleManual(tr,el){
+ Object.entries(MANUAL_MAP).forEach(([out,drivers])=>{
+  const o=tr.querySelector(out);
+  if(o&&o!==el&&drivers.some(d=>el.matches(d))){delete o.dataset.manual;o.style.removeProperty('color')}
+ });
+ if(el.matches(MANUAL_SEL)){
+  el.style.removeProperty('color');
+  if(String(el.value).trim()==='')delete el.dataset.manual;else el.dataset.manual='1';
+ }
+}
+function calculateRow(tr){
+  const isManual=sel=>tr.querySelector(sel)?.dataset.manual==='1';
+  // Qty x price rows: paper, post production, wastage, others, service (skipped when the amount was typed by hand).
+  const pairs=[['input.qty','input.price','.paperAmount'],['.pinQty','.pinPrice','.pinningCharge'],['input.wastage','.wastagePrice','.wastageCharge'],['.otherQty','.otherPrice','.otherCharge'],['.serviceQty','.servicePrice','.serviceCharge']];
+  pairs.forEach(([q,p,out])=>{const el=tr.querySelector(out);if(!el||el.dataset.manual==='1')return;const amount=num(tr,q)*num(tr,p)*(out==='.paperAmount'?(Math.floor(num(tr,'input.sets'))||1):1);el.value=(val(tr,q)===''&&val(tr,p)==='')?'':fmt(amount);});
+  // Automatic rate rows (each can be overridden by typing in it).
+  if(!isManual('.lamTotal')){const q=num(tr,'.lamQty'),t=val(tr,'.lamSide')==='F/B'?q*2:val(tr,'.lamSide')==='O/S'?q:0;const el=tr.querySelector('.lamTotal');if(el)el.value=t>0?String(t):''}
+  const priceThenCharge=(pSel,cSel,rule)=>{
+    if(!isManual(pSel))setCharge(tr,pSel,rule);
+    if(!isManual(cSel))setCharge(tr,cSel,(typeof rule==='string'&&!isManual(pSel))?rule:(Number(tr.querySelector(pSel).value)||0));
+  };
+  priceThenCharge('.lamPrice','.lamCharge',laminationCharge(val(tr,'.lamination'),num(tr,'.lamTotal')));
+  priceThenCharge('.creasePrice','.creasingCharge',creasingCharge(val(tr,'select.creasing'),num(tr,'.creaseQty')));
+  // Cutting charge = No. of Cuts x Cut Price.
+  if(!isManual('.cutPrice'))setCharge(tr,'.cutPrice',num(tr,'.cutting')>0?CUT_RATE:0);
+  if(!isManual('.cutCharge'))setCharge(tr,'.cutCharge',num(tr,'.cutting')*num(tr,'.cutPrice'));
+  priceThenCharge('.plotPrice','.plotCharge',plotterCharge(num(tr,'input.plotter')));
+  if(!isManual('.uvTotal')){const q=num(tr,'input.uv'),t=val(tr,'.uvSide')==='F/B'?q*2:val(tr,'.uvSide')==='O/S'?q:0;const el=tr.querySelector('.uvTotal');if(el)el.value=t>0?String(t):''}
+  priceThenCharge('.uvPrice','.uvCharge',uvCharge(num(tr,'.uvTotal')));
+  const paper=num(tr,'.paperAmount'),lam=num(tr,'.lamCharge'),cut=num(tr,'.cutCharge'),plot=num(tr,'.plotCharge'),crease=num(tr,'.creasingCharge'),pin=num(tr,'.pinningCharge'),uv=num(tr,'.uvCharge'),wastage=num(tr,'.wastageCharge'),other=num(tr,'.otherCharge'),svc=num(tr,'.serviceCharge');
+  {const ck=tr.querySelector('.itemClicks');if(ck){const c=totalClicks(val(tr,'.sets'),sizeText(tr),val(tr,'input.qty'),val(tr,'.side'));ck.value=c>0?String(c):''}}
+  {const tp=tr.querySelector('.totalPrints');if(tp&&tp.dataset.manual!=='1'){const q=num(tr,'input.qty'),pg=Math.floor(num(tr,'input.sets'))||1;tp.value=(q>0&&val(tr,'.media')!=='None')?String(pg*q):''}}
+  {const it=tr.querySelector('.itemTotal');if(it){const t=paper+lam+cut+plot+crease+pin+uv+wastage+other+svc;it.value=t>0?fmt(t):''}}
+  return {rate:val(tr,'.price'),lam,cut,plot,shape:0,crease,pin,uv,wastage,other,svc,paper,total:paper+lam+cut+plot+crease+pin+uv+wastage+other+svc,lamQ:num(tr,'.lamQty')};
+}
+let lastGrand=0,payAuto=null,loadingJob=false;
+function syncPayStatus(total,received){
+ const sel=$('payment');if(!sel)return;
+ const zero=total>0&&total-received<=0.005,isCD=v=>['credit','due'].includes(String(v).trim().toLowerCase());
+ [...sel.options].forEach(o=>{o.disabled=zero&&isCD(o.value)});
+ if(zero&&isCD(sel.value)){payAuto=sel.value;sel.value='CASH';togglePay(false);showToast('Balance due is zero, so Payment status was changed to CASH. Change it to UPI or UPI + Cash if needed.')}
+ else if(!zero&&payAuto&&sel.value==='CASH'){sel.value=payAuto;payAuto=null;togglePay(false)}
+ else if(!zero)payAuto=null;
+}
+function calc(){
+ if(loadingJob)return; // wait until every Job Item and its charges are restored
+ let sum=0;
+ document.querySelectorAll('#itemsBody .job-item').forEach(tr=>sum+=calculateRow(tr).total);
+ const disc=Number($('discount').value)||0,total=Math.max(0,sum-disc);let received=Number($('received').value)||0;
+ lastGrand=Math.round(total*100)/100;
+ // Amount received can never be more than the Grand total.
+ if(!$('received').readOnly&&received>lastGrand+0.005){
+  $('received').value=lastGrand;received=lastGrand;
+  showPopup('Amount received too high','Amount received cannot be more than the Grand total ('+money(lastGrand)+'). It has been set to the Grand total.','warn');
+ }
+ $('subtotal').textContent=money(sum);$('grandTotal').textContent=money(total);$('balance').textContent=money(Math.max(0,total-received));
+ syncPayStatus(total,received);
+}
+function collect(){
+ const items=[...document.querySelectorAll('#itemsBody .job-item')].map((tr,index)=>{
+  const enabled=cls=>tr.querySelector(`.service-toggle input[data-service="${cls}"]`)?.checked===true;
+  const c=calculateRow(tr);
+  return {serialNo:index+1,description:val(tr,'.desc'),media:val(tr,'.media'),gsm:gsmText(tr),gsmCustom:val(tr,'.gsm')==='Custom GSM'?val(tr,'.customGsm').trim():'',size:sizeText(tr),sizeCustom:val(tr,'.size')==='Custom'?val(tr,'.customSize').trim():'',side:val(tr,'.side'),sets:val(tr,'.sets')||'1',qty:val(tr,'.qty'),price:val(tr,'.price'),paperAmount:val(tr,'.paperAmount'),
+   lamination:val(tr,'.lamination'),lamQty:val(tr,'.lamQty'),laminationCharge:val(tr,'.lamCharge'),
+   creasing:val(tr,'select.creasing'),creaseQty:val(tr,'.creaseQty'),creasingCharge:val(tr,'.creasingCharge'),
+   cutting:val(tr,'.cutting'),cuttingCharge:val(tr,'.cutCharge'),
+   plotter:val(tr,'input.plotter'),plotterCharge:val(tr,'.plotCharge'),
+   
+   pinQty:val(tr,'.pinQty'),pinPrice:val(tr,'.pinPrice'),postProduction:val(tr,'.postProduction'),pinningCharge:val(tr,'.pinningCharge'),
+   uv:val(tr,'input.uv'),uvType:val(tr,'.uvType'),uvCharge:val(tr,'.uvCharge'),
+   wastage:val(tr,'input.wastage'),wastagePrice:val(tr,'.wastagePrice'),wastageCharge:val(tr,'.wastageCharge'),
+   jobNote:val(tr,'.jobNote'),unitPricing:true,manualFields:[...tr.querySelectorAll('[data-manual="1"]')].map(el=>[...el.classList].pop()),services:{noofcut:enabled('noofcut'),finishing:enabled('finishing'),plotter:enabled('plotter'),creasing:enabled('creasing'),pinning:enabled('pinning'),uv:enabled('uv'),wastage:enabled('wastage'),others:enabled('others'),extraservice:enabled('extraservice'),jobnote:enabled('jobnote')},
+   // Store every item input/select by its final class name. Empty fields are saved as empty strings.
+   fieldValues:{...Object.fromEntries([...tr.querySelectorAll('input:not([type=checkbox]),select')].map(el=>{const classes=[...el.classList];return [classes[classes.length-1],el.value??'']})),
+    creasing:val(tr,'select.creasing'),plotter:val(tr,'input.plotter'),uv:val(tr,'input.uv'),wastage:val(tr,'input.wastage')},
+   amount:c.total};
+ });
+ const subtotal=items.reduce((s,x)=>s+x.amount,0),discount=Number($('discount').value)||0,total=Math.max(0,subtotal-discount),received=Number($('received').value)||0;
+ return {jobNo:$('jobNo').value,date:$('jobDate').value,customer:$('customer').value,companyName:$('companyName').value,mobile:$('mobile').value,createdBy:creatorName(),payment:$('payment').value,upiAmount:$('payment').value==='UPI + Cash'?(Number($('upiAmount').value)||0):0,cashAmount:$('payment').value==='UPI + Cash'?(Number($('cashAmount').value)||0):0,items,notes:$('notes').value,discount,received,subtotal,total,balance:Math.max(0,total-received)};
+}
+function save(){
+ const j=collect();
+ if(!j.customer.trim()){showPopup('Customer name required','Please enter the customer name.','warn',()=>$('customer').focus());return}
+ if(['credit','due'].includes(String(j.payment||'').toLowerCase())&&!/^[6-9]\d{9}$/.test(String(j.mobile||'').trim())){showPopup('Mobile number required','Please enter a valid 10-digit mobile number (starting with 6, 7, 8 or 9) for Credit or Due payment.','warn',()=>$('mobile').focus());return}
+ if(String(j.mobile||'').trim()&&!/^[6-9]\d{9}$/.test(String(j.mobile).trim())){showPopup('Invalid mobile number','Mobile number must be 10 digits (numbers only) and start with 6, 7, 8 or 9.','warn',()=>$('mobile').focus());return}
+ if($('createdBy').value==='Other'&&!j.createdBy){showPopup('Created by required','Please enter the name of the person who created this job sheet.','warn',()=>$('createdByOther').focus());return}
+ if((Number(j.received)||0)>Math.round((Number(j.total)||0)*100)/100+0.005){showPopup('Amount received too high','Amount received cannot be more than the Grand total.','warn',()=>$('received').focus());return}
+ if(j.payment==='UPI + Cash'&&!((j.upiAmount||0)+(j.cashAmount||0)>0)){showPopup('UPI / Cash amount required','Please enter the UPI amount and/or the Cash amount.','warn',()=>$('upiAmount').focus());return}
+ // Every item that is started must have Description, Media Type and Print Qty. Completely blank items are dropped.
+ const itemRows=[...document.querySelectorAll('#itemsBody .job-item')],filledItems=[];
+ for(let i=0;i<j.items.length;i++){
+  const x=j.items[i];
+  const touched=String(x.description||'').trim()||x.media||String(x.qty||'').trim()||(Number(x.amount)||0)>0;
+  if(!touched)continue;
+  const missing=[];let focusEl=null;
+  if(!String(x.description||'').trim()){missing.push('Job / Description');focusEl=focusEl||itemRows[i].querySelector('.desc')}
+  if(!x.media){missing.push('Media Type');focusEl=focusEl||itemRows[i].querySelector('.media')}
+  if(x.media&&x.media!=='None'){[['.gsm','Media GSM'],['.size','Media Size'],['.side','O/S or F/B']].forEach(([sel,nm])=>{const el=itemRows[i].querySelector(sel);if(el&&!el.value){missing.push(nm);focusEl=focusEl||el}})}
+  if(x.media&&x.media!=='None'&&x.fieldValues&&x.fieldValues.size==='Custom'&&!String(x.sizeCustom||'').trim()){missing.push('Custom Media Size');focusEl=focusEl||itemRows[i].querySelector('.customSize')}
+  if(x.media&&x.media!=='None'&&x.fieldValues&&x.fieldValues.gsm==='Custom GSM'&&!String(x.gsmCustom||'').trim()){missing.push('Custom GSM');focusEl=focusEl||itemRows[i].querySelector('.customGsm')}
+  if(x.media!=='None'&&!(Number(x.qty)>0)){missing.push('Qty / No.of Sets');focusEl=focusEl||itemRows[i].querySelector('input.qty')}
+  if(missing.length){showPopup('Job item incomplete',`Item ${i+1}: please enter ${missing.join(', ')} before saving.`,'warn',()=>{if(focusEl)focusEl.focus()});return}
+  {const fv=x.fieldValues||{};
+   const sideChecks=[['finishing',fv.lamQty,fv.lamSide,'Lamination','.lamSide'],['uv',fv.uv,fv.uvSide,'UV','.uvSide']];
+   for(const [svc,q,sd,name,sel] of sideChecks){
+    if(x.services&&x.services[svc]&&Number(q)>0&&!sd){showPopup('O/S or F/B required',`Item ${i+1}: please select O/S or F/B for ${name}.`,'warn',()=>{const el=itemRows[i].querySelector(sel);if(el)el.focus()});return}
+   }}
+  filledItems.push(x);
+ }
+ j.items=filledItems;
+ if(!j.items.length){showPopup('Job item is empty','Please enter Job / Description, Media Type and Qty / No.of Sets for the job item before saving.','warn',()=>{const d=document.querySelector('#itemsBody .desc');if(d)d.focus()});return}
+ if(!(Number(j.subtotal)>0)){showPopup('Bill summary is empty','The bill total is ₹0.00. Enter quantities and prices so the bill has an amount before saving.','warn');return}
+ const oldJob=editingJobNo?jobs.find(x=>String(x.jobNo)===String(editingJobNo)):null;
+ // Balance still pending on a paid-type status (CASH / UPI / UPI + Cash): the status must be changed to DUE first, so only Cancel is offered.
+ if(['credit','due'].includes(String(j.payment||'').trim().toLowerCase())&&(Number(j.balance)||0)<=0.005&&Number(j.total)>0){showPopup('Payment status not allowed','Balance due is zero, so the Payment status cannot be Credit or DUE. Please select CASH, UPI or UPI + Cash.','warn',()=>$('payment').focus());return}
+ let blockNote='';
+ if(['cash','upi','upi + cash'].includes(String(j.payment||'').trim().toLowerCase())&&(Number(j.balance)||0)>0.005){
+  blockNote=`Payment status is ${j.payment}, but a balance of ${money(j.balance)} is still pending. Change the Payment status to DUE (or enter the full amount received) to save this job sheet.`;
+ }
+ const runConfirm=()=>confirmSave(j,oldJob,()=>commitSave(j),blockNote);
+ const calcIssues=validateJob(j);
+ if(calcIssues.length){showCalcIssues(calcIssues,runConfirm);return}
+ runConfirm();
+}
+// Re-computes every amount of the job sheet from its inputs and lists anything that does not match.
+function validateJob(j){
+ const out=[],R=n=>Math.round((Number(n)||0)*100)/100,N=v=>Number(String(v??'').replace(/,/g,''))||0,eq=(a,b)=>Math.abs(R(a)-R(b))<0.01,m2=n=>'\u20b9'+R(n).toFixed(2);
+ let sumItems=0;
+ (j.items||[]).forEach((x,i)=>{
+  const g=k=>itemField(x,k),tag='Item '+(i+1),on=svc=>!(x.services&&Object.prototype.hasOwnProperty.call(x.services,svc))||!!x.services[svc];
+  const chk=(label,entered,expected)=>{if(!eq(entered,expected))out.push(`${tag} \u2013 ${label}: entered ${m2(entered)}, should be ${m2(expected)}`)};
+  const isNone=g('media')==='None',q=N(g('qty')),pg=Math.floor(N(g('sets')))||1,mult=g('side')==='F/B'?2:1;
+  let comp=0;const part=(v)=>{comp+=N(v)};
+  if(!isNone){
+   const exp=Math.round(q*N(g('price'))*pg*100)/100;
+   chk(`Paper amount (Print Qty ${q} \u00d7 Price ${N(g('price'))} \u00d7 Pages In Set ${pg})`,g('paperAmount'),exp);
+  }
+  part(g('paperAmount'));
+  if(on('finishing')&&g('lamination')){
+   const lq=N(g('lamQty')),lt=g('lamSide')==='F/B'?lq*2:g('lamSide')==='O/S'?lq:0;
+   if(N(g('lamTotal'))!==lt)out.push(`${tag} \u2013 Lamination total: entered ${N(g('lamTotal'))}, should be ${lt}`);
+   chk('Lamination charge (should equal Lamination Price)',g('laminationCharge'),N(g('lamPrice')));
+  }
+  part(g('laminationCharge'));
+  if(on('creasing')&&g('creasing')){const e=creasingCharge(g('creasing'),N(g('creaseQty')));if(typeof e!=='string')chk('Creasing charge (should equal Creasing Price)',g('creasingCharge'),N(g('creasePrice')))}
+  part(g('creasingCharge'));
+  if(on('noofcut')&&N(g('cutting'))>0)chk('Cutting charge (No. of Cuts \u00d7 Cut Price)',g('cuttingCharge'),N(g('cutting'))*N(g('cutPrice')));
+  part(g('cuttingCharge'));
+  if(on('plotter')&&N(g('plotter'))>0)chk('Plotter cutting charge (should equal Plotter Cutting Price)',g('plotterCharge'),N(g('plotPrice')));
+  part(g('plotterCharge'));
+  if(on('pinning')&&(N(g('pinQty'))>0||N(g('pinPrice'))>0))chk('Post production charge (Qty \u00d7 Price)',g('pinningCharge'),N(g('pinQty'))*N(g('pinPrice')));
+  part(g('pinningCharge'));
+  if(on('uv')&&N(g('uv'))>0){
+   const uq=N(g('uv')),ut=g('uvSide')==='F/B'?uq*2:g('uvSide')==='O/S'?uq:0;
+   if(N(g('uvTotal'))!==ut)out.push(`${tag} \u2013 UV total: entered ${N(g('uvTotal'))}, should be ${ut}`);
+   chk('UV charge (should equal UV Price)',g('uvCharge'),N(g('uvPrice')));
+  }
+  part(g('uvCharge'));
+  if(on('wastage')&&(N(g('wastage'))>0||N(g('wastagePrice'))>0))chk('Wastage charge (Qty \u00d7 Price)',g('wastageCharge'),N(g('wastage'))*N(g('wastagePrice')));
+  part(g('wastageCharge'));
+  if(on('others')&&(N(g('otherQty'))>0||N(g('otherPrice'))>0))chk('Other charges (Qty \u00d7 Price)',g('otherCharge'),N(g('otherQty'))*N(g('otherPrice')));
+  part(g('otherCharge'));
+  if(on('extraservice')&&(N(g('serviceQty'))>0||N(g('servicePrice'))>0))chk('Service charges (Qty \u00d7 Price)',g('serviceCharge'),N(g('serviceQty'))*N(g('servicePrice')));
+  part(g('serviceCharge'));
+  chk('Job Item total',x.amount,comp);
+  sumItems+=N(x.amount);
+ });
+ const disc=N(j.discount),rec=N(j.received);
+ if(!eq(j.subtotal,sumItems))out.push(`Subtotal: shown ${m2(j.subtotal)}, items add up to ${m2(sumItems)}`);
+ if(disc>sumItems+0.005)out.push(`Discount ${m2(disc)} is more than the Subtotal ${m2(sumItems)}`);
+ const grand=Math.max(0,sumItems-disc);
+ if(!eq(j.total,grand))out.push(`Grand Total: shown ${m2(j.total)}, should be ${m2(grand)} (Subtotal \u2212 Discount)`);
+ if(!eq(j.balance,Math.max(0,grand-rec)))out.push(`Balance Due: shown ${m2(j.balance)}, should be ${m2(Math.max(0,grand-rec))} (Grand Total \u2212 Amount Received)`);
+ if(j.payment==='UPI + Cash'&&!eq(N(j.upiAmount)+N(j.cashAmount),rec))out.push(`UPI ${m2(j.upiAmount)} + Cash ${m2(j.cashAmount)} does not match Amount Received ${m2(rec)}`);
+ return out;
+}
+function showCalcIssues(list,onSaveAnyway){
+ const old=$('popupOverlay');if(old)old.remove();
+ const o=document.createElement('div');o.className='popup-overlay';o.id='popupOverlay';
+ o.innerHTML=`<div class="popup-box error" role="alertdialog" aria-modal="true" style="max-width:560px;width:calc(100% - 32px)"><h3>Calculation mismatch</h3><p style="margin:0 0 6px">Some amounts do not match the calculation. Please fix them before saving:</p><ul style="margin:0;padding-left:18px;max-height:300px;overflow:auto;text-align:left;font-size:13px;line-height:1.6">${list.map(c=>`<li>${esc(c)}</li>`).join('')}</ul><div style="display:flex;gap:8px;margin-top:14px"><button class="btn" type="button" id="ccFix">Fix</button></div></div>`;
+ document.body.appendChild(o);
+ const close=()=>{o.remove();document.removeEventListener('keydown',key)};
+ const key=e=>{if(e.key==='Escape')close()};
+ document.addEventListener('keydown',key);
+ o.querySelector('#ccFix').onclick=close;
+  o.querySelector('#ccFix').focus();
+}
+/* ---- Upload to Google Sheets (runs on every Save / Update) ---- */
+function sheetRowsFor(j){
+ // same layout as the Excel export: job-level columns only on the first item row, merged down the job
+ const {columns,rows,merges}=exportRows([j]);
+ return {
+  header:columns.map(([,l])=>l),
+  rows:rows.slice(1),
+  merges:merges.map(m=>({s:{r:m.s.r-1,c:m.s.c},e:{r:m.e.r-1,c:m.e.c}}))
+ };
+}
+function sheetTabName(j){return periodLabel(periodKey(j.date,'month'),'month').replace(/-/g,'')} // e.g. Dec2026
+function sheetsQueue(){try{return JSON.parse(localStorage.getItem(SHEETS_QUEUE_KEY)||'{}')}catch(e){return{}}}
+function sheetsQueueSave(q){try{localStorage.setItem(SHEETS_QUEUE_KEY,JSON.stringify(q))}catch(e){}}
+function sheetsSet(msg,ok){
+ try{localStorage.setItem('sheetsStatus_'+OWNER.key,JSON.stringify({msg,ok,t:new Date().toLocaleString()}))}catch(e){}
+ sheetsShow();
+}
+function sheetsShow(){
+ let el=document.getElementById('sheetsStatus');
+ let st;try{st=JSON.parse(localStorage.getItem('sheetsStatus_'+OWNER.key)||'null')}catch(e){}
+ if(!st){if(el)el.remove();return}
+ if(!el){el=document.createElement('div');el.id='sheetsStatus';el.style.cssText='position:fixed;left:8px;bottom:8px;z-index:9999;font:12px/1.3 sans-serif;padding:5px 9px;border-radius:6px;color:#fff;max-width:70vw;cursor:pointer';el.title='Click to hide';el.onclick=()=>el.remove();document.body.appendChild(el)}
+ el.style.background=st.ok===true?'#188038':st.ok==='warn'?'#b06000':'#c5221f';el.textContent='Google Sheets: '+st.msg+' ('+st.t+')';
+}
+// one POST to one account's Apps Script; true = script answered "ok"
+async function sheetsPost(url,payload){
+ const opts={method:'POST',keepalive:true,headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload)};
+ let res;
+ try{res=await fetch(url,opts)}
+ catch(e){try{await fetch(url,{...opts,mode:'no-cors'})}catch(e2){throw new Error('cannot reach the Web App URL')}return 'unconfirmed'}
+ const txt=(await res.text()).trim();
+ if(txt==='ok')return true;
+ throw new Error(txt.replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').slice(0,140)||('HTTP '+res.status));
+}
+let sheetsFlushing=false;
+async function flushSheetQueue(){
+ if(sheetsFlushing)return;
+ const targets=(typeof GSHEET_TARGETS!=='undefined'?GSHEET_TARGETS:[]);
+ if(!targets.some(gsheetUrlOk)){sheetsSet('no valid URL in GSHEET_TARGETS',false);return}
+ sheetsFlushing=true;
+ try{
+  const q=sheetsQueue(),done=[],failed=[],unsure=[];
+  for(const key of Object.keys(q)){
+   const it=q[key],t=targets.find(x=>x.name===it.target);
+   if(!t||!gsheetUrlOk(t)){delete q[key];continue}
+   try{
+    const r=await sheetsPost(t.url,it.payload);
+    delete q[key];sheetsQueueSave(q);
+    if(r===true)done.push(`${t.name} ✔ ${it.payload.sheet}`);else unsure.push(`${t.name} (could not confirm – check its URL / deployment access)`);
+   }catch(e){failed.push(`${t.name}: ${e.message}`)}
+  }
+  const parts=[];
+  if(done.length)parts.push('uploaded: '+done.join(', '));
+  if(unsure.length)parts.push('NOT CONFIRMED: '+unsure.join(', '));
+  if(failed.length)parts.push('FAILED: '+failed.join(' | '));
+  if(parts.length)sheetsSet(parts.join(' · '),failed.length?false:unsure.length?'warn':true);
+ }finally{sheetsFlushing=false}
+}
+function syncToSheets(j){
+ try{
+  const {header,rows,merges}=sheetRowsFor(j);
+  const payload={sheet:sheetTabName(j),createIfMissing:true,header,jobs:[{jobNo:String(j.jobNo),rows,merges}]};
+  const q=sheetsQueue();
+  GSHEET_TARGETS.filter(gsheetUrlOk).forEach(t=>{q[t.name+'|'+j.jobNo]={target:t.name,payload}});
+  sheetsQueueSave(q);
+  flushSheetQueue();
+ }catch(e){sheetsSet('error preparing data: '+e.message,false)}
+}
+window.addEventListener('online',flushSheetQueue);
+window.addEventListener('load',()=>{sheetsShow();setTimeout(flushSheetQueue,1500)});
+function commitSave(j){
+ const prevJobs=jobs.slice(),wasEditing=!!editingJobNo;
+ if(wasEditing){
+  const idx=jobs.findIndex(x=>x.jobNo===editingJobNo);
+  if(idx>=0)jobs[idx]=j;else jobs.unshift(j);
+ }else jobs.unshift(j);
+ // If the browser storage is full, undo the change and tell the user.
+ if(!persistJobs()){jobs=prevJobs;return}
+ syncToSheets(j);
+ lastSavedJobNo=j.jobNo;safeSet(LASTNO_KEY,lastSavedJobNo);
+ if(wasEditing){
+  renderSaved();
+  $('saveHint').textContent=`Updated ${j.jobNo} · Created by ${j.createdBy}`;
+  $('saveJob').textContent='Update job sheet';
+  afterSave('Updated',`Job sheet ${j.jobNo} has been updated.`);
+  return;
+ }
+ 
+ const following=Math.max(Number(localStorage.getItem(COUNTER))||OWNER.start,(Number(j.jobNo)||OWNER.start-1)+1);
+
+ safeSet(COUNTER,String(following));
+ renderSaved();reset();
+ $('saveHint').textContent=`Saved ${j.jobNo}. Next job sheet number: ${$('jobNo').value}`;
+ afterSave('Saved',`Job sheet ${j.jobNo} has been saved.`);
+}
+/* ---- Reconfirmation popup before Save / Update ---- */
+function jobChanges(oldJob,j){
+ const label=Object.fromEntries(SAVED_COLUMNS.map(([k,l])=>[k,l]));
+ const show=v=>{v=v===null||v===undefined?'':String(v).trim();return v===''?'(blank)':v};
+ const out=[];
+ ['date','customer','companyName','mobile','createdBy','payment','upiAmount','cashAmount','subtotal','discount','total','received','balance','notes'].forEach(k=>{
+  const o=k==='upiAmount'?payParts(oldJob).upi:k==='cashAmount'?payParts(oldJob).cash:oldJob[k];
+  const n=k==='upiAmount'?payParts(j).upi:k==='cashAmount'?payParts(j).cash:j[k];
+  const norm=v=>String(v===null||v===undefined?'':v).trim();
+  if(norm(o)!==norm(n))out.push(`<b>${esc(label[k]||k)}:</b> ${esc(show(o))} → ${esc(show(n))}`);
+ });
+ const oi=oldJob.items||[],ni=j.items||[];
+ for(let i=0;i<Math.max(oi.length,ni.length);i++){
+  if(!oi[i]){out.push(`<b>Item ${i+1} added:</b> ${esc(itemField(ni[i],'description')||'(no description)')}`);continue}
+  if(!ni[i]){out.push(`<b>Item ${i+1} removed:</b> ${esc(itemField(oi[i],'description')||'(no description)')}`);continue}
+  ITEM_FIELDS.forEach(k=>{
+   const o=itemField(oi[i],k),n=itemField(ni[i],k);
+   if(o.trim()!==n.trim())out.push(`<b>Item ${i+1} – ${esc(label[k]||k)}:</b> ${esc(show(o))} → ${esc(show(n))}`);
+  });
+ }
+ return out;
+}
+function confirmSave(j,oldJob,onOk,note){
+ const blocked=!!note;
+ const old=$('popupOverlay');if(old)old.remove();
+ const upd=!!oldJob;
+ let body;
+ if(upd){
+  const ch=jobChanges(oldJob,j);
+  body=ch.length
+   ?`<p style="margin:0 0 6px">Please review what you changed in job sheet <strong>${esc(j.jobNo)}</strong>:</p><ul style="margin:0;padding-left:18px;max-height:260px;overflow:auto;text-align:left;font-size:13px;line-height:1.6">${ch.map(c=>`<li>${c}</li>`).join('')}</ul>`
+   :`<p style="margin:0">No changes were made to job sheet <strong>${esc(j.jobNo)}</strong>.</p>`;
+ }else{
+  const rows=[['Job No.',j.jobNo],['Date',j.date],['Customer',j.customer+(j.companyName?' ('+j.companyName+')':'')],['Mobile',j.mobile||'—'],['Job items',j.items.length],['Grand total',money(j.total)],['Payment',j.payment],['Received',money(j.received)],['Balance due',money(j.balance)]];
+  body=`<p style="margin:0 0 6px">Please check the details before saving:</p><table style="width:100%;font-size:13px;text-align:left;border-collapse:collapse">${rows.map(([a,b])=>`<tr><td style="padding:3px 8px 3px 0;color:#6b7788;white-space:nowrap">${esc(a)}</td><td style="padding:3px 0"><strong>${esc(String(b))}</strong></td></tr>`).join('')}</table>`;
+ }
+ const o=document.createElement('div');o.className='popup-overlay';o.id='popupOverlay';
+ o.innerHTML=`<div class="popup-box info" role="dialog" aria-modal="true" style="max-width:520px;width:calc(100% - 32px)"><h3>${upd?'Confirm update':'Confirm save'}</h3>${note?`<div style="background:#fff4e5;border:1px solid #f0c27b;color:#8a4b08;border-radius:8px;padding:8px 10px;margin-bottom:10px;font-size:13px;text-align:left">⚠ ${esc(note)}</div>`:''}${body}<div style="display:flex;gap:8px;margin-top:14px"><button class="btn" type="button" id="csCancel" style="background:#e5e9f0;color:#182230">Cancel</button>${blocked?'':`<button class="btn" type="button" id="csOk">${upd?'Confirm &amp; Update':'Confirm &amp; Save'}</button>`}</div></div>`;
+ document.body.appendChild(o);
+ const close=()=>{o.remove();document.removeEventListener('keydown',key)};
+ const key=e=>{if(e.key==='Escape')close()};
+ document.addEventListener('keydown',key);
+ o.querySelector('#csCancel').onclick=()=>{close();if(blocked){const p=$('payment');if(p)p.focus()}};
+ if(!blocked)o.querySelector('#csOk').onclick=()=>{close();onOk()};
+ o.addEventListener('click',e=>{if(e.target===o)close()});
+ (blocked?o.querySelector('#csCancel'):o.querySelector('#csOk')).focus();
+}
+/* ---- Popups and storage monitoring ---- */
+const STORAGE_LIMIT=5000000,WARN_AT=0.8;
+function showToast(msg){
+ let t=$('toast');if(!t){t=document.createElement('div');t.id='toast';t.className='toast';document.body.appendChild(t)}
+ t.textContent='✓ '+msg;t.classList.add('show');clearTimeout(showToast.timer);
+ showToast.timer=setTimeout(()=>t.classList.remove('show'),2600);
+}
+function showPopup(title,msg,kind='warn',onClose){
+ const old=$('popupOverlay');if(old)old.remove();
+ const o=document.createElement('div');o.className='popup-overlay';o.id='popupOverlay';
+ o.innerHTML=`<div class="popup-box ${kind}" role="alertdialog" aria-modal="true"><h3>${esc(title)}</h3><p>${esc(msg)}</p><button class="btn" type="button">OK</button></div>`;
+ document.body.appendChild(o);
+ const close=()=>{o.remove();if(typeof onClose==='function')onClose()};
+ o.querySelector('button').onclick=close;o.addEventListener('click',e=>{if(e.target===o)close()});
+ o.querySelector('button').focus();
+}
+function safeSet(key,value){try{localStorage.setItem(key,value);return true}catch(e){return false}}
+function storageUsed(){let n=0;try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);n+=k.length+(localStorage.getItem(k)||'').length}}catch(e){}return n}
+function storageInfo(){const used=storageUsed();return{used,ratio:used/STORAGE_LIMIT,pct:Math.min(100,Math.round(used/STORAGE_LIMIT*100)),mb:(used/1000000).toFixed(2)}}
+function persistJobs(){
+ try{localStorage.setItem(STORE,JSON.stringify(jobs));return true}
+ catch(e){
+  showPopup('Storage is full','This job sheet could NOT be saved because the browser storage is full. Export the Excel file now to keep your records, then free up space (clear old job data) and save again.','error');
+  updateStorageLine();return false;
+ }
+}
+function updateStorageLine(){
+ let el=$('storageLine');
+ if(!el){
+  el=document.createElement('div');el.id='storageLine';
+  const wrap=document.querySelector('.saved-panel .table-wrap');
+  if(wrap)wrap.parentNode.insertBefore(el,wrap);else return;
+ }
+ const i=storageInfo();
+ if(i.ratio>=0.95){el.className='storage-line full';el.textContent=`Storage almost full: ${i.pct}% used (about ${i.mb} MB of ~5 MB). New job sheets may fail to save. Export Excel now and free up space.`}
+ else if(i.ratio>=WARN_AT){el.className='storage-line warn';el.textContent=`Storage almost full: ${i.pct}% used (about ${i.mb} MB of ~5 MB). Export Excel soon and free up space.`}
+ else{el.className='storage-line';el.textContent=`Storage used: ${i.pct}% (about ${i.mb} MB of ~5 MB)`}
+}
+function afterSave(title,msg){
+ updateStorageLine();
+ const i=storageInfo(),full=i.ratio>=WARN_AT;
+ // Popup with OK button; after OK the page reloads (data is kept in the browser, Job sheet No. moves to the next number).
+ showPopup(full?title+' – storage almost full':title,full?`${msg} Browser storage is ${i.pct}% full (about ${i.mb} MB of ~5 MB). Export the Excel file now and free up space, or new job sheets may fail to save.`:msg,full?'warn':'info',()=>location.reload());
+}
+
+/* ---- 80 mm roll slip (Print JobSheet) ---- */
+function slipHtml(j){
+ // One slip per ITEM. Each item prints as tear-off sections (PRINT / LAMINATION / CUTTING), each with its own Amazon Digitals header.
+ // The roll printer cuts between items.
+ const v=(x,k)=>itemField(x,k);
+ const enabled=(x,key,fb)=>x.services&&Object.prototype.hasOwnProperty.call(x.services,key)?!!x.services[key]:fb;
+ const row=(l,val)=>`<div class="s-row"><span>${esc(l)}</span><strong>${esc(String(val||'').trim()||'-')}</strong></div>`;
+ const rowIf=(l,val)=>String(val||'').trim()?row(l,val):'';
+ const dateTxt=String(j.date||'').split('-').reverse().join('-');
+ const items=j.items||[],many=items.length>1;
+ const head=`<div class="s-co">Amazon Digitals</div><div class="s-head3"><span class="h-l">#${esc(String(j.jobNo||'-'))}</span><span class="h-c">${esc(String(j.createdBy||'-'))}</span><span class="h-r">${esc(dateTxt||'-')}</span></div>`;
+ const bar=(n,t,r)=>`<div class="s-bar"><span class="b-t">${n}. ${t}</span><span class="b-r">${esc(r)}</span></div>`;
+ const ln=(l,val)=>`<div class="s-ln"><span>${esc(l)}</span><i>:</i><strong>${esc(String(val||'').trim()||'-')}</strong></div>`;
+ const lnIf=(l,val)=>String(val||'').trim()?ln(l,val):'';
+ const tear=`<div class="s-tear"><i></i><b>TEAR HERE</b><i></i></div>`;
+ const slips=items.map((x,i)=>{
+  const media=v(x,'media'),hasMedia=media&&media!=='None';
+  const tag=` \u00b7 ITEM ${i+1}/${items.length}`;
+  const hasLam=enabled(x,'finishing',!!v(x,'lamination'))&&(v(x,'lamination')||v(x,'lamQty'));
+  const hasCut=enabled(x,'noofcut',Number(v(x,'cutting'))>0)&&Number(v(x,'cutting'))>0;
+  const lamTotal=v(x,'lamTotal')||v(x,'lamQty');
+  const blocks=[];let n=0;
+  // 1. PRINT
+  n++;
+  blocks.push(bar(n,'PRINT','PRINTER'+tag)+ln('Job / Description',v(x,'description'))+(hasMedia?`${lnIf('Media Type',media)}${lnIf('Media GSM',v(x,'gsm'))}${lnIf('Media Size',v(x,'size'))}${lnIf('O/S or F/B',v(x,'side'))}${Number(v(x,'sets'))>1?ln('Pages In Set',v(x,'sets')):''}${ln('Qty / No.of Sets',v(x,'qty'))}${lnIf('Total Prints',v(x,'totalPrints'))}`:''));
+  // 2. LAMINATION
+  if(hasLam){n++;
+   blocks.push(bar(n,'LAMINATION','LAM. DEPT.'+tag)+ln('Job / Description',v(x,'description'))+`${lnIf('Size',v(x,'size'))}${lnIf('Qty / No.of Sets',v(x,'qty'))}${ln('Lamination Type',v(x,'lamination'))}${ln('Lam. Qty',v(x,'lamQty'))}${lnIf('O/S or F/B',v(x,'lamSide'))}${ln('Total',lamTotal)}`);
+  }
+  // 3. CUTTING
+  if(hasCut){n++;
+   blocks.push(bar(n,'CUTTING','CUTTER'+tag)+ln('Job / Description',v(x,'description'))+`${lnIf('Media Type',hasMedia?media:'')}${hasLam?`${lnIf('Lamination Type',v(x,'lamination'))}${lnIf('Lam. Qty',v(x,'lamQty'))}${lnIf('Total',lamTotal)}`:''}`
+    +`<div class="s-cuthd">CUTTING INSTRUCTIONS</div><div class="s-ln big cuts"><span>No. of Cuts</span><i>:</i><strong>${esc(String(v(x,'cutting')))}</strong></div><div class="s-ln big"><span>Final Card Size</span><i>:</i><strong class="s-blank">&nbsp;</strong></div>`);
+  }
+  return `<div class="slip">${blocks.map(bk=>`<div class="s-block">${head}${bk}</div>`).join(tear)}</div>`;
+ });
+ if(!slips.length)slips.push(`<div class="slip"><div class="s-block">${head}</div></div>`);
+ return slips.join('');
+}
+function printSlip(no){
+ const j=jobs.find(x=>String(x.jobNo)===String(no));if(!j)return;
+ $('printArea').innerHTML=slipHtml(j);
+ document.body.classList.add('slip-mode');
+ let st=$('slipPageStyle');if(!st){st=document.createElement('style');st.id='slipPageStyle';document.head.appendChild(st)}
+ st.textContent='@page{size:80mm auto;margin:2mm}@media print{html,body{width:74mm!important;height:auto!important;min-height:0!important;margin:0!important;padding:0!important}#printArea{padding:0!important;margin:0!important;min-height:0!important}}';
+ const cleanup=()=>{document.body.classList.remove('slip-mode');const e=$('slipPageStyle');if(e)e.remove();window.removeEventListener('afterprint',cleanup)};
+ window.addEventListener('afterprint',cleanup);
+ printWithTitle(jobFileName(j));
+}
+const SAVED_COLUMNS=[
+ ['jobNo','Job No.'],['date','Date'],['companyName','Company Name'],['customer','Customer'],['actions','Action'],['subtotal','Subtotal'],['discount','Discount'],['total','Grand Total'],['payment','Payment Status'],['upiAmount','UPI Amount'],['cashAmount','Cash Amount'],['received','Total Received'],['balance','Balance Due'],['mobile','Mobile'],['createdBy','Created By'],
+ ['description','Job Description'],['media','Media Type'],['gsm','GSM'],['size','Size'],['side','O/S or F/B'],['sets','Pages In Set'],['qty','Qty / No.of Sets'],['totalPrints','Total Prints'],['price','Price per Print'],['paperAmount','Paper Amount'],
+ ['lamination','Lamination'],['lamQty','Lamination Qty'],['lamSide','Lamination O/S or F/B'],['lamTotal','Lamination Total'],['lamPrice','Lamination Price'],['laminationCharge','Lamination Charge'],
+ ['creasing','Creasing'],['creaseQty','Creasing Qty'],['creasePrice','Creasing Price'],['creasingCharge','Creasing Charge'],
+ ['cutting','No. of Cuts'],['cutPrice','Cut Price'],['cuttingCharge','Cutting Charge'],['plotter','Plotter Qty'],['plotPrice','Plotter Cutting Price'],['plotterCharge','Plotter Charge'],
+ ['postProduction','Post Production'],['pinQty','Center Pinning Qty'],['pinPrice','Center Pinning Price'],['pinningCharge','Center Pinning Charge'],
+ ['uvType','UV Type'],['uv','UV Qty'],['uvSide','UV O/S or F/B'],['uvTotal','UV Total'],['uvPrice','UV Price'],['uvCharge','UV Charge'],['wastage','Wastage Qty'],['wastagePrice','Wastage Price'],['wastageCharge','Wastage Charge'],['otherText','Other Details'],['otherQty','Other Qty'],['otherPrice','Other Price'],['otherCharge','Other Charges'],['serviceText','Service'],['serviceQty','Service Qty'],['servicePrice','Service Price'],['serviceCharge','Service Charges'],['jobNote','Job Note'],['amount','Job Item Total'],
+ ['notes','Notes']
+];
+const SHARED_FIELDS=['jobNo','date','customer','companyName','mobile','createdBy','notes','payment','subtotal','discount','received','total','balance','upiAmount','cashAmount'];
+const ITEM_FIELDS=SAVED_COLUMNS.filter(([k])=>!SHARED_FIELDS.includes(k)&&k!=='actions').map(([k])=>k);
+const ITEM_ALIASES={laminationCharge:['laminationCharge','lamCharge'],cuttingCharge:['cuttingCharge','cutCharge'],plotterCharge:['plotterCharge','plotCharge'],shapeCutCharge:['shapeCutCharge','shapeCharge']};
+function itemField(item,key){
+ if(key==='clicks'){
+  const fv=item.fieldValues||{};
+  const c=totalClicks(item.sets??fv.sets,item.size||fv.size,item.qty??fv.qty,item.side??fv.side);
+  return c>0?String(c):'';
+ }
+ if(key==='totalPrints'||['lamPrice','creasePrice','cutPrice','plotPrice','uvPrice'].includes(key)){const sv=(item.fieldValues||{})[key];if(sv!==undefined&&sv!==null&&String(sv).trim()!=='')return String(sv)}
+ if(key==='totalPrints'){
+  const fv=item.fieldValues||{},q=Number(item.qty??fv.qty)||0,pg=Math.floor(Number(item.sets??fv.sets))||1;
+  return q>0&&String(item.media??fv.media??'')!=='None'?String(pg*q):'';
+ }
+ if(['lamPrice','creasePrice','cutPrice','plotPrice','uvPrice'].includes(key)){
+  const g=k=>itemField(item,k),tot=(t,qk,sk)=>{const x=Number(g(t));if(x>0)return x;const q=Number(g(qk))||0,sd=g(sk);return sd==='F/B'?q*2:sd==='O/S'?q:0};
+  const r=key==='lamPrice'?laminationCharge(g('lamination'),tot('lamTotal','lamQty','lamSide'))
+   :key==='creasePrice'?creasingCharge(g('creasing'),Number(g('creaseQty'))||0)
+   :key==='cutPrice'?(Number(g('cutting'))>0?CUT_RATE:0)
+   :key==='plotPrice'?plotterCharge(Number(g('plotter'))||0)
+   :uvCharge(tot('uvTotal','uv','uvSide'));
+  return typeof r==='string'?r:(r>0?fmt(r):'');
+ }
+ // GSM / Size: show the typed custom value (not the word "Custom").
+ if((key==='gsm'||key==='size')&&item[key])return String(item[key]);
+ const fv=item.fieldValues||{};
+ for(const candidate of ITEM_ALIASES[key]||[key]){
+  if(fv[candidate]!==undefined&&fv[candidate]!==null&&fv[candidate]!=='')return String(fv[candidate]);
+  if(item[candidate]!==undefined&&item[candidate]!==null&&item[candidate]!=='')return String(item[candidate]);
+ }
+ return '';
+}
+function payParts(j){
+ // UPI / Cash amounts for a job: split bills use the typed amounts, plain UPI or Cash use the Grand total, Credit / Due show 0.
+ const k=String(j.payment||'').trim().toLowerCase(),t=Number(j.total)||0;
+ if(k==='upi + cash')return {upi:Number(j.upiAmount)||0,cash:Number(j.cashAmount)||0};
+ if(k==='upi')return {upi:t,cash:0};
+ if(k==='cash')return {upi:0,cash:t};
+ return {upi:0,cash:0};
+}
+function savedJobValues(j){
+ const items=(j.items&&j.items.length)?j.items:[{}];
+ const common={jobNo:j.jobNo,date:j.date,customer:j.customer,companyName:j.companyName,mobile:j.mobile,createdBy:j.createdBy,notes:j.notes,payment:j.payment,subtotal:j.subtotal,discount:j.discount,received:j.received,total:j.total,balance:j.balance,upiAmount:payParts(j).upi,cashAmount:payParts(j).cash};
+ return {common,items};
+}
+const PAY_GROUP={subtotal:'g-bill',discount:'g-bill',total:'g-bill',payment:'g-paid',upiAmount:'g-paid',cashAmount:'g-paid',received:'g-paid',balance:'g-bal'};
+const PAY_START=new Set(['subtotal','payment','balance']);
+const payCls=k=>PAY_GROUP[k]?` class="${PAY_GROUP[k]}${PAY_START.has(k)?' g-start':''}"`:'';
+const selJobs=new Set();let savedShown=[];
+function selectedJobs(){return jobs.filter(j=>selJobs.has(String(j.jobNo))).sort((a,b)=>String(a.date).localeCompare(String(b.date))||(Number(a.jobNo)||0)-(Number(b.jobNo)||0))}
+function updateSelUI(){
+ const n=selJobs.size;$('selInfo').textContent=`${n} selected`;
+ $('exportSelected').disabled=$('printSelectedA6').disabled=$('unselectAll').disabled=!n;
+ const all=$('selAll');if(all){const c=savedShown.filter(j=>selJobs.has(String(j.jobNo))).length;all.checked=!!savedShown.length&&c===savedShown.length;all.indeterminate=c>0&&c<savedShown.length}
+}
+function renderSaved(){renderSavedRows();updateSelUI();fitSavedHeight()}
+const SAVED_VISIBLE=10;
+function fitSavedHeight(){
+ const wrap=document.querySelector('.saved-panel .table-wrap'),body=$('savedBody');if(!wrap||!body)return;
+ wrap.style.maxHeight='';
+ const starts=[...body.querySelectorAll('tr')].filter(tr=>tr.querySelector('.selJob'));
+ if(starts.length<=SAVED_VISIBLE)return;
+ const h=starts[SAVED_VISIBLE].getBoundingClientRect().top-wrap.getBoundingClientRect().top+wrap.scrollTop;
+ wrap.style.maxHeight=Math.ceil(h)+'px';
+}
+window.addEventListener('resize',()=>{try{fitSavedHeight()}catch(e){}});
+function renderSavedRows(){
+ const head=$('savedHead'),body=$('savedBody');
+ {const have=new Set(jobs.map(j=>String(j.jobNo)));[...selJobs].forEach(n=>{if(!have.has(n))selJobs.delete(n)})}
+ const q=($('savedSearch')?.value||'').trim().toLowerCase(),qDigits=q.replace(/\D/g,'');
+ const shown=!q?jobs:jobs.filter(j=>[j.jobNo,j.customer,j.companyName,j.mobile,j.payment].some(v=>String(v??'').toLowerCase().includes(q))||(qDigits.length>=3&&String(j.mobile??'').replace(/\D/g,'').includes(qDigits)));
+ savedShown=shown;
+ $('savedCount').textContent=q?`${shown.length} of ${jobs.length}`:jobs.length;renderPrintDates();
+ if($('savedSearchInfo'))$('savedSearchInfo').textContent=q?`Showing ${shown.length} of ${jobs.length} job sheets`:'';
+ head.innerHTML='<tr><th class="sel-col"><input type="checkbox" id="selAll" title="Select / unselect all shown job sheets"></th>'+SAVED_COLUMNS.map(([key,label])=>`<th${payCls(key)}>${esc(label)}</th>`).join('')+'</tr>';body.innerHTML='';
+ if(!jobs.length){body.innerHTML=`<tr><td colspan="${SAVED_COLUMNS.length+1}" class="empty">No saved job sheets yet.</td></tr>`;renderPaymentTotals();return}
+ if(!shown.length){body.innerHTML=`<tr><td colspan="${SAVED_COLUMNS.length+1}" class="empty">No job sheets match "${esc(q)}".</td></tr>`;renderPaymentTotals();return}
+ shown.forEach(j=>{
+  const {common,items}=savedJobValues(j),span=items.length;
+  items.forEach((item,index)=>{
+   const tr=document.createElement('tr');
+   tr.innerHTML=(index===0?`<td class="sel-col" rowspan="${span}" style="vertical-align:middle"><input type="checkbox" class="selJob" data-no="${esc(j.jobNo)}"${selJobs.has(String(j.jobNo))?' checked':''} title="Select job ${esc(j.jobNo)}"></td>`:'')+SAVED_COLUMNS.map(([key])=>{
+    if(key==='actions')return index===0?`<td rowspan="${span}" class="saved-actions" style="vertical-align:middle">${j.date===today()?`<button class="text-btn ico-btn load" data-no="${esc(j.jobNo)}" title="Edit" aria-label="Edit">✏️</button>`:`<button class="text-btn ico-btn load" data-no="${esc(j.jobNo)}" title="Edit (password required for previous dated job sheets)" aria-label="Edit - locked">🔒</button>`}<button class="text-btn ico-btn printSaved" data-no="${esc(j.jobNo)}" title="Print" aria-label="Print">🖨️</button><button class="text-btn ico-btn printSlip" data-no="${esc(j.jobNo)}" title="Slip-Print" aria-label="Slip-Print">🧾</button><button class="text-btn ico-btn sendSheet${j.sent?' sent-pill':''}" aria-label="Send" data-no="${esc(j.jobNo)}" title="${j.sent?'Already sent on WhatsApp - click to send again':'Create job sheet and send to customer\'s mobile number (WhatsApp)'}">${j.sent?'✅':'📤'}</button><button hidden class="text-btn del" data-no="${esc(j.jobNo)}">Delete</button></td>`:'';
+    if(SHARED_FIELDS.includes(key))return index===0?`<td${payCls(key)} rowspan="${span}" style="vertical-align:middle;white-space:pre">${common[key]===null||common[key]===undefined?'':esc(String(common[key]))}</td>`:'';
+    return `<td>${esc(itemField(item,key))}</td>`;
+   }).join('');
+   body.appendChild(tr);
+  });
+ });
+ body.querySelectorAll('.selJob').forEach(c=>c.onchange=()=>{c.checked?selJobs.add(c.dataset.no):selJobs.delete(c.dataset.no);updateSelUI()});
+ {const sa=$('selAll');if(sa)sa.onchange=()=>{savedShown.forEach(j=>sa.checked?selJobs.add(String(j.jobNo)):selJobs.delete(String(j.jobNo)));body.querySelectorAll('.selJob').forEach(c=>c.checked=sa.checked);updateSelUI()}}
+ body.querySelectorAll('.load').forEach(b=>b.onclick=()=>loadJob(b.dataset.no));body.querySelectorAll('.printSaved').forEach(b=>b.onclick=()=>printSavedJob(b.dataset.no));body.querySelectorAll('.printSlip').forEach(b=>b.onclick=()=>printSlip(b.dataset.no));body.querySelectorAll('.sendSheet').forEach(b=>b.onclick=()=>sendJobSheet(b.dataset.no));
+ body.querySelectorAll('.del').forEach(b=>b.onclick=()=>{if(confirm('Delete this saved job sheet?')){selJobs.delete(String(b.dataset.no));jobs=jobs.filter(j=>String(j.jobNo)!==String(b.dataset.no));localStorage.setItem(STORE,JSON.stringify(jobs));renderSaved()}});renderPaymentTotals();
+}
+$('savedSearch').addEventListener('input',renderSaved);
+$('savedSearchClear').addEventListener('click',()=>{$('savedSearch').value='';renderSaved();$('savedSearch').focus()});
+$('unselectAll').addEventListener('click',()=>{selJobs.clear();document.querySelectorAll('#savedBody .selJob').forEach(c=>c.checked=false);updateSelUI()});
+$('printSelectedA6').addEventListener('click',()=>{
+ const list=selectedJobs();
+ if(!list.length){showPopup('Nothing selected','Tick one or more saved job sheets first.','warn');return}
+ printA6List(list,batchBase(list));
+});
+$('exportSelected').addEventListener('click',()=>{
+ if(needXlsx())return;
+ const list=selectedJobs();
+ if(!list.length){showPopup('Nothing selected','Tick one or more saved job sheets first.','warn');return}
+ const {rows,merges}=exportRows(list),ws=XLSX.utils.aoa_to_sheet(rows);
+ ws['!merges']=merges;ws['!cols']=rows[0].map((_,i)=>({wch:i===5?28:i===0?12:16}));ws['!freeze']={xSplit:0,ySplit:1};
+ const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,'Selected Jobs');
+ XLSX.writeFile(wb,`${batchBase(list)}.xlsx`);
+});
+let payRows=[];
+function renderPaymentTotals(){
+ const keys=['credit','due','upi','cash'];
+ const blank=()=>({credit:0,due:0,upi:0,cash:0,count:0,total:0});
+ const groups={},all=blank();
+ jobs.forEach(j=>{
+  const d=j.date||'',c=j.createdBy||'',id=d+'|'+c;
+  const g=groups[id]=groups[id]||{date:d,by:c,...blank()};
+  const k=String(j.payment||'').trim().toLowerCase(),amt=Number(j.total)||0;
+  if(k==='upi + cash'){const u=Number(j.upiAmount)||0,c=Number(j.cashAmount)||0;[g,all].forEach(t=>{t.count++;t.upi+=u;t.cash+=c;t.total+=u+c})}else [g,all].forEach(t=>{t.count++;if(keys.includes(k)){t[k]+=amt;t.total+=amt}});
+ });
+ // customer payments (advance / old due) add to the UPI / Cash columns on their payment date; they are not job sheets
+ payments.forEach(p=>{const d=p.date||'',c=p.createdBy||'',id=d+'|'+c;const g=groups[id]=groups[id]||{date:d,by:c,...blank()};const [pc,pu]=payCU(p);[g,all].forEach(t=>{t.cash+=pc;t.upi+=pu;t.total+=pc+pu})});
+ const dmy=d=>String(d).split('-').reverse().join('-');
+ const list=Object.values(groups).sort((a,b)=>b.date.localeCompare(a.date)||a.by.localeCompare(b.by));
+ payRows=list.map(g=>[dmy(g.date),g.by,g.count,g.credit,g.due,g.upi,g.cash,g.total]);
+ if(list.length)payRows.push(['All dates','',all.count,all.credit,all.due,all.upi,all.cash,all.total]);
+ const nums=g=>`<td>${g.count}</td>${keys.map(k=>`<td class="num">${money(g[k])}</td>`).join('')}<td class="num"><strong>${money(g.total)}</strong></td>`;
+ $('payBody').innerHTML=list.length?list.map(g=>`<tr><td>${esc(dmy(g.date))}</td><td>${esc(g.by)}</td>${nums(g)}</tr>`).join(''):'<tr><td colspan="8" class="empty">No saved job sheets or payments yet.</td></tr>';
+ $('payFoot').innerHTML=list.length?`<tr><td>All dates</td><td></td>${nums(all)}</tr>`:'';
+ renderDayReport();
+}
+/* ---- Day report: prints + each service (qty and amount) per date, with total price ---- */
+const DAY_COLS=[
+ ['No. of Prints',x=>itemField(x,'qty'),x=>itemField(x,'paperAmount')],
+ ['Lamination',x=>itemField(x,'lamTotal')||itemField(x,'lamQty'),x=>itemField(x,'laminationCharge')],
+ ['Creasing',x=>itemField(x,'creaseQty'),x=>itemField(x,'creasingCharge')],
+ ['No Of Cuts',x=>itemField(x,'cutting'),x=>itemField(x,'cuttingCharge')],
+ ['Plotter Cutting',x=>itemField(x,'plotter'),x=>itemField(x,'plotterCharge')],
+ ['Post Production',x=>itemField(x,'pinQty'),x=>itemField(x,'pinningCharge')],
+ ['UV',x=>itemField(x,'uvTotal')||itemField(x,'uv'),x=>itemField(x,'uvCharge')],
+ ['Wastage Prints',x=>itemField(x,'wastage'),x=>itemField(x,'wastageCharge')],
+ ['Others',x=>itemField(x,'otherQty'),x=>itemField(x,'otherCharge')],
+ ['Service',x=>itemField(x,'serviceQty'),x=>itemField(x,'serviceCharge')]
+];
+let dayRows=[];
+function renderDayReport(){
+ const blank=()=>({jobs:0,qty:DAY_COLS.map(()=>0),amt:DAY_COLS.map(()=>0),total:0,clicks:0});
+ const byDate={},all=blank();
+ jobs.forEach(j=>{
+  const d=j.date||'';const g=byDate[d]=byDate[d]||blank();
+  [g,all].forEach(t=>t.jobs++);
+  (j.items||[]).forEach(x=>{
+   let itemTotal=0;
+   DAY_COLS.forEach(([,q,a],i)=>{const qv=Number(q(x))||0,av=Number(a(x))||0;[g,all].forEach(t=>{t.qty[i]+=qv;t.amt[i]+=av});itemTotal+=av});
+   const t=Number(x.amount)||itemTotal;[g,all].forEach(tt=>tt.total+=t);
+   {const ck=Number(itemField(x,'clicks'))||0;[g,all].forEach(tt=>tt.clicks+=ck)}
+  });
+ });
+ const dmy=d=>String(d).split('-').reverse().join('-');
+ const dates=Object.keys(byDate).sort().reverse();
+ $('dayHead').innerHTML='<tr><th rowspan="2">Date</th><th rowspan="2">Job sheets</th>'+DAY_COLS.map(c=>`<th colspan="2">${esc(c[0])}</th>`).join('')+'<th rowspan="2">Total Price</th><th rowspan="2">Total Clicks</th></tr><tr>'+DAY_COLS.map(()=>'<th>Qty</th><th>Amount</th>').join('')+'</tr>';
+ const cells=g=>`<td>${g.jobs}</td>`+DAY_COLS.map((_,i)=>`<td class="num">${g.qty[i]||''}</td><td class="num">${g.amt[i]?money(g.amt[i]):''}</td>`).join('')+`<td class="num"><strong>${money(g.total)}</strong></td><td class="num">${g.clicks||''}</td>`;
+ $('dayBody').innerHTML=dates.length?dates.map(d=>`<tr><td>${esc(dmy(d))}</td>${cells(byDate[d])}</tr>`).join(''):`<tr><td colspan="${DAY_COLS.length*2+4}" class="empty">No saved job sheets yet.</td></tr>`;
+ $('dayFoot').innerHTML=dates.length?`<tr><td>All dates</td>${cells(all)}</tr>`:'';
+ dayRows=dates.map(d=>[dmy(d),byDate[d].jobs,...DAY_COLS.flatMap((_,i)=>[byDate[d].qty[i],byDate[d].amt[i]]),byDate[d].total,byDate[d].clicks]);
+ if(dates.length)dayRows.push(['All dates',all.jobs,...DAY_COLS.flatMap((_,i)=>[all.qty[i],all.amt[i]]),all.total,all.clicks]);
+}
+/* ---- Password to edit previous dated job sheets ----
+   Password = last 4 digits of (Job No * passMult * 9 + 1983 + today's DDMM). */
+function jobPassword(no){
+ const n=Number(no);if(!Number.isFinite(n))return null;
+ const t=today(),ddmm=Number(t.slice(8,10)+t.slice(5,7)); // today's date as DDMM
+ return String(n*OWNER.passMult*9+1983+ddmm).slice(-4).padStart(4,'0');
+}
+function askPassword(jobNo,onOk){
+ const old=$('popupOverlay');if(old)old.remove();
+ const o=document.createElement('div');o.className='popup-overlay';o.id='popupOverlay';
+ o.innerHTML=`<div class="popup-box warn" role="dialog" aria-modal="true"><h3>🔒 Password required</h3><p>Job sheet <strong>${esc(jobNo)}</strong> is from a previous date. Enter the password to edit it.</p><input id="pwInput" type="password" inputmode="numeric" autocomplete="off" maxlength="4" placeholder="4-digit password" style="width:100%;margin-bottom:8px;font-size:18px;letter-spacing:6px;text-align:center"><div id="pwErr" style="color:#dc2626;font-size:12px;min-height:18px;margin-bottom:8px"></div><div style="display:flex;gap:8px"><button class="btn" type="button" id="pwCancel" style="background:#e5e9f0;color:#182230">Cancel</button><button class="btn" type="button" id="pwOk">Unlock</button></div></div>`;
+ document.body.appendChild(o);
+ const input=o.querySelector('#pwInput'),err=o.querySelector('#pwErr');
+ const close=()=>o.remove();
+ const submit=()=>{
+  if(input.value.trim()===jobPassword(jobNo)){close();onOk()}
+  else{err.textContent='Wrong password. Please try again.';input.value='';input.focus()}
+ };
+ o.querySelector('#pwOk').onclick=submit;
+ o.querySelector('#pwCancel').onclick=close;
+ input.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();submit()}else if(e.key==='Escape')close()});
+ o.addEventListener('click',e=>{if(e.target===o)close()});
+ input.focus();
+}
+function loadJob(no,unlocked){
+ const j=jobs.find(x=>x.jobNo===no);if(!j)return;
+ if(j.date!==today()&&!unlocked){askPassword(j.jobNo,()=>loadJob(no,true));return}
+ editingJobNo=j.jobNo;$('jobNo').value=j.jobNo;$('jobDate').value=j.date;$('customer').value=j.customer;$('companyName').value=j.companyName||'';$('mobile').value=j.mobile;{const known=j.createdBy===OWNER.name;$('createdBy').value=known?OWNER.name:'Other';$('createdByOther').value=known?'':(j.createdBy||'');toggleCreator()}$('payment').value=j.payment;$('notes').value=j.notes||'';$('discount').value=j.discount||0;$('received').value=j.received||0;
+ $('itemsBody').innerHTML='';loadingJob=true;try{(j.items||[]).forEach(addRow);if(!j.items?.length)addRow();}finally{loadingJob=false}togglePay(false);if(j.payment==='UPI + Cash'){$('upiAmount').value=j.upiAmount||0;$('cashAmount').value=j.cashAmount||0}calc();
+ $('saveJob').textContent='Update job sheet';$('saveHint').textContent=`Editing saved job ${j.jobNo} · Created by ${j.createdBy}`;window.scrollTo({top:0,behavior:'smooth'});
+}
+/* ---- Dues and payments for printing are read from Google Sheets (all creators) ---- */
+let sheetDues={}; // mobile -> {ok, jobs, payments}
+const mobileOf=x=>String(x.mobile||'').trim();
+async function sheetGet(url){
+ const c=new AbortController(),t=setTimeout(()=>c.abort(),15000);
+ try{return await (await fetch(url,{signal:c.signal})).json()}finally{clearTimeout(t)}
+}
+async function refreshDues(list){
+ const mobiles=[...new Set(list.filter(j=>!noPrevDue(j)).map(mobileOf).filter(m=>/^\d{10}$/.test(m)))];
+ const failed=[];
+ for(const m of mobiles){
+  const jm=new Map(),pm=new Map();let good=0;
+  const targets=GSHEET_TARGETS.filter(gsheetUrlOk);
+  const res=await Promise.all(targets.map(async t=>{
+   try{
+    const [d,p]=await Promise.all([sheetGet(t.url+'?action=dues&mobile='+m+'&t='+Date.now()),sheetGet(t.url+'?action=payments&t='+Date.now())]);
+    if(!Array.isArray(d.jobs)||!Array.isArray(p.payments))return null;
+    return {d,p};
+   }catch(e){return null}
+  }));
+  // first account in GSHEET_TARGETS wins when both have the same entry
+  res.slice().reverse().forEach(r=>{
+   if(!r)return;good++;
+   r.d.jobs.forEach(x=>jm.set(String(x.jobNo),x));
+   r.p.payments.filter(x=>String(x['Mobile'])===m).forEach(x=>pm.set(String(x['Payment ID']),{id:String(x['Payment ID']),date:String(x['Date']||''),mobile:m,mode:String(x['Mode']||''),cashAmount:Number(x['Cash'])||0,upiAmount:Number(x['UPI'])||0,amount:Number(x['Amount'])||0}));
+  });
+  if(!good){delete sheetDues[m];failed.push(m);continue}
+  // entries saved on this computer but still waiting to upload
+  Object.values(sheetsQueue()).forEach(it=>{
+   const id=String(it.payload.jobs[0].jobNo);
+   if(it.payload.sheet==='Payments'){const p=payments.find(x=>String(x.id)===id&&String(x.mobile)===m);if(p)pm.set(id,p)}
+   else{const x=jobs.find(y=>String(y.jobNo)===id);if(x){if(mobileOf(x)===m)jm.set(id,x);else jm.delete(id)}}
+  });
+  sheetDues[m]={jobs:[...jm.values()],payments:[...pm.values()]};
+ }
+ if(failed.length)showPopup('Google Sheet not read','Dues for '+failed.join(', ')+' are from this computer only and may not match the statement. Check the internet connection and the Apps Script deployment.','warn');
+}
+// Previous Due: every OTHER Credit / Due job of the same mobile, and every payment received from it
+const noPrevDue=j=>String(j.companyName||'').trim().toUpperCase()==='APP';
+function prevDueInfo(j){
+ const m=mobileOf(j);
+ if(!/^\d{10}$/.test(m))return {total:0,list:[],paid:0,payList:[],net:0};
+ const src=sheetDues[m],jn=x=>Number(x.jobNo)||0;
+ const list=(src?src.jobs:jobs.filter(x=>mobileOf(x)===m)).filter(x=>String(x.jobNo)!==String(j.jobNo)&&['credit','due'].includes(String(x.payment||'').trim().toLowerCase())&&(Number(x.balance)||0)>0.005)
+  .sort((a,b)=>String(a.date).localeCompare(String(b.date))||jn(a)-jn(b));
+ const payList=(src?src.payments:payments.filter(p=>String(p.mobile)===m)).slice().sort((a,b)=>String(a.date).localeCompare(String(b.date)));
+ const R=n=>Math.round(n*100)/100,total=R(list.reduce((t,x)=>t+(Number(x.balance)||0),0)),paid=R(payList.reduce((t,p)=>t+(Number(p.amount)||0),0));
+ return {total,list,paid,payList,net:R(total-paid)};
+}
+/* ---- Payment QR from Google Drive (file must be shared "Anyone with the link") ---- */
+const QR_URL='https://lh3.googleusercontent.com/d/17X9G0UrDIt4_dnS_y8Lel7L4nl1ifJJS=w600';
+let qrData='';
+try{qrData=localStorage.getItem('paymentQr')||''}catch(e){}
+(async()=>{
+ try{
+  const r=await fetch(QR_URL);if(!r.ok)return;
+  const blob=await r.blob();if(!blob.type.startsWith('image/'))return;
+  const fr=new FileReader();
+  fr.onload=()=>{qrData=fr.result;try{localStorage.setItem('paymentQr',qrData)}catch(e){}};
+  fr.readAsDataURL(blob);
+ }catch(e){}
+})();
+function qrHtml(){return `<img class="pay-qr" alt="Payment QR" ${qrData?`src="${qrData}"`:`crossorigin="anonymous" src="${QR_URL}"`} onerror="this.remove()"><div class="qr-name">Amazon Digitals</div><div class="qr-pay">Scan&amp;Pay</div>`}
+function sheetHtml(j){
+  const value=(x,key)=>itemField(x,key);
+  const cell=(v,cls='')=>`<td${cls?` class="${cls}"`:''}>${esc(v===null||v===undefined?'':String(v))}</td>`;
+  const moneyText=v=>(Number(v)||0).toFixed(2);
+  const jobCode=`${esc(j.jobNo)}-${esc(String(j.createdBy||'').trim()||OWNER.name)}${j.mobile?'-'+esc(j.mobile):''}`; // e.g. 100-Kishore-9381655363
+  const rows=[];
+  rows.push(`<tr class="sheet-title"><td colspan="11"><strong>Amazon Digitals</strong></td></tr>`);
+  rows.push(`<tr class="sheet-code"><td colspan="11"><strong>${jobCode}</strong></td></tr>`);
+  rows.push(`<tr class="spacer"><td colspan="11"></td></tr>`);
+  const metaSpan=[2,1,2,2,2,2];
+  const mcell=(v,i)=>`<td${metaSpan[i]>1?` colspan="${metaSpan[i]}"`:''}>${esc(v===null||v===undefined?'':String(v))}</td>`;
+  rows.push(`<tr class="meta-head">${['Job No.','Date','Company Name','Customer','Mobile','Created By'].map((x,i)=>mcell(x,i)).join('')}</tr>`);
+  rows.push(`<tr class="meta-values">${[j.jobNo,j.date,j.companyName,j.customer,j.mobile,j.createdBy].map((x,i)=>mcell(x,i)).join('')}</tr>`);
+  rows.push(`<tr class="spacer"><td colspan="11"></td></tr>`);
+  rows.push(`<tr class="column-head">${['Sno','Job Description','Media Type','GSM','Size','O/S or F/B','Pages In Set','Qty / No.of Sets','Total Prints','Price per Print','Paper Amount'].map(x=>cell(x)).join('')}</tr>`);
+
+  (j.items||[]).forEach((x,i)=>{
+    rows.push(`<tr class="main-item">
+      ${cell(i+1,'num')}${cell(value(x,'description'))}${cell(value(x,'media'))}${cell(value(x,'gsm'))}${cell(value(x,'size'))}${cell(value(x,'side'))}${cell(value(x,'sets'),'num')}${cell(value(x,'qty'),'num')}${cell(value(x,'totalPrints'),'num')}${cell(value(x,'price'),'num')}${cell(value(x,'paperAmount'),'num')}
+    </tr>`);
+    const enabled=(key,fallback)=>x.services&&Object.prototype.hasOwnProperty.call(x.services,key)?!!x.services[key]:fallback;
+    const serviceRows=[
+      ['Lamination',enabled('finishing',!!value(x,'lamination')),[value(x,'lamination'),' ',value(x,'lamTotal')||value(x,'lamQty'),value(x,'lamPrice'),value(x,'laminationCharge'),value(x,'lamSide')]],
+      ['Creasing',enabled('creasing',!!value(x,'creasing')),[value(x,'creasing'),' ',value(x,'creaseQty'),value(x,'creasePrice'),value(x,'creasingCharge')]],
+      ['No. of Cuts',enabled('noofcut',Number(value(x,'cutting'))>0),[' ',' ',value(x,'cutting'),value(x,'cutPrice'),value(x,'cuttingCharge')]],
+      ['Plotter Cutting',enabled('plotter',Number(value(x,'plotter'))>0),[' ',' ',value(x,'plotter'),value(x,'plotPrice'),value(x,'plotterCharge')]],
+      ['Post Production',enabled('pinning',!!value(x,'postProduction')||Number(value(x,'pinQty'))>0),[value(x,'postProduction'),' ',value(x,'pinQty'),value(x,'pinPrice'),value(x,'pinningCharge')]],
+      ['UV',enabled('uv',Number(value(x,'uv'))>0),[value(x,'uvType'),' ',value(x,'uvTotal')||value(x,'uv'),value(x,'uvPrice'),value(x,'uvCharge'),value(x,'uvSide')]],
+      ['Wastage',enabled('wastage',Number(value(x,'wastage'))>0),[' ',' ',value(x,'wastage'),value(x,'wastagePrice'),value(x,'wastageCharge')]],
+      ['Other Details',enabled('others',!!value(x,'otherText')||Number(value(x,'otherQty'))>0),[value(x,'otherText'),' ',value(x,'otherQty'),value(x,'otherPrice'),value(x,'otherCharge')]],
+      ['Service',enabled('extraservice',!!value(x,'serviceText')||Number(value(x,'serviceQty'))>0),[value(x,'serviceText'),' ',value(x,'serviceQty'),value(x,'servicePrice'),value(x,'serviceCharge')]]
+    ];
+    serviceRows.forEach(([label,on,vals])=>{
+      if(!on)return;
+      const [detail,side,qty,price,amount,osfb]=vals;
+      if(![detail,side,qty,price,amount,osfb].some(v=>String(v??'').trim()!==''))return;
+      rows.push(`<tr class="service-row">
+        ${cell('')}${cell('')}${cell(label)}${cell(detail)}${cell(side)}${cell(osfb||'')}${cell('')}${cell(qty,'num')}${cell('')}${cell(price,'num')}${cell(amount,'num')}
+      </tr>`);
+    });
+    {const jn=value(x,'jobNote');if(jn&&enabled('jobnote',true))rows.push(`<tr class="note-row"><td></td><td></td><td><strong>Job Note</strong></td><td colspan="8">${esc(jn)}</td></tr>`);}
+    rows.push(`<tr class="spacer small-gap"><td colspan="11"></td></tr>`);
+  });
+
+  rows.push(`<tr class="spacer"><td colspan="11"></td></tr>`);
+  {
+    const split=j.payment==='UPI + Cash';
+    const left=[`<div><strong>Payment Status:</strong> ${esc(j.payment||'')}</div>`];
+    if(split){left.push(`<div><strong>UPI:</strong> ${esc(moneyText(j.upiAmount))}</div>`,`<div><strong>Cash:</strong> ${esc(moneyText(j.cashAmount))}</div>`)}
+    const pd=noPrevDue(j)?{total:0,list:[],paid:0,payList:[],net:0}:prevDueInfo(j);
+    // details are listed one by one, each on its own line
+    if(pd.total>0)left.push(`<div style="margin-top:3px"><strong>Previous Due (${esc(j.mobile)}):</strong></div>`+pd.list.map(x=>`<div>Job ${esc(x.jobNo)} - ${esc(dmyText(payDay(x.date)))} (${esc(x.payment)}) ${moneyText(x.balance)}</div>`).join(''));
+    if(pd.paid>0)left.push(`<div style="margin-top:3px"><strong>Payments Received:</strong></div>`+pd.payList.map(p=>`<div>${esc(dmyText(p.date))} ${esc(p.mode)}${p.mode==='Cash + UPI'?` (Cash ${moneyText(payCU(p)[0])} + UPI ${moneyText(payCU(p)[1])})`:''} ${moneyText(p.amount)}</div>`).join(''));
+    if(j.notes)left.push(`<div style="margin-top:3px"><strong>Notes:</strong> ${esc(j.notes).replace(/\n/g,'<br>')}</div>`);
+    const right=[['Subtotal',j.subtotal,''],['Discount',j.discount,''],['Grand Total',j.total,' grand'],['Amount Received',j.received,''],['Balance Due',j.balance,' balance']];
+    if(pd.total>0||pd.paid>0)right.push(['Previous Due',pd.total,''],['Less: Payments Received',pd.paid,''],[pd.net>=0?'Previous Pending Balance':'Advance Available',Math.abs(pd.net),' balance'],['Total Payable',Math.max(0,Math.round((pd.net+(Number(j.balance)||0))*100)/100),' grand']);
+    // payment details 4 of 11 columns, a line, QR 3, labels 3, amount 1 and runs down all the summary rows
+    right.forEach(([label,val,cls],n)=>rows.push(`<tr class="summary-row${cls}">${n===0?`<td colspan="4" rowspan="${right.length}" class="pay-notes" style="vertical-align:top;font-weight:400;white-space:normal;overflow-wrap:anywhere">${left.join('')}</td><td colspan="3" rowspan="${right.length}" class="qr-cell">${qrHtml()}</td>`:''}<td colspan="3" style="white-space:nowrap!important;overflow-wrap:normal!important;word-break:keep-all!important">${label}</td>${cell(moneyText(val),'num')}</tr>`));
+  }
+
+  return `<div class="sheet-print-wrap"><table class="sheet-print-table"><colgroup>
+    <col style="width:4%"><col style="width:14%"><col style="width:13%"><col style="width:10%"><col style="width:8%"><col style="width:8%"><col style="width:7%"><col style="width:9%"><col style="width:8%"><col style="width:9%"><col style="width:10%">
+  </colgroup><tbody>${rows.join('')}</tbody></table></div>`;
+}
+/* ---- Print names (Date-CreatedBy-JobNo) and date-wise batch print ---- */
+const dmyText=d=>String(d||'').split('-').reverse().join('-');
+function jobFileName(j){const safe=t=>String(t||'').replace(/[\\/:*?"<>|]+/g,' ').replace(/\s+/g,' ').trim();return `${dmyText(j.date)}-${safe(j.createdBy)||'NA'}-${j.jobNo}`}
+const safeName=t=>String(t||'').replace(/[\\/:*?"<>|]+/g,' ').replace(/\s+/g,' ').trim();
+// Date-CreatedBy  (e.g. 02-12-2026-Kishore, or 01-12-2026 to 02-12-2026-Kishore+Other)
+function batchBase(list){
+ const dates=list.map(j=>j.date).filter(Boolean).sort(),first=dates[0]||'',last=dates[dates.length-1]||'';
+ const date=first&&first!==last?`${dmyText(first)} to ${dmyText(last)}`:dmyText(first)||'NA';
+ const by=[...new Set(list.map(j=>safeName(j.createdBy)).filter(Boolean))].sort().join('+')||'NA';
+ return `${date}-${by}`;
+}
+// Date-CreatedBy-StartingJobSheetNo-EndingJobSheetNo
+function batchRangeName(list){
+ const nos=list.map(j=>j.jobNo).filter(n=>n!==''&&n!=null),num=nos.map(Number);
+ const allNum=num.length&&num.every(n=>!isNaN(n));
+ const sorted=allNum?nos.slice().sort((a,b)=>Number(a)-Number(b)):nos.slice().sort();
+ return `${batchBase(list)}-${sorted[0]??'NA'}-${sorted[sorted.length-1]??'NA'}`;
+}
+// The browser uses the page title as the default PDF / file name in the print dialog.
+function printWithTitle(title){
+ const old=document.title;document.title=title;
+ const restore=()=>{document.title=old;window.removeEventListener('afterprint',restore)};
+ window.addEventListener('afterprint',restore);
+ window.print();
+}
+function preparePrint(){document.body.classList.remove('slip-mode');const e=document.getElementById('slipPageStyle');if(e)e.remove()}
+async function printSavedJob(no){
+ const j=jobs.find(x=>String(x.jobNo)===String(no));if(!j)return;
+ await refreshDues([j]);
+ preparePrint();$('printArea').innerHTML=sheetHtml(j);printWithTitle(jobFileName(j));
+}
+function printAllSaved(){
+ const sel=$('printDate').value;
+ const list=jobs.filter(j=>sel==='__all'||j.date===sel).sort((a,b)=>String(a.date).localeCompare(String(b.date))||(Number(a.jobNo)||0)-(Number(b.jobNo)||0));
+ if(!list.length){showPopup('Nothing to print','There are no saved job sheets for the selected date.','warn');return}
+ printA6List(list,batchRangeName(list));
+}
+async function printA6List(list,title){
+ await refreshDues(list);
+ preparePrint();
+ // A6 layout: 4 job sheets per A4 page (2 x 2), dashed cut lines between them
+ const cells=list.map(j=>`<div class="a6-cell"><div class="a6-fit"><div class="print-name">${esc(jobFileName(j))}</div>${sheetHtml(j)}</div></div>`);
+ let html='';for(let i=0;i<cells.length;i+=4)html+=`<div class="a6-page">${cells.slice(i,i+4).join('')}</div>`;
+ $('printArea').innerHTML=html;
+ let st=$('a6PageStyle');if(!st){st=document.createElement('style');st.id='a6PageStyle';document.head.appendChild(st)}
+ st.textContent='@page{size:A4 portrait;margin:0}';
+ document.body.classList.add('a6-mode','a6-measure');
+ // shrink each sheet just enough to fit inside its A6 box (95 x 138 mm usable)
+ const mm=96/25.4,boxW=95*mm,boxH=138*mm;let tooBig=0;
+ document.querySelectorAll('#printArea .a6-fit').forEach(f=>{
+  f.style.transform='none';
+  const sc=Math.min(boxW/f.offsetWidth,boxH/f.offsetHeight,1);
+  if(sc<0.5)tooBig++;
+  f.style.transform=`scale(${sc})`;
+ });
+ document.body.classList.remove('a6-measure');
+ const cleanup=()=>{document.body.classList.remove('a6-mode','a6-measure');const e=$('a6PageStyle');if(e)e.remove();window.removeEventListener('afterprint',cleanup)};
+ window.addEventListener('afterprint',cleanup);
+ if(tooBig)showPopup('Long job sheet','Some job sheets have many items and were shrunk a lot to fit A6. Please check them in the print preview.','warn');
+ printWithTitle(title);
+}
+
+/* ---- Send job sheet to the customer's mobile number (WhatsApp) ---- */
+function jobSheetText(j){
+ const m=n=>'₹'+(Number(n)||0).toFixed(2),f=(x,k)=>itemField(x,k),L=[];
+ L.push('*Amazon Digitals*');
+ L.push(`Job No: ${j.jobNo}`,`Date: ${dmyText(j.date)}`,`Customer: ${j.customer||''}`);
+ if(j.companyName)L.push(`Company: ${j.companyName}`);
+ L.push(`Mobile: ${j.mobile||''}`,`Created By: ${j.createdBy||''}`,'');
+ (j.items||[]).forEach((x,i)=>{
+  L.push(`*${i+1}. ${f(x,'description')||'Job'}*`);
+  const spec=[f(x,'media'),f(x,'gsm')&&f(x,'gsm')+' GSM',f(x,'size'),f(x,'side')].filter(Boolean).join(' | ');
+  if(spec)L.push(spec);
+  L.push(`${(Number(f(x,'sets'))||1)>1?`Pages In Set: ${f(x,'sets')} x `:''}Qty / No.of Sets: ${f(x,'qty')||0} x ${m(f(x,'price'))} = ${m(f(x,'paperAmount'))}`);
+  if(f(x,'totalPrints'))L.push(`Total Prints: ${f(x,'totalPrints')}`);
+  [['Lamination',[f(x,'lamination'),f(x,'lamTotal')||f(x,'lamQty'),f(x,'lamSide')],'laminationCharge'],
+   ['Creasing',[f(x,'creasing'),f(x,'creaseQty')],'creasingCharge'],
+   ['Cutting',[f(x,'cutting')&&f(x,'cutting')+' cuts'],'cuttingCharge'],
+   ['Plotter Cutting',[f(x,'plotter')],'plotterCharge'],
+   ['Post Production',[f(x,'postProduction'),f(x,'pinQty')],'pinningCharge'],
+   ['UV',[f(x,'uvType'),f(x,'uvTotal')||f(x,'uv'),f(x,'uvSide')],'uvCharge'],
+   ['Wastage',[f(x,'wastage')],'wastageCharge'],
+   ['Other',[f(x,'otherText'),f(x,'otherQty')],'otherCharge'],
+   ['Service',[f(x,'serviceText'),f(x,'serviceQty')],'serviceCharge']
+  ].forEach(([label,d,ck])=>{const c=Number(f(x,ck))||0;if(c>0)L.push(`${label}: ${d.filter(Boolean).join(' ')} - ${m(c)}`.replace(': -',' -'))});
+  if(f(x,'jobNote'))L.push(`Note: ${f(x,'jobNote')}`);
+  L.push('');
+ });
+ L.push(`Subtotal: ${m(j.subtotal)}`);
+ if(Number(j.discount))L.push(`Discount: ${m(j.discount)}`);
+ L.push(`*Grand Total: ${m(j.total)}*`,`Amount Received: ${m(j.received)}`,`*Balance Due: ${m(j.balance)}*`);
+ L.push(`Payment Status: ${j.payment||''}`);
+ if(j.payment==='UPI + Cash')L.push(`UPI: ${m(j.upiAmount)}`,`Cash: ${m(j.cashAmount)}`);
+ if(j.notes)L.push('',`Notes: ${j.notes}`);
+ L.push('','Thank you! - Amazon Digitals');
+ return L.join('\n');
+}
+function markSent(no){const j=jobs.find(x=>String(x.jobNo)===String(no));if(!j)return;j.sent=true;persistJobs();renderSaved()}
+async function sendJobSheet(no){
+ const j=jobs.find(x=>String(x.jobNo)===String(no));if(!j)return;
+ const mob=String(j.mobile||'').trim();
+ if(!/^[6-9]\d{9}$/.test(mob)){showPopup('Mobile number required','This job sheet has no valid 10-digit mobile number. Edit the job sheet, add the customer mobile number, update it, then click Send.','warn');return}
+ if(typeof html2canvas==='undefined'||!window.jspdf){showPopup('PDF library not loaded','Could not load the PDF maker. Please check your internet connection and try again.','warn');return}
+ await refreshDues([j]);
+ const box=document.createElement('div');box.id='sheetImg';
+ box.innerHTML=`<div class="print-name">${esc(jobFileName(j))}</div>`+sheetHtml(j);document.body.appendChild(box);
+ let blob;
+ try{
+  const cv=await html2canvas(box,{scale:3,backgroundColor:'#ffffff',useCORS:true});
+  const W=148,M=8,iw=W-2*M,ih=iw*cv.height/cv.width,H=Math.max(210,ih+2*M);
+  const pdf=new window.jspdf.jsPDF({unit:'mm',format:[W,H],orientation:'portrait'});
+  pdf.addImage(cv.toDataURL('image/png'),'PNG',M,M,iw,ih);
+  blob=pdf.output('blob');
+ }catch(e){showPopup('Could not create PDF','Job sheet PDF could not be created. Please try again.','warn');return}
+ finally{box.remove()}
+ const name=jobFileName(j)+'.pdf',file=new File([blob],name,{type:'application/pdf'}),caption=`Amazon Digitals ${j.jobNo}`;
+ // Mobile: share sheet (choose WhatsApp, then the customer's chat)
+ if(navigator.canShare&&navigator.canShare({files:[file]})){
+  try{await navigator.share({files:[file],text:caption});markSent(no);return}catch(e){if(e&&e.name==='AbortError')return}
+ }
+ // Computer: save the PDF and open the customer's WhatsApp chat
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+ window.open('https://wa.me/91'+mob+'?text='+encodeURIComponent(caption),'_blank');
+ showPopup('Job sheet PDF ready',`PDF saved as ${name}. WhatsApp chat for ${mob} is open: click the attach (clip) icon, choose Document, select the saved PDF and send. Press OK once it is sent - the button will change to Sent ✓.`,'info',()=>markSent(no));
+}
+
+/* ---- Save all job sheets (date-wise) as one PDF: one job sheet per A4 page ---- */
+async function saveAllSavedPdf(){
+ const sel=$('printDate').value;
+ const list=jobs.filter(j=>sel==='__all'||j.date===sel).sort((a,b)=>String(a.date).localeCompare(String(b.date))||(Number(a.jobNo)||0)-(Number(b.jobNo)||0));
+ if(!list.length){showPopup('Nothing to save','There are no saved job sheets for the selected date.','warn');return}
+ if(typeof html2canvas==='undefined'||!window.jspdf){showPopup('PDF library not loaded','Could not load the PDF maker. Please check your internet connection and try again.','warn');return}
+ const btn=$('savePdfAll'),label=btn.textContent;btn.disabled=true;
+ try{
+  const pdf=new window.jspdf.jsPDF({unit:'mm',format:'a4',orientation:'portrait'});
+  await refreshDues(list);
+  for(let i=0;i<list.length;i++){
+   btn.textContent=`Creating PDF ${i+1}/${list.length}...`;
+   const j=list[i],box=document.createElement('div');box.id='sheetImg';
+   box.innerHTML=`<div class="print-name">${esc(jobFileName(j))}</div>`+sheetHtml(j);document.body.appendChild(box);
+   let cv;try{cv=await html2canvas(box,{scale:2.5,backgroundColor:'#ffffff'})}finally{box.remove()}
+   if(i>0)pdf.addPage();
+   const M=10,bw=210-2*M,bh=297-2*M;
+   const sc=Math.min(bw/cv.width,bh/cv.height),w=cv.width*sc,h=cv.height*sc;
+   pdf.addImage(cv.toDataURL('image/jpeg',0.92),'JPEG',M,M,w,h);
+  }
+  pdf.save(batchRangeName(list)+'.pdf');
+ }catch(e){showPopup('Could not create PDF','The PDF could not be created. Please try again.','warn')}
+ finally{btn.disabled=false;btn.textContent=label}
+}
+function renderPrintDates(){
+ const s=$('printDate');if(!s)return;
+ const keep=s.value,dates=[...new Set(jobs.map(j=>j.date).filter(Boolean))].sort().reverse();
+ s.innerHTML='<option value="__all">All dates (date-wise)</option>'+dates.map(d=>`<option value="${esc(d)}">${esc(dmyText(d))} (${jobs.filter(j=>j.date===d).length})</option>`).join('');
+ s.value=[...s.options].some(o=>o.value===keep)&&keep?keep:(dates.includes(today())?today():'__all');
+}
+function reset(){
+ editingJobNo=null;$('jobNo').value=nextNo();$('jobDate').value=today();$('customer').value='';$('companyName').value='';$('mobile').value='';$('createdBy').value=OWNER.name;$('createdByOther').value='';toggleCreator();$('payment').value='Credit';togglePay(false);$('notes').value='';$('discount').value=0;$('received').value=0;$('itemsBody').innerHTML='';addRow();$('saveJob').textContent='Save job sheet';$('saveHint').textContent='New job sheet. Save before printing.';calc();
+}
+$('addRowBottom').onclick=()=>addRow();
+// J-JobSheetNo-MediaType-MediaSize-MediaGSM-O/S or F/B-(5PagesinSet-10sets  |  10prints)  (shown + copied per Job Item)
+function itemLine(tr){
+ const no=$('jobNo').value,media=val(tr,'.media'),g=gsmText(tr),q=val(tr,'.qty'),sets=Math.floor(Number(val(tr,'.sets')))||1;
+ const gsm=media==='Film OHP'?'OHP':media==='Gateway'?'Gateway':(/^\d+(\.\d+)?$/.test(g)?g+'gsm':(g==='—'?'':g));
+ return ['J',no,media,sizeText(tr),gsm,val(tr,'.side').replace(/[\s\/]/g,''),sets>1?sets+'PagesinSet':'',q?(sets>1?q+'sets':q+'prints'):''].filter((x,i)=>i<5||x!=='').join('-');
+}
+function showJobDetails(){
+ document.querySelectorAll('#itemsBody .job-item').forEach(tr=>{
+  const el=tr.querySelector('.item-code');if(!el)return;
+  const t=itemLine(tr);if(el.textContent!==t)el.textContent=t;
+ });
+}
+setInterval(showJobDetails,300);showJobDetails();
+document.addEventListener('click',e=>{
+ const btn=e.target.closest('.copyItem');if(!btn)return;
+ const text=itemLine(btn.closest('.job-item'));
+ const done=()=>showToast('Copied: '+text);
+ const fallback=()=>{const t=document.createElement('textarea');t.value=text;t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();try{document.execCommand('copy');done()}catch(err){showPopup('Copy failed','Could not copy to the clipboard.','warn')}t.remove()};
+ if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(text).then(done,fallback);else fallback();
+});
+$('saveJob').onclick=save;
+$('printAll').onclick=printAllSaved;
+$('mobile').addEventListener('paste',function(e){
+ const t=(e.clipboardData||window.clipboardData)?.getData('text');if(t==null)return;
+ e.preventDefault();
+ let v=String(t).replace(/\D/g,'');
+ if(v.length>=12&&v.startsWith('91'))v=v.slice(2);else if(v.length===11&&v.startsWith('0'))v=v.slice(1);
+ v=v.replace(/^[0-5]+/,'').slice(0,10);
+ this.value=v;this.dispatchEvent(new Event('input',{bubbles:true}));
+});
+$('mobile').addEventListener('input',function(){
+ let v=this.value.replace(/\D/g,'');
+ if(v.length===12&&v.startsWith('91'))v=v.slice(2);   // pasted +91 number
+ else if(v.length===11&&v.startsWith('0'))v=v.slice(1); // pasted 0-prefixed number
+ v=v.replace(/^[0-5]+/,'');                              // first digit must be 6, 7, 8 or 9
+ this.value=v.slice(0,10);
+});
+$('discount').oninput=calc;
+$('received').oninput=calc;
+function creatorName(){const v=$('createdBy').value;return v==='Other'?$('createdByOther').value.trim():v}
+function toggleCreator(){$('createdByOtherWrap').style.display=$('createdBy').value==='Other'?'':'none'}
+function syncSplit(){
+ let u=Number($('upiAmount').value)||0,c=Number($('cashAmount').value)||0;
+ if(u+c>lastGrand+0.005){
+  if(u>lastGrand){u=lastGrand;$('upiAmount').value=u}
+  c=Math.max(0,Math.round((lastGrand-u)*100)/100);$('cashAmount').value=c;
+  showPopup('Amount received too high','UPI + Cash cannot be more than the Grand total ('+money(lastGrand)+'). The amounts have been adjusted.','warn');
+ }
+ $('received').value=u+c;calc();
+}
+function togglePay(recalc){
+ const split=$('payment').value==='UPI + Cash';
+ $('splitPay').style.display=split?'':'none';$('received').readOnly=split;
+ if(!split){$('upiAmount').value=0;$('cashAmount').value=0}else if(recalc)syncSplit();
+}
+$('createdBy').onchange=toggleCreator;
+$('payment').onchange=()=>{payAuto=null;togglePay(true)};
+$('upiAmount').oninput=$('cashAmount').oninput=syncSplit;
+const EXPORT_TAIL=[]; // none: Total Prints, Lamination / Creasing / Cut / Plotter Cutting / UV Price stay next to their related columns
+function exportRows(list=jobs){
+ const columns=SAVED_COLUMNS.filter(([key])=>key!=='actions').flatMap(c=>c[0]==='totalPrints'?[c,['clicks','Total Clicks']]:[c]);
+ const rows=[columns.map(([,label])=>label)],merges=[];
+ list.forEach(j=>{
+  const {common,items}=savedJobValues(j),first=rows.length;
+  items.forEach((item,index)=>rows.push(columns.map(([key])=>SHARED_FIELDS.includes(key)?(index===0?(common[key]??''):''):itemField(item,key))));
+  if(items.length>1){
+   columns.forEach(([key],col)=>{if(SHARED_FIELDS.includes(key))merges.push({s:{r:first,c:col},e:{r:first+items.length-1,c:col}})});
+  }
+ });
+ return {columns,rows,merges};
+}
+/* ---- Date-wise / month-wise Excel exports ---- */
+const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+function periodKey(d,mode){return mode==='month'?String(d||'').slice(0,7):String(d||'')}
+function periodLabel(k,mode){
+ if(!k)return 'No date';
+ if(mode==='month'){const m=Number(k.slice(5,7));return m>=1&&m<=12?`${MON[m-1]}-${k.slice(0,4)}`:k}
+ return dmyText(k);
+}
+function buildPayRows(mode){
+ const keys=['credit','due','upi','cash'],blank=()=>({credit:0,due:0,upi:0,cash:0,count:0,total:0}),groups={},all=blank();
+ jobs.forEach(j=>{
+  const pk=periodKey(j.date,mode),by=j.createdBy||'',id=pk+'|'+by;
+  const g=groups[id]=groups[id]||{pk,by,...blank()};
+  const k=String(j.payment||'').trim().toLowerCase(),amt=Number(j.total)||0;
+  if(k==='upi + cash'){const u=Number(j.upiAmount)||0,cs=Number(j.cashAmount)||0;[g,all].forEach(t=>{t.count++;t.upi+=u;t.cash+=cs;t.total+=u+cs})}
+  else [g,all].forEach(t=>{t.count++;if(keys.includes(k)){t[k]+=amt;t.total+=amt}});
+ });
+ payments.forEach(p=>{const pk=periodKey(p.date,mode),by=p.createdBy||'',id=pk+'|'+by;const g=groups[id]=groups[id]||{pk,by,...blank()};const [pc,pu]=payCU(p);[g,all].forEach(t=>{t.cash+=pc;t.upi+=pu;t.total+=pc+pu})});
+ const list=Object.values(groups).sort((a,b)=>b.pk.localeCompare(a.pk)||a.by.localeCompare(b.by));
+ const rows=list.map(g=>[periodLabel(g.pk,mode),g.by,g.count,g.credit,g.due,g.upi,g.cash,g.total]);
+ if(list.length)rows.push([mode==='month'?'All months':'All dates','',all.count,all.credit,all.due,all.upi,all.cash,all.total]);
+ return rows;
+}
+function buildDayRows(mode){
+ const blank=()=>({jobs:0,qty:DAY_COLS.map(()=>0),amt:DAY_COLS.map(()=>0),total:0,clicks:0}),byP={},all=blank();
+ jobs.forEach(j=>{
+  const k=periodKey(j.date,mode),g=byP[k]=byP[k]||blank();
+  [g,all].forEach(t=>t.jobs++);
+  (j.items||[]).forEach(x=>{
+   let itemTotal=0;
+   DAY_COLS.forEach(([,q,a],i)=>{const qv=Number(q(x))||0,av=Number(a(x))||0;[g,all].forEach(t=>{t.qty[i]+=qv;t.amt[i]+=av});itemTotal+=av});
+   const t=Number(x.amount)||itemTotal;[g,all].forEach(tt=>tt.total+=t);
+   {const ck=Number(itemField(x,'clicks'))||0;[g,all].forEach(tt=>tt.clicks+=ck)}
+  });
+ });
+ const ks=Object.keys(byP).sort().reverse();
+ const rows=ks.map(k=>[periodLabel(k,mode),byP[k].jobs,...DAY_COLS.flatMap((_,i)=>[byP[k].qty[i],byP[k].amt[i]]),byP[k].total,byP[k].clicks]);
+ if(ks.length)rows.push([mode==='month'?'All months':'All dates',all.jobs,...DAY_COLS.flatMap((_,i)=>[all.qty[i],all.amt[i]]),all.total,all.clicks]);
+ const head=[mode==='month'?'Month':'Date','Job sheets',...DAY_COLS.flatMap(c=>[c[0]+' Qty',c[0]+' Amount']),'Total Price','Total Clicks'];
+ return {head,rows};
+}
+const needXlsx=()=>{if(typeof XLSX==='undefined'){alert('Excel export library could not load. Please check your internet connection and try again.');return true}return false};
+$('exportDay').onclick=()=>{
+ if(needXlsx())return;
+ if(!jobs.length){showPopup('Nothing to export','There are no saved job sheets yet.','warn');return}
+ const mode=$('exportModeDay').value,{head,rows}=buildDayRows(mode);
+ const ws=XLSX.utils.aoa_to_sheet([head,...rows]);ws['!cols']=head.map((_,i)=>({wch:i===0?14:i===1?11:15}));
+ const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,mode==='month'?'Day Report - Month':'Day Report - Date');
+ XLSX.writeFile(wb,`${batchRangeName(jobs)}.xlsx`);
+};
+$('exportPay').onclick=()=>{
+ if(needXlsx())return;
+ if(!jobs.length){showPopup('Nothing to export','There are no saved job sheets yet.','warn');return}
+ const mode=$('exportModePay').value;
+ const rows=[[mode==='month'?'Month':'Date','Created By','Job sheets','Credit','Due','UPI','Cash','Total'],...buildPayRows(mode)];
+ const ws=XLSX.utils.aoa_to_sheet(rows);ws['!cols']=[14,14,11,14,14,14,14,16].map(w=>({wch:w}));
+ const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,mode==='month'?'Payment Totals - Month':'Payment Totals - Date');
+ XLSX.writeFile(wb,`${batchRangeName(jobs)}.xlsx`);
+};
+// Saved job sheets: one sheet per date (date wise) or per month (month wise), same merged layout as before.
+$('exportXlsx').onclick=()=>{
+ if(needXlsx())return;
+ if(!jobs.length){showPopup('Nothing to export','There are no saved job sheets yet.','warn');return}
+ const sel=$('printDate').value,mode='date',groups={};
+ const pick=jobs.filter(j=>sel==='__all'||j.date===sel);
+ if(!pick.length){showPopup('Nothing to export','There are no saved job sheets for the selected date.','warn');return}
+ pick.forEach(j=>{const k=periodKey(j.date,mode);(groups[k]=groups[k]||[]).push(j)});
+ const wb=XLSX.utils.book_new(),used=new Set();
+ Object.keys(groups).sort().reverse().forEach(k=>{
+  const list=groups[k].slice().sort((a,b)=>(Number(a.jobNo)||0)-(Number(b.jobNo)||0));
+  const {rows,merges}=exportRows(list),ws=XLSX.utils.aoa_to_sheet(rows);
+  ws['!merges']=merges;ws['!cols']=rows[0].map((_,i)=>({wch:i===5?28:i===0?12:16}));
+  ws['!freeze']={xSplit:0,ySplit:1};
+  let name=periodLabel(k,mode).replace(/[\[\]:*?\/\\]/g,'-').slice(0,31),n=name,c=2;
+  while(used.has(n))n=name.slice(0,28)+'-'+(c++);used.add(n);
+  XLSX.utils.book_append_sheet(wb,ws,n);
+ });
+ XLSX.writeFile(wb,`${batchRangeName(pick)}.xlsx`);
+};
+
+/* ===== Export to Google Sheets: uploads the SAME data to every account listed in GSHEET_TARGETS =====
+   Each Google account needs its own Apps Script Web app (ends with /exec). Paste each URL below.
+   One tab per month (e.g. Dec2026); new jobs are added at the END, a job already in the sheet is updated in place. */
+const GSHEET_TARGETS=[
+ {name:'LakdiKapul',      url:'https://script.google.com/macros/s/AKfycbw8g2B-pfD9pPs3sCkr7u2WqvN4RV5681kLf_P6gvw7U3sWfyqC1iiAC_qVtqnSj_O_/exec'},
+ {name:'Amazon Digitals', url:'https://script.google.com/macros/s/AKfycbxwSKyWa65GAMuMAVC3EtYzYnyXdLxZipVJF5MuyckS0K_INMZlIvgpn4KNZ3IJtA/exec'} 
+];
+const GSHEET_TAB=(()=>{const d=new Date();return ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][d.getMonth()]+d.getFullYear()})(); // e.g. Dec2026
+function showConfirm(title,msg,yesText,onYes){
+ const old=$('popupOverlay');if(old)old.remove();
+ const o=document.createElement('div');o.className='popup-overlay';o.id='popupOverlay';
+ o.innerHTML=`<div class="popup-box warn" role="alertdialog" aria-modal="true"><h3>${esc(title)}</h3><p>${esc(msg)}</p><div style="display:flex;gap:8px;justify-content:center"><button class="btn" type="button" data-y>${esc(yesText)}</button><button class="text-btn" type="button" data-n>Cancel</button></div></div>`;
+ document.body.appendChild(o);
+ o.querySelector('[data-n]').onclick=()=>o.remove();
+ o.querySelector('[data-y]').onclick=()=>{o.remove();onYes()};
+ o.querySelector('[data-y]').focus();
+}
+const gsheetUrlOk=t=>!!t.url&&/^https:\/\/script\.google\.com\/.+\/exec$/.test(t.url)&&t.url.indexOf('PASTE_')<0;
+/* true = tab exists, false = missing, null = could not check */
+async function gsheetTabExists(t,name){
+ try{
+  const r=await fetch(t.url+'?action=hasTab&sheet='+encodeURIComponent(name),{method:'GET'});
+  const j=await r.json();
+  if(typeof j.exists==='boolean')return j.exists;
+ }catch(e){}
+ return null;
+}
+$('exportGsheet').onclick=async()=>{
+ const targets=GSHEET_TARGETS.filter(gsheetUrlOk);
+ const bad=GSHEET_TARGETS.filter(t=>!gsheetUrlOk(t));
+ if(!targets.length){showPopup('Google Sheets URL missing','Open the HTML file in a text editor and paste each account\'s Apps Script Web app URL (ending with /exec) into GSHEET_TARGETS.','warn');return}
+ if(!jobs.length){showPopup('Nothing to export','There are no saved job sheets yet.','warn');return}
+ const sel=$('printDate').value;
+ const pick=jobs.filter(j=>sel==='__all'||j.date===sel).sort((a,b)=>(Number(a.jobNo)||0)-(Number(b.jobNo)||0));
+ if(!pick.length){showPopup('Nothing to export','There are no saved job sheets for the selected date.','warn');return}
+ const header=exportRows([pick[0]]).rows[0];
+ const payload=pick.map(j=>{
+  const {rows,merges}=exportRows([j]);
+  return {jobNo:String(j.jobNo),rows:rows.slice(1),merges:merges.map(m=>({s:{r:m.s.r-1,c:m.s.c},e:{r:m.e.r-1,c:m.e.c}}))};
+ });
+ const btn=$('exportGsheet'),old=btn.textContent;
+ const finish=()=>{btn.disabled=false;btn.textContent=old};
+ const sendOne=async(t,create)=>{
+  try{
+   await fetch(t.url,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({sheet:GSHEET_TAB,createIfMissing:!!create,header,jobs:payload})});
+   return true;
+  }catch(e){return false}
+ };
+ const sendAll=async(missing)=>{
+  btn.disabled=true;btn.textContent='Sending…';
+  const res=await Promise.all(targets.map(async t=>({t,ok:await sendOne(t,missing.includes(t))})));
+  finish();
+  const okN=res.filter(r=>r.ok).map(r=>r.t.name),failN=res.filter(r=>!r.ok).map(r=>r.t.name).concat(bad.map(t=>t.name+' (URL not set)'));
+  let msg='Sent to tab "'+GSHEET_TAB+'" for: '+okN.join(', ')+'. Please open the Google Sheet to confirm.';
+  if(failN.length)msg+=' Not sent: '+failN.join(', ')+'.';
+  showPopup(failN.length?'Partly sent to Google Sheets':'Sent to Google Sheets',msg,failN.length?'warn':'info');
+ };
+ btn.disabled=true;btn.textContent='Checking sheets…';
+ const checks=await Promise.all(targets.map(async t=>({t,exists:await gsheetTabExists(t,GSHEET_TAB)})));
+ finish();
+ const unchecked=checks.filter(c=>c.exists===null).map(c=>c.t);
+ if(unchecked.length){showPopup('Could not check Google Sheet','Could not verify tab "'+GSHEET_TAB+'" for: '+unchecked.map(t=>t.name).join(', ')+'. Make sure the new Apps Script code is deployed (as a new version) in that account.','error');return}
+ const missing=checks.filter(c=>c.exists===false).map(c=>c.t);
+ if(missing.length){showConfirm('Sheet "'+GSHEET_TAB+'" not found','The tab "'+GSHEET_TAB+'" does not exist in: '+missing.map(t=>t.name).join(', ')+'. Create it and upload the job sheets to all accounts?','Create & Upload',()=>sendAll(missing));return}
+ sendAll([]);
+};
+
+reset();renderSaved();updateStorageLine();
+
+/* ===== Autocomplete / searchable text boxes =====
+   1) Company Name or Customer name  -> fills Company Name, Customer name and Mobile (all stay editable; new companies can be typed freely)
+   2) Job / Description (every item row) -> suggestions from the digital printing job list
+   Self-contained: does not touch pricing, job numbering, saving, saved job sheets or print layouts. */
+(function(){
+ const CUSTOMERS = [
+  {company:'AK Printers',name:'ALI',mobile:'8686541344'},
+  {company:'Shree UV',name:'Kishore',mobile:'9391040368'},
+  {company:'Prime Printers',name:'Vishwa',mobile:'9705170519'},
+  {company:'Printing Hub',name:'Deepak',mobile:'9030716936'},
+  {company:'Shades',name:'Jhangir',mobile:'9966415955'},
+  {company:'Creative Services',name:'Srinivas Rao',mobile:'9848015745'},
+  {company:'APP',name:'',mobile:'9246599599'},
+  {company:'Dutta Graphics',name:'Srinivas Rao',mobile:'9849533999'},
+  {company:'Jai Shree Raam Packaging',name:'Raju Charan',mobile:'7032329155'},
+  {company:'Sramika',name:'Sravan',mobile:'9440684494'},
+  {company:'PP Packaging',name:'Ankith',mobile:'9989464566'},
+  {company:'Vijayalakshmi Graphics',name:'Nikhil',mobile:'9182209669'},
+  {company:'Safetak',name:'AQ Shakir',mobile:'9581228898'},
+  {company:'Impression',name:'Shahul',mobile:'9000213141'},
+  {company:'Shanthan Printers',name:'Vijay',mobile:'7702834235'},
+  {company:'Aquries',name:'Bhanu Prakash',mobile:'9247260353'},
+  {company:'Southren Travels',name:'Subha Rani',mobile:'9949329991'},
+  {company:'Graphic Designer Hari',name:'Hari Prakash',mobile:'8309260148'},
+  {company:'VSR',name:'Ramakrishna',mobile:'7997404605'},
+  {company:'Om Sri Printers',name:'Aditya',mobile:'7731910075'},
+  {company:'Sahithi Printers',name:'Rathan',mobile:'8639355922'},
+  {company:'Amazon Digitals',name:'Kishore',mobile:'9492187372'},
+  {company:'Amazon Digitals',name:'Owias Ali',mobile:'8142618629'},
+  {company:'Brand Point',name:'Balu',mobile:'9381655363'},
+  {company:'Chichas',name:'',mobile:'7842700632'},
+  {company:'Crafted Bites',name:'SAI',mobile:'9542812243'},
+  {company:'Crystal',name:'',mobile:'9392747273'},
+  {company:'Earth Pavers',name:'',mobile:'8977727648'},
+  {company:'Eco Play',name:'',mobile:'9391041548'},
+  {company:'Growel',name:'',mobile:'9063133533'},
+  {company:'Hi-Tech Printers',name:'Hotel Venu',mobile:'9848260846'},
+  {company:'Indian Graphics',name:'Srinivas',mobile:'9848991002'},
+  {company:'Medrhans',name:'Ramya',mobile:'9959951600'},
+  {company:'Innovative Minds',name:'Taqui',mobile:'9849043104'},
+  {company:'Nature Zone',name:'',mobile:'8309529192'},
+  {company:'Nice',name:'',mobile:'8686227587'},
+  {company:'OP Graphics',name:'',mobile:'9177152393'},
+  {company:'Pixel Point',name:'',mobile:'6300001202'}
+];
+ const JOBS=['Birthday Cards','Booklets','Brochures','Business Cards','Certificates','Custom Printing','Customer Sheets','Danglers','Envelopes','Flyers','Greeting Cards','Invitation Cards','Labels','Leaflets','Letterheads','Menu Cards','Only Creasing','Only Cutting','Only Lamination','Only Plotter Cutting','Only UV','Pamphlets','Photo Prints','Posters','Product Packaging','Spot Film OHP','Stickers','Tags','Tent Cards','Thank You Cards','Visiting Cards','Wedding Cards'];
+
+ const box=document.createElement('div');box.className='ac-box';box.setAttribute('role','listbox');document.body.appendChild(box);
+ let cur=null,cfg=null,matches=[],act=-1;
+
+ const esc2=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const norm=t=>String(t||'').toLowerCase().replace(/\s+/g,' ').trim();
+ function hl(text,q){
+  if(!q)return esc2(text);
+  const i=text.toLowerCase().indexOf(q);
+  return i<0?esc2(text):esc2(text.slice(0,i))+'<mark>'+esc2(text.slice(i,i+q.length))+'</mark>'+esc2(text.slice(i+q.length));
+ }
+ function find(list,key,q){
+  q=norm(q);
+  if(!q)return list.slice();
+  const words=q.split(' ');
+  // partial match anywhere in the name (also every typed word must appear); names starting with the text come first
+  const hit=list.filter(x=>{const t=norm(key(x));return t.includes(q)||words.every(w=>t.includes(w))});
+  return hit.sort((a,b)=>{const A=norm(key(a)).startsWith(q)?0:1,B=norm(key(b)).startsWith(q)?0:1;return A-B});
+ }
+ function place(){
+  if(!cur)return;
+  const r=cur.getBoundingClientRect();
+  box.style.left=(r.left+window.scrollX)+'px';
+  box.style.top=(r.bottom+window.scrollY+2)+'px';
+  box.style.width=Math.max(r.width,200)+'px';
+ }
+ function close(){box.classList.remove('open');act=-1;matches=[]}
+ function setActive(i){
+  const items=box.querySelectorAll('.ac-item');if(!items.length)return;
+  act=(i+items.length)%items.length;
+  items.forEach((el,k)=>el.classList.toggle('active',k===act));
+  items[act].scrollIntoView({block:'nearest'});
+ }
+ function choose(i){
+  const item=matches[i];if(!item||!cur||!cfg)return;
+  cfg.apply(item,cur);
+  close();
+ }
+ function render(input,c,showAll){
+  cur=input;cfg=c;
+  const q=showAll?'':norm(input.value);
+  matches=find(c.list,c.key,q);
+  const hq=q;
+  if(!matches.length){
+   // not in the list -> manual entry is allowed; just show a hint
+   close();return;
+  }else{
+   box.innerHTML=matches.map((m,i)=>'<div class="ac-item" role="option" data-i="'+i+'"><span class="ac-main">'+hl(c.key(m),hq)+'</span>'+(c.sub?'<span class="ac-sub">'+esc2(c.sub(m))+'</span>':'')+'</div>').join('');
+   act=-1;
+  }
+  place();box.classList.add('open');
+ }
+
+ const COMPANY={
+  list:CUSTOMERS,key:x=>x.company,
+  sub:x=>x.name+' · '+x.mobile.slice(0,5)+' '+x.mobile.slice(5),
+  emptyText:'New customer – keep typing and fill in the details manually.',
+  apply(x){
+   const set=(id,v)=>{const el=document.getElementById(id);el.value=v;el.dispatchEvent(new Event('input',{bubbles:true}));el.dispatchEvent(new Event('change',{bubbles:true}))};
+   set('companyName',x.company);set('customer',x.name);set('mobile',x.mobile);
+   const m=document.getElementById('mobile');if(m)m.focus();
+  }
+ };
+ // Customer name box: search by person name, fills Customer name + Company Name + Mobile
+ const CUSTOMER={
+  list:CUSTOMERS.filter(x=>x.name),key:x=>x.name,
+  sub:x=>x.company+' · '+x.mobile.slice(0,5)+' '+x.mobile.slice(5),
+  emptyText:'New customer – keep typing and fill in the details manually.',
+  apply:COMPANY.apply
+ };
+ const JOB={
+  list:JOBS,key:x=>x,sub:null,
+  emptyText:'Not in the list – keep typing to enter a custom job.',
+  apply(x,input){input.value=x;input.dispatchEvent(new Event('input',{bubbles:true}));input.dispatchEvent(new Event('change',{bubbles:true}))}
+ };
+ function cfgFor(el){
+  if(!el||el.tagName!=='INPUT')return null;
+  if(el.id==='companyName')return COMPANY;
+  if(el.id==='customer')return CUSTOMER;
+  if(el.classList&&el.classList.contains('desc'))return JOB;
+  return null;
+ }
+
+ // Event delegation: also covers Job Items added later with "+ Add item" or loaded from a saved sheet.
+ document.addEventListener('focusin',e=>{
+  const c=cfgFor(e.target);if(!c){return}
+  e.target.setAttribute('autocomplete','off');   // suggestions appear only while typing
+ });
+ document.addEventListener('input',e=>{
+  const c=cfgFor(e.target);if(!c)return;
+  if(!e.isTrusted)return;                  // ignore programmatic input events (autofill, loading a saved sheet)
+  if(!e.target.value.trim()){close();return}
+  render(e.target,c,false);
+ });
+ 
+ document.addEventListener('keydown',e=>{
+  if(!cur||e.target!==cur)return;
+  const open=box.classList.contains('open');
+  if(e.key==='ArrowDown'){e.preventDefault();if(!open){if(cur.value.trim())render(cur,cfg,false)}else setActive(act+1)}
+  else if(e.key==='ArrowUp'&&open){e.preventDefault();setActive(act-1)}
+  else if(e.key==='Enter'&&open&&act>=0){e.preventDefault();choose(act)}
+  else if(e.key==='Escape'&&open){e.preventDefault();close()}
+  else if(e.key==='Tab'&&open){
+   // Tab on a highlighted suggestion selects it; otherwise just leave the field (manual entry stays as typed)
+   if(act>=0){e.preventDefault();choose(act)}else close();
+  }
+ });
+ // mousedown (not click) so the input keeps focus and the typed text is never lost
+ box.addEventListener('mousedown',e=>{
+  e.preventDefault();
+  const it=e.target.closest('.ac-item');if(it)choose(+it.dataset.i);
+ });
+ box.addEventListener('mousemove',e=>{
+  const it=e.target.closest('.ac-item');if(!it)return;
+  const items=[...box.querySelectorAll('.ac-item')];
+  items.forEach(el=>el.classList.toggle('active',el===it));act=items.indexOf(it);
+ });
+ document.addEventListener('focusout',e=>{
+  if(e.target===cur)setTimeout(()=>{if(document.activeElement!==cur)close()},120);
+ });
+ document.addEventListener('mousedown',e=>{if(!box.contains(e.target)&&e.target!==cur)close()});
+ window.addEventListener('resize',()=>{place()});
+ window.addEventListener('scroll',()=>{if(box.classList.contains('open'))place()},true);
+})();
+
+/* ---- Customer payments (advance / part payment by mobile number) ---- */
+function pendingFor(m){
+ const R=n=>Math.round(n*100)/100;
+ const due=R(jobs.filter(x=>String(x.mobile||'').trim()===m&&['credit','due'].includes(String(x.payment||'').trim().toLowerCase())&&(Number(x.balance)||0)>0.005).reduce((t,x)=>t+(Number(x.balance)||0),0));
+ const paid=R(payments.filter(p=>String(p.mobile)===m).reduce((t,p)=>t+(Number(p.amount)||0),0));
+ return {due,paid,net:R(due-paid)};
+}
+function renderPays(){
+ const m=($('payMobile').value||'').trim(),valid=/^\d{10}$/.test(m);
+ const info=$('payInfo');
+ if(valid){const p=pendingFor(m);info.textContent=`Mobile ${m}: Credit / Due ${money(p.due)} \u2212 Payments received ${money(p.paid)} = ${p.net>=0?'Pending '+money(p.net):'Advance available '+money(-p.net)}`}
+ else info.textContent='';
+ const list=(valid?payments.filter(p=>String(p.mobile)===m):payments).slice().sort((a,b)=>String(b.date).localeCompare(String(a.date))||(b.id>a.id?1:-1));
+ const th='style="text-align:left;padding:6px 8px;border-bottom:2px solid #dce2e9;background:#f3f6fa"',td='style="padding:6px 8px;border-bottom:1px solid #dce2e9"';
+ $('payTable').innerHTML=`<tr><th ${th}>Date</th><th ${th}>Mobile</th><th ${th}>Customer</th><th ${th}>Mode</th><th ${th} align="right">Cash</th><th ${th} align="right">UPI</th><th ${th} align="right">Amount</th><th ${th}>Note</th><th ${th}>Created by</th></tr>`+
+  (list.length?list.map(p=>`<tr><td ${td}>${esc(dmyText(p.date))}</td><td ${td}>${esc(p.mobile)}</td><td ${td}>${esc(p.customer||'')}</td><td ${td}>${esc(p.mode)}</td><td ${td} align="right">${money(payCU(p)[0])}</td><td ${td} align="right">${money(payCU(p)[1])}</td><td ${td} align="right"><strong>${money(p.amount)}</strong></td><td ${td}>${esc(p.note||'')}</td><td ${td}>${esc(p.createdBy||'')}</td></tr>`).join(''):`<tr><td ${td} colspan="9" class="muted">No payments recorded${valid?' for this mobile number':''}.</td></tr>`);
+}
+$('payMobile').addEventListener('input',function(){
+ let v=this.value.replace(/\D/g,'');if(v.length===12&&v.startsWith('91'))v=v.slice(2);else if(v.length===11&&v.startsWith('0'))v=v.slice(1);
+ this.value=v.replace(/^[0-5]+/,'').slice(0,10);
+ if(/^\d{10}$/.test(this.value)&&!$('payCustomer').value.trim()){const j=jobs.find(x=>String(x.mobile||'').trim()===this.value&&x.customer);if(j)$('payCustomer').value=j.customer}
+ renderPays();
+});
+/* Mode "Cash + UPI": two amount boxes, Amount received = Cash + UPI */
+function payModeUi(){
+ const split=$('payMode').value==='Cash + UPI';
+ document.querySelectorAll('.payCU').forEach(l=>l.hidden=!split);
+ $('payAmount').readOnly=split;
+ if(split)payCalc();
+}
+function payCalc(){const t=Math.round(((Number($('payCash').value)||0)+(Number($('payUpi').value)||0))*100)/100;$('payAmount').value=t>0?t:''}
+$('payMode').onchange=payModeUi;$('payCash').oninput=payCalc;$('payUpi').oninput=payCalc;
+function monthStart(){return today().slice(0,8)+'01'}
+$('payDate').value=today();$('payDate').max=today();$('payDate').min=monthStart();
+$('goPay').onclick=()=>{const p=$('payPanel');p.scrollIntoView({behavior:'smooth',block:'start'});setTimeout(()=>$('payMobile').focus({preventScroll:true}),450)};
+
+/* Upload each payment to the "Payments" tab (created if missing) of every Google Sheet target; uses the same queue as job sheets */
+const PAY_SHEET_HEADER=['Payment ID','Date','Mobile','Customer','Mode','Cash','UPI','Amount','Note','Created By'];
+function syncPaymentToSheets(p){
+ try{
+  const row=[p.id,p.date,String(p.mobile),p.customer||'',p.mode,Number(p.cashAmount)||0,Number(p.upiAmount)||0,Number(p.amount)||0,p.note||'',p.createdBy||''];
+  const payload={sheet:'Payments',createIfMissing:true,header:PAY_SHEET_HEADER,jobs:[{jobNo:String(p.id),rows:[row],merges:[]}]};
+  const q=sheetsQueue();
+  GSHEET_TARGETS.filter(gsheetUrlOk).forEach(t=>{q[t.name+'|PAY|'+p.id]={target:t.name,payload}});
+  sheetsQueueSave(q);
+  
+ }catch(e){sheetsSet('error preparing payment data: '+e.message,false)}
+}
+/* ---- Duplicate payment check: same date + same mobile number + same amount ---- */
+function payDay(v){
+ const s=String(v||'').trim();let m;
+ if(/^\d{4}-\d{2}-\d{2}$/.test(s))return s;
+ if(m=s.match(/^(\d{1,2})[-\/](\d{1,2})[-\/](\d{4})$/))return `${m[3]}-${m[2].padStart(2,'0')}-${m[1].padStart(2,'0')}`;
+ const d=new Date(s);return isNaN(d)?s:`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+}
+function samePayments(rec){return payments.filter(p=>payDay(p.date)===rec.date&&String(p.mobile).trim()===rec.mobile&&Math.abs((Number(p.amount)||0)-rec.amount)<0.005)}
+function confirmDuplicatePay(rec,found,onYes){
+ const old=$('popupOverlay');if(old)old.remove();
+ const o=document.createElement('div');o.className='popup-overlay';o.id='popupOverlay';
+ const rows=found.map(p=>`<li>${esc(p.mode)}, ${esc(money(p.amount))}, by ${esc(p.createdBy||'-')}${p.customer?', '+esc(p.customer):''}${p.note?' ('+esc(p.note)+')':''}</li>`).join('');
+ o.innerHTML=`<div class="popup-box warn" role="alertdialog" aria-modal="true"><h3>Duplicate payment</h3><p style="margin-bottom:8px">A payment of <strong>${esc(money(rec.amount))}</strong> from <strong>${esc(rec.mobile)}</strong> on <strong>${esc(rec.date.split('-').reverse().join('-'))}</strong> is already recorded:</p><ul style="margin:0 0 12px;padding-left:18px;max-height:160px;overflow:auto;font-size:13px;line-height:1.6">${rows}</ul><p>Do you want to add it again?</p><div style="display:flex;gap:8px"><button class="btn" type="button" data-y>Confirm to Update</button><button class="btn" type="button" data-n style="background:#e5e7eb;color:#182230">Cancel</button></div></div>`;
+ document.body.appendChild(o);
+ const close=()=>{o.remove();document.removeEventListener('keydown',key)};
+ const key=e=>{if(e.key==='Escape')close()};
+ document.addEventListener('keydown',key);
+ o.querySelector('[data-n]').onclick=close;
+ o.querySelector('[data-y]').onclick=()=>{close();onYes()};
+ o.querySelector('[data-n]').focus();
+}
+$('payAdd').onclick=async()=>{
+ const m=$('payMobile').value.trim(),mode=$('payMode').value,split=mode==='Cash + UPI';
+ const cash=split?Math.round((Number($('payCash').value)||0)*100)/100:0,upi=split?Math.round((Number($('payUpi').value)||0)*100)/100:0;
+ const amt=split?Math.round((cash+upi)*100)/100:Math.round((Number($('payAmount').value)||0)*100)/100;
+ const date=$('payDate').value||today();
+ if(date<monthStart()){showPopup('Invalid date','Payment date cannot be from a previous month. Please select a date in the current month.','warn',()=>{$('payDate').value=today();$('payDate').focus()});return}
+ if(date>today()){showPopup('Invalid date','Payment date cannot be a future date. Please select today or a previous date.','warn',()=>{$('payDate').value=today();$('payDate').focus()});return}
+ if(!/^[6-9]\d{9}$/.test(m)){showPopup('Mobile number required','Please enter a valid 10-digit mobile number (starting with 6, 7, 8 or 9).','warn',()=>$('payMobile').focus());return}
+ if(split&&!(cash>0&&upi>0)){showPopup('Cash and UPI amounts required','For Cash + UPI please enter both the Cash amount and the UPI amount.','warn',()=>$(cash>0?'payUpi':'payCash').focus());return}
+ if(!(amt>0)){showPopup('Amount required','Please enter the amount received.','warn',()=>$('payAmount').focus());return}
+ const rec={id:'P'+Date.now().toString(36)+Math.random().toString(36).slice(2,5),date,mobile:m,customer:$('payCustomer').value.trim(),amount:amt,mode,cashAmount:mode==='Cash'?amt:cash,upiAmount:mode==='UPI'?amt:upi,note:$('payNote').value.trim(),stamp:Number(nextNo())||0,createdBy:creatorName()||OWNER.name};
+ const addPayment=()=>{
+ const prev=payments.slice();payments.push(rec);
+ if(!safeSet(PAYSTORE,JSON.stringify(payments))){payments=prev;showPopup('Storage full','The payment could not be saved because the browser storage is full.','error');return}
+ $('payAmount').value='';$('payCash').value='';$('payUpi').value='';$('payNote').value='';$('payDate').value=today();$('payDate').max=today();$('payDate').min=monthStart();
+ renderPays();renderPaymentTotals();syncPaymentToSheets(rec);
+ flushSheetQueue().then(pullPayments); // upload first, then refresh from the sheet
+ showToast('Payment of '+money(amt)+' recorded');
+ };
+ // read the latest entries from the sheet first (waits 6 seconds at most)
+ const btn=$('payAdd');btn.disabled=true;btn.textContent='Checking…';
+ try{await Promise.race([pullPayments(),new Promise(r=>setTimeout(r,6000))])}catch(e){}
+ btn.disabled=false;btn.textContent='Add payment';
+ const found=samePayments(rec);
+ if(found.length)confirmDuplicatePay(rec,found,addPayment);else addPayment();
+};
+renderPays();
+
+/* ---- Pull payments from the "Payments" tab so every file shows everyone's entries ---- */
+function mergeSheetPayments(rows){
+ const byId=new Map(payments.map(p=>[String(p.id),p]));let changed=0;
+ rows.forEach(r=>{
+  const id=String(r['Payment ID']||'').trim();if(!id)return;
+  const old=byId.get(id);
+  const rec={id,date:String(r['Date']||''),mobile:String(r['Mobile']||''),customer:String(r['Customer']||''),mode:String(r['Mode']||''),cashAmount:Number(r['Cash'])||0,upiAmount:Number(r['UPI'])||0,amount:Number(r['Amount'])||0,note:String(r['Note']||''),createdBy:String(r['Created By']||'')};
+  const next=old?{...old,...rec}:{...rec,remote:true};
+  if(!old||Object.keys(rec).some(k=>String(old[k]??'')!==String(rec[k]))){byId.set(id,next);changed++}
+ });
+ if(changed){payments=[...byId.values()];safeSet(PAYSTORE,JSON.stringify(payments));renderPays();renderPaymentTotals()}
+ return changed;
+}
+let payPulling=null;
+function pullPayments(){return payPulling||(payPulling=readSheetPayments().finally(()=>{payPulling=null}))}
+async function readSheetPayments(){
+ const st=$('paySyncStatus');st.textContent='Refreshing…';
+ const ok=[],bad=[],rows=new Map();
+ try{
+  await Promise.all(GSHEET_TARGETS.filter(gsheetUrlOk).map(async(t,i)=>{
+   try{
+    const d=await (await fetch(t.url+'?action=payments&t='+Date.now())).json();
+    if(!Array.isArray(d.payments))throw new Error(d.error||'script has no payments list');
+    ok.push({i,list:d.payments});
+   }catch(e){bad.push(t.name+' - '+(e.name==='SyntaxError'?'script did not return data':e.message))}
+  }));
+  // if the two accounts differ, the first one in GSHEET_TARGETS wins
+  ok.sort((a,b)=>b.i-a.i).forEach(s=>s.list.forEach(r=>rows.set(String(r['Payment ID']),r)));
+  mergeSheetPayments([...rows.values()]);
+  st.textContent=(ok.length?'Updated '+new Date().toLocaleTimeString():'Not updated')+(bad.length?' (could not read: '+bad.join(', ')+')':'');
+ }catch(e){st.textContent='Not updated'}
+}
+$('payRefresh').onclick=pullPayments;
+</script>
+
+<script>
+/* ---- Monthly statement (reads action=monthly from the Apps Script web app) ---- */
+(function(){
+ const MS_MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+ const acc=$('msAccount'),mon=$('msMonth'),st=$('msStatus'),tb=$('msTable');
+ GSHEET_TARGETS.filter(gsheetUrlOk).forEach((t,i)=>acc.add(new Option(t.name,String(i))));
+ const d=new Date();mon.value=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');
+ const th='padding:8px 10px;border-bottom:1px solid #dce2e9;',amt='text-align:right;font-variant-numeric:tabular-nums;';
+ function line(label,v,note,cls){return `<tr style="${cls||''}"><td style="${th}">${esc(label)}</td><td style="${th}${amt}">${money(v)}</td><td style="${th}color:#6b7788">${esc(note||'')}</td></tr>`}
+ async function load(){
+  const targets=GSHEET_TARGETS.filter(gsheetUrlOk),t=targets[Number(acc.value)||0];
+  if(!t){st.textContent='No valid Google Sheet URL in GSHEET_TARGETS.';return}
+  if(!mon.value){st.textContent='Choose a month.';return}
+  const [y,m]=mon.value.split('-'),tab=MS_MON[Number(m)-1]+y;
+  st.textContent='Loading '+tab+' …';tb.innerHTML='';
+  try{
+   const r=await sheetGet(t.url+'?action=monthly&sheet='+encodeURIComponent(tab)+'&t='+Date.now());
+   if(!r||r.error||r.ok===false){st.textContent=(r&&r.error)||'Sheet "'+tab+'" could not be read. Deploy the updated Apps Script as a new version.';return}
+   st.textContent=t.name+' · '+tab+' · loaded '+new Date().toLocaleTimeString();
+   tb.innerHTML=
+    line('Total Credit',r.credit,r.creditJobs+' job(s)')+
+    line('Total Due',r.due,r.dueJobs+' job(s)')+
+    line('Cash - Job sheets',r.jobCash)+
+    line('Cash - Payments sheet',r.payCash,r.payRows+' payment(s)')+
+    line('Total Cash (incl. Payments)',r.cash,'','font-weight:700;background:#f5f5f5')+
+    line('UPI - Job sheets',r.jobUpi)+
+    line('UPI - Payments sheet',r.payUpi)+
+    line('Total UPI (incl. Payments)',r.upi,'','font-weight:700;background:#f5f5f5')+
+    line('APP - Credit',r.appCredit)+
+    line('APP - Due',r.appDue)+
+    line('Total APP (Credit and Due)',r.app,'','font-weight:700;background:#f5f5f5')+
+    line('Remaining Amount to Receive from Customers',r.remaining,'Credit + Due - Cash - UPI - APP','font-weight:700;background:#fff2cc');
+  }catch(e){st.textContent='Could not load: '+(e&&e.message||e)}
+ }
+ $('msLoad').onclick=load;
+})();
+</script>
+
+<script>
+/* Fit Payment status totals and Day report tables to 5 visible body rows (header + totals row stay pinned) */
+(function(){
+ function fit(tbl){
+  const wrap=tbl&&tbl.closest('.table-wrap');if(!wrap)return;
+  const head=tbl.tHead,body=tbl.tBodies[0],foot=tbl.tFoot;if(!head||!body)return;
+  const hr=head.rows[0];if(hr)tbl.style.setProperty('--h1',hr.offsetHeight+'px');
+  if(hr&&head.rows[1])head.rows[1].querySelectorAll('th').forEach(th=>th.style.top=hr.offsetHeight+'px');
+  const rows=[...body.rows];
+  if(rows.length<=5||(rows.length===1&&rows[0].querySelector('.empty'))){wrap.style.maxHeight='';return}
+  let h=head.offsetHeight+(foot?foot.offsetHeight:0);
+  for(let i=0;i<5;i++)h+=rows[i].offsetHeight;
+  wrap.style.maxHeight=(h+2)+'px';
+ }
+ function run(){fit(document.querySelector('.payment-totals-panel .pay-sheet'));fit(document.querySelector('.day-report-panel .pay-sheet'))}
+ function init(){
+  ['payBody','dayBody','dayHead','payFoot','dayFoot'].forEach(id=>{const el=document.getElementById(id);if(el)new MutationObserver(()=>requestAnimationFrame(run)).observe(el,{childList:true,subtree:true})});
+  window.addEventListener('resize',run);run();
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();
+</script>
+</body></html>
